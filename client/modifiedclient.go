@@ -37,7 +37,7 @@ func (client *Client) Init(config *openapiutil.Config) (_err error) {
 	if _err != nil {
 		return _err
 	}
-	client.Endpoint, _err = GetEndpoint(client,dara.String("esa"), client.RegionId, client.EndpointRule, client.Network, client.Suffix, client.EndpointMap, client.Endpoint)
+	client.Endpoint, _err = GetEndpoint(client, dara.String("esa"), client.RegionId, client.EndpointRule, client.Network, client.Suffix, client.EndpointMap, client.Endpoint)
 	if _err != nil {
 		return _err
 	}
@@ -195,7 +195,7 @@ func ActivateClientCertificateWithOptions(client *Client, request *ActivateClien
 func ActivateClientCertificate(client *Client, request *ActivateClientCertificateRequest) (_result *ActivateClientCertificateResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &ActivateClientCertificateResponse{}
-	_body, _err := ActivateClientCertificateWithOptions(client,request, runtime)
+	_body, _err := ActivateClientCertificateWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -269,7 +269,7 @@ func ActivateVersionManagementWithOptions(client *Client, request *ActivateVersi
 func ActivateVersionManagement(client *Client, request *ActivateVersionManagementRequest) (_result *ActivateVersionManagementResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &ActivateVersionManagementResponse{}
-	_body, _err := ActivateVersionManagementWithOptions(client,request, runtime)
+	_body, _err := ActivateVersionManagementWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -279,7 +279,7 @@ func ActivateVersionManagement(client *Client, request *ActivateVersionManagemen
 
 // Summary:
 //
-// Creates a user opportunity ticket.
+// Creates a user business opportunity ticket.
 //
 // @param request - AddUserBusinessFormRequest
 //
@@ -347,7 +347,7 @@ func AddUserBusinessFormWithOptions(client *Client, request *AddUserBusinessForm
 
 // Summary:
 //
-// Creates a user opportunity ticket.
+// Creates a user business opportunity ticket.
 //
 // @param request - AddUserBusinessFormRequest
 //
@@ -355,7 +355,7 @@ func AddUserBusinessFormWithOptions(client *Client, request *AddUserBusinessForm
 func AddUserBusinessForm(client *Client, request *AddUserBusinessFormRequest) (_result *AddUserBusinessFormResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &AddUserBusinessFormResponse{}
-	_body, _err := AddUserBusinessFormWithOptions(client,request, runtime)
+	_body, _err := AddUserBusinessFormWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -429,7 +429,7 @@ func ApplyCertificateWithOptions(client *Client, request *ApplyCertificateReques
 func ApplyCertificate(client *Client, request *ApplyCertificateRequest) (_result *ApplyCertificateResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &ApplyCertificateResponse{}
-	_body, _err := ApplyCertificateWithOptions(client,request, runtime)
+	_body, _err := ApplyCertificateWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -440,6 +440,12 @@ func ApplyCertificate(client *Client, request *ApplyCertificateRequest) (_result
 // Summary:
 //
 // Reapplies for a free certificate for a SaaS domain name. This operation is supported only when the current free certificate application fails, is about to expire, or has expired.
+//
+// Description:
+//
+// Reapplies for a free certificate for a SaaS domain name.
+//
+// Before you invoke this operation, confirm that the current certificate status (CertStatus) of the domain name is ApplyFailed, Expiring, or Expired, and the certificate type (CertType) is free. You can perform a Field-specific search to confirm the CertStatus and CertType fields returned by the ListCustomHostnames operation.
 //
 // @param request - ApplyCustomHostnameCertificateRequest
 //
@@ -485,13 +491,19 @@ func ApplyCustomHostnameCertificateWithOptions(client *Client, request *ApplyCus
 //
 // Reapplies for a free certificate for a SaaS domain name. This operation is supported only when the current free certificate application fails, is about to expire, or has expired.
 //
+// Description:
+//
+// Reapplies for a free certificate for a SaaS domain name.
+//
+// Before you invoke this operation, confirm that the current certificate status (CertStatus) of the domain name is ApplyFailed, Expiring, or Expired, and the certificate type (CertType) is free. You can perform a Field-specific search to confirm the CertStatus and CertType fields returned by the ListCustomHostnames operation.
+//
 // @param request - ApplyCustomHostnameCertificateRequest
 //
 // @return ApplyCustomHostnameCertificateResponse
 func ApplyCustomHostnameCertificate(client *Client, request *ApplyCustomHostnameCertificateRequest) (_result *ApplyCustomHostnameCertificateResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &ApplyCustomHostnameCertificateResponse{}
-	_body, _err := ApplyCustomHostnameCertificateWithOptions(client,request, runtime)
+	_body, _err := ApplyCustomHostnameCertificateWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -501,13 +513,11 @@ func ApplyCustomHostnameCertificate(client *Client, request *ApplyCustomHostname
 
 // Summary:
 //
-// Adds DNS records in batches and supports multiple record types.
+// Creates multiple DNS records in batches and supports various record types.
 //
 // Description:
 //
-// This API operation allows you to create or update multiple DNS record entries at a time, which is suitable for scenarios that require managing a large number of DNS configurations. Supported record types include but are not limited to A/AAAA, CNAME, NS, MX, TXT, CAA, SRV, and URI. Detailed configuration items are provided to meet specific requirements, such as priority, flag, tag, and weight. In addition, for specific record types such as CERT, SSHFP, SMIMEA, and TLSA, advanced settings such as certificate information and encryption algorithms are supported.
-//
-// Successful and failed record operations are listed separately in the response, so that you can understand which records are processed successfully and which records fail and the reasons for the failures.
+// This API operation allows you to create or update multiple DNS record entries at a time, which is suitable for scenarios that require managing a large number of DNS configurations. Supported record types include but are not limited to A/AAAA, CNAME, NS, MX, TXT, CAA, SRV, and URI. Detailed configuration items are provided to meet specific requirements, such as priority, flag, tag, and weight. In addition, for specific record types such as CERT, SSHFP, SMIMEA, and TLSA, advanced settings such as certificate information and encryption algorithms are supported. Successful and failed record operations are listed separately in the response, allowing you to identify which records were processed successfully and which failed, along with the reasons for failure.
 //
 // @param tmpReq - BatchCreateRecordsRequest
 //
@@ -561,13 +571,11 @@ func BatchCreateRecordsWithOptions(client *Client, tmpReq *BatchCreateRecordsReq
 
 // Summary:
 //
-// Adds DNS records in batches and supports multiple record types.
+// Creates multiple DNS records in batches and supports various record types.
 //
 // Description:
 //
-// This API operation allows you to create or update multiple DNS record entries at a time, which is suitable for scenarios that require managing a large number of DNS configurations. Supported record types include but are not limited to A/AAAA, CNAME, NS, MX, TXT, CAA, SRV, and URI. Detailed configuration items are provided to meet specific requirements, such as priority, flag, tag, and weight. In addition, for specific record types such as CERT, SSHFP, SMIMEA, and TLSA, advanced settings such as certificate information and encryption algorithms are supported.
-//
-// Successful and failed record operations are listed separately in the response, so that you can understand which records are processed successfully and which records fail and the reasons for the failures.
+// This API operation allows you to create or update multiple DNS record entries at a time, which is suitable for scenarios that require managing a large number of DNS configurations. Supported record types include but are not limited to A/AAAA, CNAME, NS, MX, TXT, CAA, SRV, and URI. Detailed configuration items are provided to meet specific requirements, such as priority, flag, tag, and weight. In addition, for specific record types such as CERT, SSHFP, SMIMEA, and TLSA, advanced settings such as certificate information and encryption algorithms are supported. Successful and failed record operations are listed separately in the response, allowing you to identify which records were processed successfully and which failed, along with the reasons for failure.
 //
 // @param request - BatchCreateRecordsRequest
 //
@@ -575,7 +583,7 @@ func BatchCreateRecordsWithOptions(client *Client, tmpReq *BatchCreateRecordsReq
 func BatchCreateRecords(client *Client, request *BatchCreateRecordsRequest) (_result *BatchCreateRecordsResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &BatchCreateRecordsResponse{}
-	_body, _err := BatchCreateRecordsWithOptions(client,request, runtime)
+	_body, _err := BatchCreateRecordsWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -669,7 +677,7 @@ func BatchCreateWafRulesWithOptions(client *Client, tmpReq *BatchCreateWafRulesR
 func BatchCreateWafRules(client *Client, request *BatchCreateWafRulesRequest) (_result *BatchCreateWafRulesResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &BatchCreateWafRulesResponse{}
-	_body, _err := BatchCreateWafRulesWithOptions(client,request, runtime)
+	_body, _err := BatchCreateWafRulesWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -743,7 +751,7 @@ func BatchDeleteKvWithOptions(client *Client, tmpReq *BatchDeleteKvRequest, runt
 func BatchDeleteKv(client *Client, request *BatchDeleteKvRequest) (_result *BatchDeleteKvResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &BatchDeleteKvResponse{}
-	_body, _err := BatchDeleteKvWithOptions(client,request, runtime)
+	_body, _err := BatchDeleteKvWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -965,7 +973,7 @@ func BatchDeleteKvWithHighCapacityWithOptions(client *Client, request *BatchDele
 func BatchDeleteKvWithHighCapacity(client *Client, request *BatchDeleteKvWithHighCapacityRequest) (_result *BatchDeleteKvWithHighCapacityResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &BatchDeleteKvWithHighCapacityResponse{}
-	_body, _err := BatchDeleteKvWithHighCapacityWithOptions(client,request, runtime)
+	_body, _err := BatchDeleteKvWithHighCapacityWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -1056,7 +1064,7 @@ func BatchDeleteKvWithHighCapacityAdvance(client *Client, request *BatchDeleteKv
 			ContentType: dara.String(""),
 		}
 		ossHeader = map[string]interface{}{
-			"host":                  dara.StringValue(openapiutil.GetEndpoint(authResponseBody["Endpoint"], dara.Bool(useAccelerate), client.EndpointType)),
+			"host":                  dara.StringValue(authResponseBody["Endpoint"]),
 			"OSSAccessKeyId":        dara.StringValue(authResponseBody["AccessKeyId"]),
 			"policy":                dara.StringValue(authResponseBody["EncodedPolicy"]),
 			"Signature":             dara.StringValue(authResponseBody["Signature"]),
@@ -1064,14 +1072,14 @@ func BatchDeleteKvWithHighCapacityAdvance(client *Client, request *BatchDeleteKv
 			"file":                  fileObj,
 			"success_action_status": "201",
 		}
-		_, _err = _postOSSObject(client,authResponseBody["Bucket"], ossHeader, runtime)
+		_, _err = _uploadOSSObject(client, authResponseBody["Bucket"], ossHeader, dara.Bool(useAccelerate), runtime)
 		if _err != nil {
 			return _result, _err
 		}
 		batchDeleteKvWithHighCapacityReq.Url = dara.String("http://" + dara.StringValue(authResponseBody["Bucket"]) + "." + dara.StringValue(authResponseBody["Endpoint"]) + "/" + dara.StringValue(authResponseBody["ObjectKey"]))
 	}
 
-	batchDeleteKvWithHighCapacityResp, _err := BatchDeleteKvWithHighCapacityWithOptions(client,batchDeleteKvWithHighCapacityReq, runtime)
+	batchDeleteKvWithHighCapacityResp, _err := BatchDeleteKvWithHighCapacityWithOptions(client, batchDeleteKvWithHighCapacityReq, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -1162,7 +1170,7 @@ func BatchGetExpressionFieldsWithOptions(client *Client, tmpReq *BatchGetExpress
 func BatchGetExpressionFields(client *Client, request *BatchGetExpressionFieldsRequest) (_result *BatchGetExpressionFieldsResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &BatchGetExpressionFieldsResponse{}
-	_body, _err := BatchGetExpressionFieldsWithOptions(client,request, runtime)
+	_body, _err := BatchGetExpressionFieldsWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -1236,7 +1244,7 @@ func BatchPutKvWithOptions(client *Client, tmpReq *BatchPutKvRequest, runtime *d
 func BatchPutKv(client *Client, request *BatchPutKvRequest) (_result *BatchPutKvResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &BatchPutKvResponse{}
-	_body, _err := BatchPutKvWithOptions(client,request, runtime)
+	_body, _err := BatchPutKvWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -1482,7 +1490,7 @@ func BatchPutKvWithHighCapacityWithOptions(client *Client, request *BatchPutKvWi
 func BatchPutKvWithHighCapacity(client *Client, request *BatchPutKvWithHighCapacityRequest) (_result *BatchPutKvWithHighCapacityResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &BatchPutKvWithHighCapacityResponse{}
-	_body, _err := BatchPutKvWithHighCapacityWithOptions(client,request, runtime)
+	_body, _err := BatchPutKvWithHighCapacityWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -1573,7 +1581,7 @@ func BatchPutKvWithHighCapacityAdvance(client *Client, request *BatchPutKvWithHi
 			ContentType: dara.String(""),
 		}
 		ossHeader = map[string]interface{}{
-			"host":                  dara.StringValue(openapiutil.GetEndpoint(authResponseBody["Endpoint"], dara.Bool(useAccelerate), client.EndpointType)),
+			"host":                  dara.StringValue(authResponseBody["Endpoint"]),
 			"OSSAccessKeyId":        dara.StringValue(authResponseBody["AccessKeyId"]),
 			"policy":                dara.StringValue(authResponseBody["EncodedPolicy"]),
 			"Signature":             dara.StringValue(authResponseBody["Signature"]),
@@ -1581,14 +1589,14 @@ func BatchPutKvWithHighCapacityAdvance(client *Client, request *BatchPutKvWithHi
 			"file":                  fileObj,
 			"success_action_status": "201",
 		}
-		_, _err = _postOSSObject(client,authResponseBody["Bucket"], ossHeader, runtime)
+		_, _err = _uploadOSSObject(client, authResponseBody["Bucket"], ossHeader, dara.Bool(useAccelerate), runtime)
 		if _err != nil {
 			return _result, _err
 		}
 		batchPutKvWithHighCapacityReq.Url = dara.String("http://" + dara.StringValue(authResponseBody["Bucket"]) + "." + dara.StringValue(authResponseBody["Endpoint"]) + "/" + dara.StringValue(authResponseBody["ObjectKey"]))
 	}
 
-	batchPutKvWithHighCapacityResp, _err := BatchPutKvWithHighCapacityWithOptions(client,batchPutKvWithHighCapacityReq, runtime)
+	batchPutKvWithHighCapacityResp, _err := BatchPutKvWithHighCapacityWithOptions(client, batchPutKvWithHighCapacityReq, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -1683,7 +1691,7 @@ func BatchUpdateWafRulesWithOptions(client *Client, tmpReq *BatchUpdateWafRulesR
 func BatchUpdateWafRules(client *Client, request *BatchUpdateWafRulesRequest) (_result *BatchUpdateWafRulesResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &BatchUpdateWafRulesResponse{}
-	_body, _err := BatchUpdateWafRulesWithOptions(client,request, runtime)
+	_body, _err := BatchUpdateWafRulesWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -1763,7 +1771,7 @@ func BlockObjectWithOptions(client *Client, tmpReq *BlockObjectRequest, runtime 
 func BlockObject(client *Client, request *BlockObjectRequest) (_result *BlockObjectResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &BlockObjectResponse{}
-	_body, _err := BlockObjectWithOptions(client,request, runtime)
+	_body, _err := BlockObjectWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -1805,10 +1813,10 @@ func CheckAssumeSlrRoleWithOptions(client *Client, runtime *dara.RuntimeOptions)
 // 检查实时日志slr角色是否已创建
 //
 // @return CheckAssumeSlrRoleResponse
-func CheckAssumeSlrRole(client *Client, ) (_result *CheckAssumeSlrRoleResponse, _err error) {
+func CheckAssumeSlrRole(client *Client) (_result *CheckAssumeSlrRoleResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &CheckAssumeSlrRoleResponse{}
-	_body, _err := CheckAssumeSlrRoleWithOptions(client,runtime)
+	_body, _err := CheckAssumeSlrRoleWithOptions(client, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -1874,7 +1882,7 @@ func CheckSiteFeaturesMatchPlanWithOptions(client *Client, request *CheckSiteFea
 func CheckSiteFeaturesMatchPlan(client *Client, request *CheckSiteFeaturesMatchPlanRequest) (_result *CheckSiteFeaturesMatchPlanResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &CheckSiteFeaturesMatchPlanResponse{}
-	_body, _err := CheckSiteFeaturesMatchPlanWithOptions(client,request, runtime)
+	_body, _err := CheckSiteFeaturesMatchPlanWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -1936,7 +1944,7 @@ func CheckSiteNameWithOptions(client *Client, request *CheckSiteNameRequest, run
 func CheckSiteName(client *Client, request *CheckSiteNameRequest) (_result *CheckSiteNameResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &CheckSiteNameResponse{}
-	_body, _err := CheckSiteNameWithOptions(client,request, runtime)
+	_body, _err := CheckSiteNameWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -1994,7 +2002,7 @@ func CheckSiteProjectNameWithOptions(client *Client, request *CheckSiteProjectNa
 func CheckSiteProjectName(client *Client, request *CheckSiteProjectNameRequest) (_result *CheckSiteProjectNameResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &CheckSiteProjectNameResponse{}
-	_body, _err := CheckSiteProjectNameWithOptions(client,request, runtime)
+	_body, _err := CheckSiteProjectNameWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -2052,7 +2060,7 @@ func CheckUserProjectNameWithOptions(client *Client, request *CheckUserProjectNa
 func CheckUserProjectName(client *Client, request *CheckUserProjectNameRequest) (_result *CheckUserProjectNameResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &CheckUserProjectNameResponse{}
-	_body, _err := CheckUserProjectNameWithOptions(client,request, runtime)
+	_body, _err := CheckUserProjectNameWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -2118,7 +2126,7 @@ func CloneVersionWithOptions(client *Client, request *CloneVersionRequest, runti
 func CloneVersion(client *Client, request *CloneVersionRequest) (_result *CloneVersionResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &CloneVersionResponse{}
-	_body, _err := CloneVersionWithOptions(client,request, runtime)
+	_body, _err := CloneVersionWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -2188,7 +2196,7 @@ func CommitRoutineStagingCodeWithOptions(client *Client, request *CommitRoutineS
 func CommitRoutineStagingCode(client *Client, request *CommitRoutineStagingCodeRequest) (_result *CommitRoutineStagingCodeResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &CommitRoutineStagingCodeResponse{}
-	_body, _err := CommitRoutineStagingCodeWithOptions(client,request, runtime)
+	_body, _err := CommitRoutineStagingCodeWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -2362,7 +2370,7 @@ func CreateCacheRuleWithOptions(client *Client, request *CreateCacheRuleRequest,
 func CreateCacheRule(client *Client, request *CreateCacheRuleRequest) (_result *CreateCacheRuleResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &CreateCacheRuleResponse{}
-	_body, _err := CreateCacheRuleWithOptions(client,request, runtime)
+	_body, _err := CreateCacheRuleWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -2438,7 +2446,7 @@ func CreateClientCertificateWithOptions(client *Client, request *CreateClientCer
 func CreateClientCertificate(client *Client, request *CreateClientCertificateRequest) (_result *CreateClientCertificateResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &CreateClientCertificateResponse{}
-	_body, _err := CreateClientCertificateWithOptions(client,request, runtime)
+	_body, _err := CreateClientCertificateWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -2532,7 +2540,7 @@ func CreateCompressionRuleWithOptions(client *Client, request *CreateCompression
 func CreateCompressionRule(client *Client, request *CreateCompressionRuleRequest) (_result *CreateCompressionRuleResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &CreateCompressionRuleResponse{}
-	_body, _err := CreateCompressionRuleWithOptions(client,request, runtime)
+	_body, _err := CreateCompressionRuleWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -2638,7 +2646,7 @@ func CreateCustomHostnameWithOptions(client *Client, request *CreateCustomHostna
 func CreateCustomHostname(client *Client, request *CreateCustomHostnameRequest) (_result *CreateCustomHostnameResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &CreateCustomHostnameResponse{}
-	_body, _err := CreateCustomHostnameWithOptions(client,request, runtime)
+	_body, _err := CreateCustomHostnameWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -2728,7 +2736,7 @@ func CreateCustomResponseCodeRuleWithOptions(client *Client, request *CreateCust
 func CreateCustomResponseCodeRule(client *Client, request *CreateCustomResponseCodeRuleRequest) (_result *CreateCustomResponseCodeRuleResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &CreateCustomResponseCodeRuleResponse{}
-	_body, _err := CreateCustomResponseCodeRuleWithOptions(client,request, runtime)
+	_body, _err := CreateCustomResponseCodeRuleWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -2810,7 +2818,7 @@ func CreateCustomScenePolicyWithOptions(client *Client, request *CreateCustomSce
 func CreateCustomScenePolicy(client *Client, request *CreateCustomScenePolicyRequest) (_result *CreateCustomScenePolicyResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &CreateCustomScenePolicyResponse{}
-	_body, _err := CreateCustomScenePolicyWithOptions(client,request, runtime)
+	_body, _err := CreateCustomScenePolicyWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -2928,7 +2936,7 @@ func CreateEdgeContainerAppWithOptions(client *Client, request *CreateEdgeContai
 func CreateEdgeContainerApp(client *Client, request *CreateEdgeContainerAppRequest) (_result *CreateEdgeContainerAppResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &CreateEdgeContainerAppResponse{}
-	_body, _err := CreateEdgeContainerAppWithOptions(client,request, runtime)
+	_body, _err := CreateEdgeContainerAppWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -3002,7 +3010,7 @@ func CreateEdgeContainerAppImageSecretWithOptions(client *Client, request *Creat
 func CreateEdgeContainerAppImageSecret(client *Client, request *CreateEdgeContainerAppImageSecretRequest) (_result *CreateEdgeContainerAppImageSecretResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &CreateEdgeContainerAppImageSecretResponse{}
-	_body, _err := CreateEdgeContainerAppImageSecretWithOptions(client,request, runtime)
+	_body, _err := CreateEdgeContainerAppImageSecretWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -3012,7 +3020,13 @@ func CreateEdgeContainerAppImageSecret(client *Client, request *CreateEdgeContai
 
 // Summary:
 //
-// Creates an associated domain name for an edge container application. When a user sends a request from a client to access the associated domain name, the request is forwarded to the edge application deployed by the user.
+// Creates an associated domain name for an edge container application. Requests sent from clients to the associated domain name are forwarded to the deployed edge application.
+//
+// Description:
+//
+// Creates an associated domain name for an edge container application. Requests sent from clients to the associated domain name are forwarded to the deployed edge application.
+//
+// Before calling this operation, you must activate the Edge Container service and create an edge container application. You can obtain the AppId by calling CreateEdgeContainerApp to create an application, or by calling ListEdgeContainerApps to query existing applications.
 //
 // @param request - CreateEdgeContainerAppRecordRequest
 //
@@ -3064,7 +3078,13 @@ func CreateEdgeContainerAppRecordWithOptions(client *Client, request *CreateEdge
 
 // Summary:
 //
-// Creates an associated domain name for an edge container application. When a user sends a request from a client to access the associated domain name, the request is forwarded to the edge application deployed by the user.
+// Creates an associated domain name for an edge container application. Requests sent from clients to the associated domain name are forwarded to the deployed edge application.
+//
+// Description:
+//
+// Creates an associated domain name for an edge container application. Requests sent from clients to the associated domain name are forwarded to the deployed edge application.
+//
+// Before calling this operation, you must activate the Edge Container service and create an edge container application. You can obtain the AppId by calling CreateEdgeContainerApp to create an application, or by calling ListEdgeContainerApps to query existing applications.
 //
 // @param request - CreateEdgeContainerAppRecordRequest
 //
@@ -3072,7 +3092,7 @@ func CreateEdgeContainerAppRecordWithOptions(client *Client, request *CreateEdge
 func CreateEdgeContainerAppRecord(client *Client, request *CreateEdgeContainerAppRecordRequest) (_result *CreateEdgeContainerAppRecordResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &CreateEdgeContainerAppRecordResponse{}
-	_body, _err := CreateEdgeContainerAppRecordWithOptions(client,request, runtime)
+	_body, _err := CreateEdgeContainerAppRecordWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -3168,7 +3188,7 @@ func CreateEdgeContainerAppVersionWithOptions(client *Client, tmpReq *CreateEdge
 func CreateEdgeContainerAppVersion(client *Client, request *CreateEdgeContainerAppVersionRequest) (_result *CreateEdgeContainerAppVersionResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &CreateEdgeContainerAppVersionResponse{}
-	_body, _err := CreateEdgeContainerAppVersionWithOptions(client,request, runtime)
+	_body, _err := CreateEdgeContainerAppVersionWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -3178,7 +3198,13 @@ func CreateEdgeContainerAppVersion(client *Client, request *CreateEdgeContainerA
 
 // Summary:
 //
-// Creates a site environment.
+// Creates a new site environment.
+//
+// Description:
+//
+// Creates a new site environment.
+//
+// Before calling this operation, enable version management for the site by calling ActivateVersionManagement. If version management is not enabled for the site, the operation returns SiteEnvironment.NotExist.
 //
 // @param request - CreateEnvironmentRequest
 //
@@ -3234,7 +3260,13 @@ func CreateEnvironmentWithOptions(client *Client, request *CreateEnvironmentRequ
 
 // Summary:
 //
-// Creates a site environment.
+// Creates a new site environment.
+//
+// Description:
+//
+// Creates a new site environment.
+//
+// Before calling this operation, enable version management for the site by calling ActivateVersionManagement. If version management is not enabled for the site, the operation returns SiteEnvironment.NotExist.
 //
 // @param request - CreateEnvironmentRequest
 //
@@ -3242,7 +3274,7 @@ func CreateEnvironmentWithOptions(client *Client, request *CreateEnvironmentRequ
 func CreateEnvironment(client *Client, request *CreateEnvironmentRequest) (_result *CreateEnvironmentResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &CreateEnvironmentResponse{}
-	_body, _err := CreateEnvironmentWithOptions(client,request, runtime)
+	_body, _err := CreateEnvironmentWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -3252,7 +3284,7 @@ func CreateEnvironment(client *Client, request *CreateEnvironmentRequest) (_resu
 
 // Summary:
 //
-// Creates an error code redirect rule.
+// Creates an error code redirection rule.
 //
 // @param tmpReq - CreateErrorPagesRedirectRuleRequest
 //
@@ -3326,7 +3358,7 @@ func CreateErrorPagesRedirectRuleWithOptions(client *Client, tmpReq *CreateError
 
 // Summary:
 //
-// Creates an error code redirect rule.
+// Creates an error code redirection rule.
 //
 // @param request - CreateErrorPagesRedirectRuleRequest
 //
@@ -3334,7 +3366,7 @@ func CreateErrorPagesRedirectRuleWithOptions(client *Client, tmpReq *CreateError
 func CreateErrorPagesRedirectRule(client *Client, request *CreateErrorPagesRedirectRuleRequest) (_result *CreateErrorPagesRedirectRuleResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &CreateErrorPagesRedirectRuleResponse{}
-	_body, _err := CreateErrorPagesRedirectRuleWithOptions(client,request, runtime)
+	_body, _err := CreateErrorPagesRedirectRuleWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -3426,7 +3458,7 @@ func CreateHttpIncomingRequestHeaderModificationRuleWithOptions(client *Client, 
 func CreateHttpIncomingRequestHeaderModificationRule(client *Client, request *CreateHttpIncomingRequestHeaderModificationRuleRequest) (_result *CreateHttpIncomingRequestHeaderModificationRuleResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &CreateHttpIncomingRequestHeaderModificationRuleResponse{}
-	_body, _err := CreateHttpIncomingRequestHeaderModificationRuleWithOptions(client,request, runtime)
+	_body, _err := CreateHttpIncomingRequestHeaderModificationRuleWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -3518,7 +3550,7 @@ func CreateHttpIncomingResponseHeaderModificationRuleWithOptions(client *Client,
 func CreateHttpIncomingResponseHeaderModificationRule(client *Client, request *CreateHttpIncomingResponseHeaderModificationRuleRequest) (_result *CreateHttpIncomingResponseHeaderModificationRuleResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &CreateHttpIncomingResponseHeaderModificationRuleResponse{}
-	_body, _err := CreateHttpIncomingResponseHeaderModificationRuleWithOptions(client,request, runtime)
+	_body, _err := CreateHttpIncomingResponseHeaderModificationRuleWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -3610,7 +3642,7 @@ func CreateHttpRequestHeaderModificationRuleWithOptions(client *Client, tmpReq *
 func CreateHttpRequestHeaderModificationRule(client *Client, request *CreateHttpRequestHeaderModificationRuleRequest) (_result *CreateHttpRequestHeaderModificationRuleResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &CreateHttpRequestHeaderModificationRuleResponse{}
-	_body, _err := CreateHttpRequestHeaderModificationRuleWithOptions(client,request, runtime)
+	_body, _err := CreateHttpRequestHeaderModificationRuleWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -3702,7 +3734,7 @@ func CreateHttpResponseHeaderModificationRuleWithOptions(client *Client, tmpReq 
 func CreateHttpResponseHeaderModificationRule(client *Client, request *CreateHttpResponseHeaderModificationRuleRequest) (_result *CreateHttpResponseHeaderModificationRuleResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &CreateHttpResponseHeaderModificationRuleResponse{}
-	_body, _err := CreateHttpResponseHeaderModificationRuleWithOptions(client,request, runtime)
+	_body, _err := CreateHttpResponseHeaderModificationRuleWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -3836,7 +3868,7 @@ func CreateHttpsApplicationConfigurationWithOptions(client *Client, request *Cre
 func CreateHttpsApplicationConfiguration(client *Client, request *CreateHttpsApplicationConfigurationRequest) (_result *CreateHttpsApplicationConfigurationResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &CreateHttpsApplicationConfigurationResponse{}
-	_body, _err := CreateHttpsApplicationConfigurationWithOptions(client,request, runtime)
+	_body, _err := CreateHttpsApplicationConfigurationWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -3846,11 +3878,11 @@ func CreateHttpsApplicationConfiguration(client *Client, request *CreateHttpsApp
 
 // Summary:
 //
-// Create HTTPS basic configuration for a site.
+// Creates the basic HTTPS configuration for a site.
 //
 // Description:
 //
-// A site supports only one global configuration (without Rule-related parameters). To exceed this limit, you must provide the RuleName, Rule, and RuleEnable parameters to create a rule-based configuration.
+// A site supports only one global configuration without Rule-related parameters. To create additional rule configurations, you must provide the RuleName, Rule, and RuleEnable parameters at the same time.
 //
 // @param request - CreateHttpsBasicConfigurationRequest
 //
@@ -3950,11 +3982,11 @@ func CreateHttpsBasicConfigurationWithOptions(client *Client, request *CreateHtt
 
 // Summary:
 //
-// Create HTTPS basic configuration for a site.
+// Creates the basic HTTPS configuration for a site.
 //
 // Description:
 //
-// A site supports only one global configuration (without Rule-related parameters). To exceed this limit, you must provide the RuleName, Rule, and RuleEnable parameters to create a rule-based configuration.
+// A site supports only one global configuration without Rule-related parameters. To create additional rule configurations, you must provide the RuleName, Rule, and RuleEnable parameters at the same time.
 //
 // @param request - CreateHttpsBasicConfigurationRequest
 //
@@ -3962,7 +3994,7 @@ func CreateHttpsBasicConfigurationWithOptions(client *Client, request *CreateHtt
 func CreateHttpsBasicConfiguration(client *Client, request *CreateHttpsBasicConfigurationRequest) (_result *CreateHttpsBasicConfigurationResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &CreateHttpsBasicConfigurationResponse{}
-	_body, _err := CreateHttpsBasicConfigurationWithOptions(client,request, runtime)
+	_body, _err := CreateHttpsBasicConfigurationWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -4056,7 +4088,7 @@ func CreateImageTransformWithOptions(client *Client, request *CreateImageTransfo
 func CreateImageTransform(client *Client, request *CreateImageTransformRequest) (_result *CreateImageTransformResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &CreateImageTransformResponse{}
-	_body, _err := CreateImageTransformWithOptions(client,request, runtime)
+	_body, _err := CreateImageTransformWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -4122,7 +4154,7 @@ func CreateKvNamespaceWithOptions(client *Client, request *CreateKvNamespaceRequ
 func CreateKvNamespace(client *Client, request *CreateKvNamespaceRequest) (_result *CreateKvNamespaceResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &CreateKvNamespaceResponse{}
-	_body, _err := CreateKvNamespaceWithOptions(client,request, runtime)
+	_body, _err := CreateKvNamespaceWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -4202,7 +4234,7 @@ func CreateListWithOptions(client *Client, tmpReq *CreateListRequest, runtime *d
 func CreateList(client *Client, request *CreateListRequest) (_result *CreateListResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &CreateListResponse{}
-	_body, _err := CreateListWithOptions(client,request, runtime)
+	_body, _err := CreateListWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -4354,7 +4386,7 @@ func CreateLoadBalancerWithOptions(client *Client, tmpReq *CreateLoadBalancerReq
 func CreateLoadBalancer(client *Client, request *CreateLoadBalancerRequest) (_result *CreateLoadBalancerResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &CreateLoadBalancerResponse{}
-	_body, _err := CreateLoadBalancerWithOptions(client,request, runtime)
+	_body, _err := CreateLoadBalancerWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -4368,7 +4400,9 @@ func CreateLoadBalancer(client *Client, request *CreateLoadBalancerRequest) (_re
 //
 // Description:
 //
-// The site plan must be Standard Edition or higher to use the WebSocket feature. In addition, when you call this API operation, you must specify at least one feature configuration parameter. Specifying only SiteId returns an error.
+// The site plan must be Standard Edition or higher to use the WebSocket feature. Additionally, when you call this API operation, you must provide at least one feature configuration parameter. Providing only SiteId returns an error.
+//
+// Each site allows only one global configuration per feature (without passing RuleName, Rule, and RuleEnable). Repeatedly creating a global configuration returns ConfExceedLimit.
 //
 // @param request - CreateNetworkOptimizationRequest
 //
@@ -4456,7 +4490,9 @@ func CreateNetworkOptimizationWithOptions(client *Client, request *CreateNetwork
 //
 // Description:
 //
-// The site plan must be Standard Edition or higher to use the WebSocket feature. In addition, when you call this API operation, you must specify at least one feature configuration parameter. Specifying only SiteId returns an error.
+// The site plan must be Standard Edition or higher to use the WebSocket feature. Additionally, when you call this API operation, you must provide at least one feature configuration parameter. Providing only SiteId returns an error.
+//
+// Each site allows only one global configuration per feature (without passing RuleName, Rule, and RuleEnable). Repeatedly creating a global configuration returns ConfExceedLimit.
 //
 // @param request - CreateNetworkOptimizationRequest
 //
@@ -4464,7 +4500,7 @@ func CreateNetworkOptimizationWithOptions(client *Client, request *CreateNetwork
 func CreateNetworkOptimization(client *Client, request *CreateNetworkOptimizationRequest) (_result *CreateNetworkOptimizationResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &CreateNetworkOptimizationResponse{}
-	_body, _err := CreateNetworkOptimizationWithOptions(client,request, runtime)
+	_body, _err := CreateNetworkOptimizationWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -4474,11 +4510,11 @@ func CreateNetworkOptimization(client *Client, request *CreateNetworkOptimizatio
 
 // Summary:
 //
-// Creates an origin pool for a site. You can then use the origin pool with a Server Load Balancer or for direct back-to-origin requests.
+// Creates an origin IPAM pool for a site. The created origin IPAM pool can be used for load balancing or direct back-to-origin routing in records.
 //
 // Description:
 //
-// You can add multiple origins to an origin pool, such as a domain name, IP, OSS, or S3. Back-to-origin authentication is available for OSS and S3 origins.
+// You can add multiple origin servers to an origin pool. Origin servers of domain name, IP address, OSS, and S3 types are supported. Back-to-origin authentication is supported for OSS and S3 origin servers.
 //
 // @param tmpReq - CreateOriginPoolRequest
 //
@@ -4540,11 +4576,11 @@ func CreateOriginPoolWithOptions(client *Client, tmpReq *CreateOriginPoolRequest
 
 // Summary:
 //
-// Creates an origin pool for a site. You can then use the origin pool with a Server Load Balancer or for direct back-to-origin requests.
+// Creates an origin IPAM pool for a site. The created origin IPAM pool can be used for load balancing or direct back-to-origin routing in records.
 //
 // Description:
 //
-// You can add multiple origins to an origin pool, such as a domain name, IP, OSS, or S3. Back-to-origin authentication is available for OSS and S3 origins.
+// You can add multiple origin servers to an origin pool. Origin servers of domain name, IP address, OSS, and S3 types are supported. Back-to-origin authentication is supported for OSS and S3 origin servers.
 //
 // @param request - CreateOriginPoolRequest
 //
@@ -4552,7 +4588,7 @@ func CreateOriginPoolWithOptions(client *Client, tmpReq *CreateOriginPoolRequest
 func CreateOriginPool(client *Client, request *CreateOriginPoolRequest) (_result *CreateOriginPoolResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &CreateOriginPoolResponse{}
-	_body, _err := CreateOriginPoolWithOptions(client,request, runtime)
+	_body, _err := CreateOriginPoolWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -4618,7 +4654,7 @@ func CreateOriginProtectionWithOptions(client *Client, request *CreateOriginProt
 func CreateOriginProtection(client *Client, request *CreateOriginProtectionRequest) (_result *CreateOriginProtectionResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &CreateOriginProtectionResponse{}
-	_body, _err := CreateOriginProtectionWithOptions(client,request, runtime)
+	_body, _err := CreateOriginProtectionWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -4764,7 +4800,7 @@ func CreateOriginRuleWithOptions(client *Client, request *CreateOriginRuleReques
 func CreateOriginRule(client *Client, request *CreateOriginRuleRequest) (_result *CreateOriginRuleResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &CreateOriginRuleResponse{}
-	_body, _err := CreateOriginRuleWithOptions(client,request, runtime)
+	_body, _err := CreateOriginRuleWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -4848,7 +4884,7 @@ func CreatePageWithOptions(client *Client, tmpReq *CreatePageRequest, runtime *d
 func CreatePage(client *Client, request *CreatePageRequest) (_result *CreatePageResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &CreatePageResponse{}
-	_body, _err := CreatePageWithOptions(client,request, runtime)
+	_body, _err := CreatePageWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -4858,7 +4894,11 @@ func CreatePage(client *Client, request *CreatePageRequest) (_result *CreatePage
 
 // Summary:
 //
-// Creates a DNS record under a site.
+// Creates a DNS record for a site.
+//
+// Description:
+//
+// Creates a DNS record for a site. When the origin server type is tunnel_route, the record points to an existing tunnel route, and Edge Security Acceleration (ESA) routes back-to-origin traffic to cloud resources in a VPC.
 //
 // @param tmpReq - CreateRecordRequest
 //
@@ -4960,7 +5000,11 @@ func CreateRecordWithOptions(client *Client, tmpReq *CreateRecordRequest, runtim
 
 // Summary:
 //
-// Creates a DNS record under a site.
+// Creates a DNS record for a site.
+//
+// Description:
+//
+// Creates a DNS record for a site. When the origin server type is tunnel_route, the record points to an existing tunnel route, and Edge Security Acceleration (ESA) routes back-to-origin traffic to cloud resources in a VPC.
 //
 // @param request - CreateRecordRequest
 //
@@ -4968,7 +5012,7 @@ func CreateRecordWithOptions(client *Client, tmpReq *CreateRecordRequest, runtim
 func CreateRecord(client *Client, request *CreateRecordRequest) (_result *CreateRecordResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &CreateRecordResponse{}
-	_body, _err := CreateRecordWithOptions(client,request, runtime)
+	_body, _err := CreateRecordWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -5066,7 +5110,7 @@ func CreateRedirectRuleWithOptions(client *Client, request *CreateRedirectRuleRe
 func CreateRedirectRule(client *Client, request *CreateRedirectRuleRequest) (_result *CreateRedirectRuleResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &CreateRedirectRuleResponse{}
-	_body, _err := CreateRedirectRuleWithOptions(client,request, runtime)
+	_body, _err := CreateRedirectRuleWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -5164,7 +5208,7 @@ func CreateRewriteUrlRuleWithOptions(client *Client, request *CreateRewriteUrlRu
 func CreateRewriteUrlRule(client *Client, request *CreateRewriteUrlRuleRequest) (_result *CreateRewriteUrlRuleResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &CreateRewriteUrlRuleResponse{}
-	_body, _err := CreateRewriteUrlRuleWithOptions(client,request, runtime)
+	_body, _err := CreateRewriteUrlRuleWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -5234,7 +5278,7 @@ func CreateRoutineWithOptions(client *Client, request *CreateRoutineRequest, run
 func CreateRoutine(client *Client, request *CreateRoutineRequest) (_result *CreateRoutineResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &CreateRoutineResponse{}
-	_body, _err := CreateRoutineWithOptions(client,request, runtime)
+	_body, _err := CreateRoutineWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -5304,7 +5348,7 @@ func CreateRoutineBuildWithOptions(client *Client, request *CreateRoutineBuildRe
 func CreateRoutineBuild(client *Client, request *CreateRoutineBuildRequest) (_result *CreateRoutineBuildResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &CreateRoutineBuildResponse{}
-	_body, _err := CreateRoutineBuildWithOptions(client,request, runtime)
+	_body, _err := CreateRoutineBuildWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -5314,7 +5358,7 @@ func CreateRoutineBuild(client *Client, request *CreateRoutineBuildRequest) (_re
 
 // Summary:
 //
-// Creates an Edge Routine (ER) build configuration.
+// Creates an Edge Routine build configuration.
 //
 // @param tmpReq - CreateRoutineBuildConfigurationRequest
 //
@@ -5420,7 +5464,7 @@ func CreateRoutineBuildConfigurationWithOptions(client *Client, tmpReq *CreateRo
 
 // Summary:
 //
-// Creates an Edge Routine (ER) build configuration.
+// Creates an Edge Routine build configuration.
 //
 // @param request - CreateRoutineBuildConfigurationRequest
 //
@@ -5428,7 +5472,7 @@ func CreateRoutineBuildConfigurationWithOptions(client *Client, tmpReq *CreateRo
 func CreateRoutineBuildConfiguration(client *Client, request *CreateRoutineBuildConfigurationRequest) (_result *CreateRoutineBuildConfigurationResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &CreateRoutineBuildConfigurationResponse{}
-	_body, _err := CreateRoutineBuildConfigurationWithOptions(client,request, runtime)
+	_body, _err := CreateRoutineBuildConfigurationWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -5524,7 +5568,7 @@ func CreateRoutineCodeDeploymentWithOptions(client *Client, tmpReq *CreateRoutin
 func CreateRoutineCodeDeployment(client *Client, request *CreateRoutineCodeDeploymentRequest) (_result *CreateRoutineCodeDeploymentResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &CreateRoutineCodeDeploymentResponse{}
-	_body, _err := CreateRoutineCodeDeploymentWithOptions(client,request, runtime)
+	_body, _err := CreateRoutineCodeDeploymentWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -5594,7 +5638,7 @@ func CreateRoutineRelatedRecordWithOptions(client *Client, request *CreateRoutin
 func CreateRoutineRelatedRecord(client *Client, request *CreateRoutineRelatedRecordRequest) (_result *CreateRoutineRelatedRecordResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &CreateRoutineRelatedRecordResponse{}
-	_body, _err := CreateRoutineRelatedRecordWithOptions(client,request, runtime)
+	_body, _err := CreateRoutineRelatedRecordWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -5688,7 +5732,7 @@ func CreateRoutineRouteWithOptions(client *Client, request *CreateRoutineRouteRe
 func CreateRoutineRoute(client *Client, request *CreateRoutineRouteRequest) (_result *CreateRoutineRouteResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &CreateRoutineRouteResponse{}
-	_body, _err := CreateRoutineRouteWithOptions(client,request, runtime)
+	_body, _err := CreateRoutineRouteWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -5776,7 +5820,7 @@ func CreateRoutineWithAssetsCodeVersionWithOptions(client *Client, tmpReq *Creat
 func CreateRoutineWithAssetsCodeVersion(client *Client, request *CreateRoutineWithAssetsCodeVersionRequest) (_result *CreateRoutineWithAssetsCodeVersionResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &CreateRoutineWithAssetsCodeVersionResponse{}
-	_body, _err := CreateRoutineWithAssetsCodeVersionWithOptions(client,request, runtime)
+	_body, _err := CreateRoutineWithAssetsCodeVersionWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -5850,7 +5894,7 @@ func CreateScheduledPreloadExecutionsWithOptions(client *Client, tmpReq *CreateS
 func CreateScheduledPreloadExecutions(client *Client, request *CreateScheduledPreloadExecutionsRequest) (_result *CreateScheduledPreloadExecutionsResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &CreateScheduledPreloadExecutionsResponse{}
-	_body, _err := CreateScheduledPreloadExecutionsWithOptions(client,request, runtime)
+	_body, _err := CreateScheduledPreloadExecutionsWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -5928,7 +5972,7 @@ func CreateScheduledPreloadJobWithOptions(client *Client, request *CreateSchedul
 func CreateScheduledPreloadJob(client *Client, request *CreateScheduledPreloadJobRequest) (_result *CreateScheduledPreloadJobResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &CreateScheduledPreloadJobResponse{}
-	_body, _err := CreateScheduledPreloadJobWithOptions(client,request, runtime)
+	_body, _err := CreateScheduledPreloadJobWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -5942,11 +5986,11 @@ func CreateScheduledPreloadJob(client *Client, request *CreateScheduledPreloadJo
 //
 // Description:
 //
-// - Before you create a site, you must have an available plan instance.
+// - You must have an available plan instance before you create a site.
 //
-// - If the acceleration region is set to the Chinese mainland or global, the domain name of the site must have an ICP filing.
+// - If the acceleration region is set to the Chinese mainland or global, the site domain name must have an ICP filing.
 //
-// - Each user can call this API operation up to 100 times per hour.
+// - You can call this operation up to 100 times per hour.
 //
 // @param request - CreateSiteRequest
 //
@@ -6014,11 +6058,11 @@ func CreateSiteWithOptions(client *Client, request *CreateSiteRequest, runtime *
 //
 // Description:
 //
-// - Before you create a site, you must have an available plan instance.
+// - You must have an available plan instance before you create a site.
 //
-// - If the acceleration region is set to the Chinese mainland or global, the domain name of the site must have an ICP filing.
+// - If the acceleration region is set to the Chinese mainland or global, the site domain name must have an ICP filing.
 //
-// - Each user can call this API operation up to 100 times per hour.
+// - You can call this operation up to 100 times per hour.
 //
 // @param request - CreateSiteRequest
 //
@@ -6026,7 +6070,7 @@ func CreateSiteWithOptions(client *Client, request *CreateSiteRequest, runtime *
 func CreateSite(client *Client, request *CreateSiteRequest) (_result *CreateSiteResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &CreateSiteResponse{}
-	_body, _err := CreateSiteWithOptions(client,request, runtime)
+	_body, _err := CreateSiteWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -6130,7 +6174,7 @@ func CreateSiteCustomLogWithOptions(client *Client, tmpReq *CreateSiteCustomLogR
 func CreateSiteCustomLog(client *Client, request *CreateSiteCustomLogRequest) (_result *CreateSiteCustomLogResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &CreateSiteCustomLogResponse{}
-	_body, _err := CreateSiteCustomLogWithOptions(client,request, runtime)
+	_body, _err := CreateSiteCustomLogWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -6270,7 +6314,7 @@ func CreateSiteDeliveryTaskWithOptions(client *Client, tmpReq *CreateSiteDeliver
 func CreateSiteDeliveryTask(client *Client, request *CreateSiteDeliveryTaskRequest) (_result *CreateSiteDeliveryTaskResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &CreateSiteDeliveryTaskResponse{}
-	_body, _err := CreateSiteDeliveryTaskWithOptions(client,request, runtime)
+	_body, _err := CreateSiteDeliveryTaskWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -6358,7 +6402,7 @@ func CreateSliderCaptchaPageWithOptions(client *Client, tmpReq *CreateSliderCapt
 func CreateSliderCaptchaPage(client *Client, request *CreateSliderCaptchaPageRequest) (_result *CreateSliderCaptchaPageResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &CreateSliderCaptchaPageResponse{}
-	_body, _err := CreateSliderCaptchaPageWithOptions(client,request, runtime)
+	_body, _err := CreateSliderCaptchaPageWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -6400,10 +6444,10 @@ func CreateSlrRoleForRealtimeLogWithOptions(client *Client, runtime *dara.Runtim
 // 创建一个实时日志slr角色
 //
 // @return CreateSlrRoleForRealtimeLogResponse
-func CreateSlrRoleForRealtimeLog(client *Client, ) (_result *CreateSlrRoleForRealtimeLogResponse, _err error) {
+func CreateSlrRoleForRealtimeLog(client *Client) (_result *CreateSlrRoleForRealtimeLogResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &CreateSlrRoleForRealtimeLogResponse{}
-	_body, _err := CreateSlrRoleForRealtimeLogWithOptions(client,runtime)
+	_body, _err := CreateSlrRoleForRealtimeLogWithOptions(client, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -6507,7 +6551,107 @@ func CreateTransportLayerApplicationWithOptions(client *Client, tmpReq *CreateTr
 func CreateTransportLayerApplication(client *Client, request *CreateTransportLayerApplicationRequest) (_result *CreateTransportLayerApplicationResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &CreateTransportLayerApplicationResponse{}
-	_body, _err := CreateTransportLayerApplicationWithOptions(client,request, runtime)
+	_body, _err := CreateTransportLayerApplicationWithOptions(client, request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Creates a tunnel route in an existing VPC tunnel to specify the cloud resources in the VPC for Edge Security Acceleration (ESA) back-to-origin access. This is an asynchronous operation. The operation returns the init status. You can call GetTunnelRoute to query the status. A status of active indicates that the creation is complete.
+//
+// Description:
+//
+// Creates a tunnel route in an existing VPC tunnel to specify the cloud resources in the VPC for Edge Security Acceleration (ESA) back-to-origin access. After the request is accepted, the route is in the init status and changes to active after the configuration is complete.
+//
+// @param tmpReq - CreateTunnelRouteRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return CreateTunnelRouteResponse
+func CreateTunnelRouteWithOptions(client *Client, tmpReq *CreateTunnelRouteRequest, runtime *dara.RuntimeOptions) (_result *CreateTunnelRouteResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = tmpReq.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	request := &CreateTunnelRouteShrinkRequest{}
+	openapiutil.Convert(tmpReq, request)
+	if !dara.IsNil(tmpReq.VSwitchIds) {
+		request.VSwitchIdsShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.VSwitchIds, dara.String("VSwitchIds"), dara.String("json"))
+	}
+
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.Description) {
+		query["Description"] = request.Description
+	}
+
+	if !dara.IsNil(request.Endpoint) {
+		query["Endpoint"] = request.Endpoint
+	}
+
+	if !dara.IsNil(request.Region) {
+		query["Region"] = request.Region
+	}
+
+	if !dara.IsNil(request.Type) {
+		query["Type"] = request.Type
+	}
+
+	if !dara.IsNil(request.VSwitchIdsShrink) {
+		query["VSwitchIds"] = request.VSwitchIdsShrink
+	}
+
+	if !dara.IsNil(request.VpcId) {
+		query["VpcId"] = request.VpcId
+	}
+
+	if !dara.IsNil(request.VpcTunnelId) {
+		query["VpcTunnelId"] = request.VpcTunnelId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("CreateTunnelRoute"),
+		Version:     dara.String("2024-09-10"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &CreateTunnelRouteResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Creates a tunnel route in an existing VPC tunnel to specify the cloud resources in the VPC for Edge Security Acceleration (ESA) back-to-origin access. This is an asynchronous operation. The operation returns the init status. You can call GetTunnelRoute to query the status. A status of active indicates that the creation is complete.
+//
+// Description:
+//
+// Creates a tunnel route in an existing VPC tunnel to specify the cloud resources in the VPC for Edge Security Acceleration (ESA) back-to-origin access. After the request is accepted, the route is in the init status and changes to active after the configuration is complete.
+//
+// @param request - CreateTunnelRouteRequest
+//
+// @return CreateTunnelRouteResponse
+func CreateTunnelRoute(client *Client, request *CreateTunnelRouteRequest) (_result *CreateTunnelRouteResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &CreateTunnelRouteResponse{}
+	_body, _err := CreateTunnelRouteWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -6577,7 +6721,7 @@ func CreateUrlObservationWithOptions(client *Client, request *CreateUrlObservati
 func CreateUrlObservation(client *Client, request *CreateUrlObservationRequest) (_result *CreateUrlObservationResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &CreateUrlObservationResponse{}
-	_body, _err := CreateUrlObservationWithOptions(client,request, runtime)
+	_body, _err := CreateUrlObservationWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -6749,7 +6893,7 @@ func CreateUserDeliveryTaskWithOptions(client *Client, tmpReq *CreateUserDeliver
 func CreateUserDeliveryTask(client *Client, request *CreateUserDeliveryTaskRequest) (_result *CreateUserDeliveryTaskResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &CreateUserDeliveryTaskResponse{}
-	_body, _err := CreateUserDeliveryTaskWithOptions(client,request, runtime)
+	_body, _err := CreateUserDeliveryTaskWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -6891,7 +7035,7 @@ func CreateUserWafRulesetWithOptions(client *Client, tmpReq *CreateUserWafRulese
 func CreateUserWafRuleset(client *Client, request *CreateUserWafRulesetRequest) (_result *CreateUserWafRulesetResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &CreateUserWafRulesetResponse{}
-	_body, _err := CreateUserWafRulesetWithOptions(client,request, runtime)
+	_body, _err := CreateUserWafRulesetWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -6997,7 +7141,91 @@ func CreateVideoProcessingWithOptions(client *Client, request *CreateVideoProces
 func CreateVideoProcessing(client *Client, request *CreateVideoProcessingRequest) (_result *CreateVideoProcessingResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &CreateVideoProcessingResponse{}
-	_body, _err := CreateVideoProcessingWithOptions(client,request, runtime)
+	_body, _err := CreateVideoProcessingWithOptions(client, request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Creates a VPC tunnel and adds 1 to 20 tunnel routes at the same time for Edge Security Acceleration (ESA) back-to-origin access to cloud resources in the VPC. The creation is an asynchronous operation. The API returns the init status. You can call GetVpcTunnel to query the status. A status of active indicates that the creation is complete.
+//
+// Description:
+//
+// A VPC tunnel is used for ESA back-to-origin access to cloud resources in your VPC. Specific cloud resources are specified by tunnel routes under the tunnel. You can pass 1 to 20 routes at a time during creation. After the API accepts the request, the tunnel is in the init status and changes to active after the configuration is complete.
+//
+// @param tmpReq - CreateVpcTunnelRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return CreateVpcTunnelResponse
+func CreateVpcTunnelWithOptions(client *Client, tmpReq *CreateVpcTunnelRequest, runtime *dara.RuntimeOptions) (_result *CreateVpcTunnelResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = tmpReq.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	request := &CreateVpcTunnelShrinkRequest{}
+	openapiutil.Convert(tmpReq, request)
+	if !dara.IsNil(tmpReq.Routes) {
+		request.RoutesShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.Routes, dara.String("Routes"), dara.String("json"))
+	}
+
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.Description) {
+		query["Description"] = request.Description
+	}
+
+	if !dara.IsNil(request.Name) {
+		query["Name"] = request.Name
+	}
+
+	if !dara.IsNil(request.RoutesShrink) {
+		query["Routes"] = request.RoutesShrink
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("CreateVpcTunnel"),
+		Version:     dara.String("2024-09-10"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &CreateVpcTunnelResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Creates a VPC tunnel and adds 1 to 20 tunnel routes at the same time for Edge Security Acceleration (ESA) back-to-origin access to cloud resources in the VPC. The creation is an asynchronous operation. The API returns the init status. You can call GetVpcTunnel to query the status. A status of active indicates that the creation is complete.
+//
+// Description:
+//
+// A VPC tunnel is used for ESA back-to-origin access to cloud resources in your VPC. Specific cloud resources are specified by tunnel routes under the tunnel. You can pass 1 to 20 routes at a time during creation. After the API accepts the request, the tunnel is in the init status and changes to active after the configuration is complete.
+//
+// @param request - CreateVpcTunnelRequest
+//
+// @return CreateVpcTunnelResponse
+func CreateVpcTunnel(client *Client, request *CreateVpcTunnelRequest) (_result *CreateVpcTunnelResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &CreateVpcTunnelResponse{}
+	_body, _err := CreateVpcTunnelWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -7083,7 +7311,7 @@ func CreateWafRuleWithOptions(client *Client, tmpReq *CreateWafRuleRequest, runt
 func CreateWafRule(client *Client, request *CreateWafRuleRequest) (_result *CreateWafRuleResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &CreateWafRuleResponse{}
-	_body, _err := CreateWafRuleWithOptions(client,request, runtime)
+	_body, _err := CreateWafRuleWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -7159,7 +7387,7 @@ func CreateWafRulesetWithOptions(client *Client, request *CreateWafRulesetReques
 func CreateWafRuleset(client *Client, request *CreateWafRulesetRequest) (_result *CreateWafRulesetResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &CreateWafRulesetResponse{}
-	_body, _err := CreateWafRulesetWithOptions(client,request, runtime)
+	_body, _err := CreateWafRulesetWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -7291,7 +7519,7 @@ func CreateWaitingRoomWithOptions(client *Client, tmpReq *CreateWaitingRoomReque
 func CreateWaitingRoom(client *Client, request *CreateWaitingRoomRequest) (_result *CreateWaitingRoomResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &CreateWaitingRoomResponse{}
-	_body, _err := CreateWaitingRoomWithOptions(client,request, runtime)
+	_body, _err := CreateWaitingRoomWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -7437,7 +7665,7 @@ func CreateWaitingRoomEventWithOptions(client *Client, request *CreateWaitingRoo
 func CreateWaitingRoomEvent(client *Client, request *CreateWaitingRoomEventRequest) (_result *CreateWaitingRoomEventResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &CreateWaitingRoomEventResponse{}
-	_body, _err := CreateWaitingRoomEventWithOptions(client,request, runtime)
+	_body, _err := CreateWaitingRoomEventWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -7523,7 +7751,7 @@ func CreateWaitingRoomRuleWithOptions(client *Client, request *CreateWaitingRoom
 func CreateWaitingRoomRule(client *Client, request *CreateWaitingRoomRuleRequest) (_result *CreateWaitingRoomRuleResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &CreateWaitingRoomRuleResponse{}
-	_body, _err := CreateWaitingRoomRuleWithOptions(client,request, runtime)
+	_body, _err := CreateWaitingRoomRuleWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -7593,7 +7821,7 @@ func DeactivateVersionManagementWithOptions(client *Client, request *DeactivateV
 func DeactivateVersionManagement(client *Client, request *DeactivateVersionManagementRequest) (_result *DeactivateVersionManagementResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &DeactivateVersionManagementResponse{}
-	_body, _err := DeactivateVersionManagementWithOptions(client,request, runtime)
+	_body, _err := DeactivateVersionManagementWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -7659,7 +7887,7 @@ func DeleteCacheRuleWithOptions(client *Client, request *DeleteCacheRuleRequest,
 func DeleteCacheRule(client *Client, request *DeleteCacheRuleRequest) (_result *DeleteCacheRuleResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &DeleteCacheRuleResponse{}
-	_body, _err := DeleteCacheRuleWithOptions(client,request, runtime)
+	_body, _err := DeleteCacheRuleWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -7717,7 +7945,7 @@ func DeleteCertificateWithOptions(client *Client, request *DeleteCertificateRequ
 func DeleteCertificate(client *Client, request *DeleteCertificateRequest) (_result *DeleteCertificateResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &DeleteCertificateResponse{}
-	_body, _err := DeleteCertificateWithOptions(client,request, runtime)
+	_body, _err := DeleteCertificateWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -7775,7 +8003,7 @@ func DeleteClientCaCertificateWithOptions(client *Client, request *DeleteClientC
 func DeleteClientCaCertificate(client *Client, request *DeleteClientCaCertificateRequest) (_result *DeleteClientCaCertificateResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &DeleteClientCaCertificateResponse{}
-	_body, _err := DeleteClientCaCertificateWithOptions(client,request, runtime)
+	_body, _err := DeleteClientCaCertificateWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -7833,7 +8061,7 @@ func DeleteClientCertificateWithOptions(client *Client, request *DeleteClientCer
 func DeleteClientCertificate(client *Client, request *DeleteClientCertificateRequest) (_result *DeleteClientCertificateResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &DeleteClientCertificateResponse{}
-	_body, _err := DeleteClientCertificateWithOptions(client,request, runtime)
+	_body, _err := DeleteClientCertificateWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -7899,7 +8127,7 @@ func DeleteCompressionRuleWithOptions(client *Client, request *DeleteCompression
 func DeleteCompressionRule(client *Client, request *DeleteCompressionRuleRequest) (_result *DeleteCompressionRuleResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &DeleteCompressionRuleResponse{}
-	_body, _err := DeleteCompressionRuleWithOptions(client,request, runtime)
+	_body, _err := DeleteCompressionRuleWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -7961,7 +8189,7 @@ func DeleteCustomHostnameWithOptions(client *Client, request *DeleteCustomHostna
 func DeleteCustomHostname(client *Client, request *DeleteCustomHostnameRequest) (_result *DeleteCustomHostnameResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &DeleteCustomHostnameResponse{}
-	_body, _err := DeleteCustomHostnameWithOptions(client,request, runtime)
+	_body, _err := DeleteCustomHostnameWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -8027,7 +8255,7 @@ func DeleteCustomResponseCodeRuleWithOptions(client *Client, request *DeleteCust
 func DeleteCustomResponseCodeRule(client *Client, request *DeleteCustomResponseCodeRuleRequest) (_result *DeleteCustomResponseCodeRuleResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &DeleteCustomResponseCodeRuleResponse{}
-	_body, _err := DeleteCustomResponseCodeRuleWithOptions(client,request, runtime)
+	_body, _err := DeleteCustomResponseCodeRuleWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -8089,7 +8317,7 @@ func DeleteCustomScenePolicyWithOptions(client *Client, request *DeleteCustomSce
 func DeleteCustomScenePolicy(client *Client, request *DeleteCustomScenePolicyRequest) (_result *DeleteCustomScenePolicyResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &DeleteCustomScenePolicyResponse{}
-	_body, _err := DeleteCustomScenePolicyWithOptions(client,request, runtime)
+	_body, _err := DeleteCustomScenePolicyWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -8151,7 +8379,7 @@ func DeleteEdgeContainerAppWithOptions(client *Client, request *DeleteEdgeContai
 func DeleteEdgeContainerApp(client *Client, request *DeleteEdgeContainerAppRequest) (_result *DeleteEdgeContainerAppResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &DeleteEdgeContainerAppResponse{}
-	_body, _err := DeleteEdgeContainerAppWithOptions(client,request, runtime)
+	_body, _err := DeleteEdgeContainerAppWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -8217,7 +8445,7 @@ func DeleteEdgeContainerAppImageSecretWithOptions(client *Client, request *Delet
 func DeleteEdgeContainerAppImageSecret(client *Client, request *DeleteEdgeContainerAppImageSecretRequest) (_result *DeleteEdgeContainerAppImageSecretResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &DeleteEdgeContainerAppImageSecretResponse{}
-	_body, _err := DeleteEdgeContainerAppImageSecretWithOptions(client,request, runtime)
+	_body, _err := DeleteEdgeContainerAppImageSecretWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -8299,7 +8527,7 @@ func DeleteEdgeContainerAppRecordWithOptions(client *Client, request *DeleteEdge
 func DeleteEdgeContainerAppRecord(client *Client, request *DeleteEdgeContainerAppRecordRequest) (_result *DeleteEdgeContainerAppRecordResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &DeleteEdgeContainerAppRecordResponse{}
-	_body, _err := DeleteEdgeContainerAppRecordWithOptions(client,request, runtime)
+	_body, _err := DeleteEdgeContainerAppRecordWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -8365,7 +8593,7 @@ func DeleteEdgeContainerAppVersionWithOptions(client *Client, request *DeleteEdg
 func DeleteEdgeContainerAppVersion(client *Client, request *DeleteEdgeContainerAppVersionRequest) (_result *DeleteEdgeContainerAppVersionResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &DeleteEdgeContainerAppVersionResponse{}
-	_body, _err := DeleteEdgeContainerAppVersionWithOptions(client,request, runtime)
+	_body, _err := DeleteEdgeContainerAppVersionWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -8431,7 +8659,7 @@ func DeleteEnvironmentWithOptions(client *Client, request *DeleteEnvironmentRequ
 func DeleteEnvironment(client *Client, request *DeleteEnvironmentRequest) (_result *DeleteEnvironmentResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &DeleteEnvironmentResponse{}
-	_body, _err := DeleteEnvironmentWithOptions(client,request, runtime)
+	_body, _err := DeleteEnvironmentWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -8497,7 +8725,7 @@ func DeleteErrorPagesRedirectRuleWithOptions(client *Client, request *DeleteErro
 func DeleteErrorPagesRedirectRule(client *Client, request *DeleteErrorPagesRedirectRuleRequest) (_result *DeleteErrorPagesRedirectRuleResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &DeleteErrorPagesRedirectRuleResponse{}
-	_body, _err := DeleteErrorPagesRedirectRuleWithOptions(client,request, runtime)
+	_body, _err := DeleteErrorPagesRedirectRuleWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -8567,7 +8795,7 @@ func DeleteHttpDDoSIntelligentRuleWithOptions(client *Client, request *DeleteHtt
 func DeleteHttpDDoSIntelligentRule(client *Client, request *DeleteHttpDDoSIntelligentRuleRequest) (_result *DeleteHttpDDoSIntelligentRuleResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &DeleteHttpDDoSIntelligentRuleResponse{}
-	_body, _err := DeleteHttpDDoSIntelligentRuleWithOptions(client,request, runtime)
+	_body, _err := DeleteHttpDDoSIntelligentRuleWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -8633,7 +8861,7 @@ func DeleteHttpIncomingRequestHeaderModificationRuleWithOptions(client *Client, 
 func DeleteHttpIncomingRequestHeaderModificationRule(client *Client, request *DeleteHttpIncomingRequestHeaderModificationRuleRequest) (_result *DeleteHttpIncomingRequestHeaderModificationRuleResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &DeleteHttpIncomingRequestHeaderModificationRuleResponse{}
-	_body, _err := DeleteHttpIncomingRequestHeaderModificationRuleWithOptions(client,request, runtime)
+	_body, _err := DeleteHttpIncomingRequestHeaderModificationRuleWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -8699,7 +8927,7 @@ func DeleteHttpIncomingResponseHeaderModificationRuleWithOptions(client *Client,
 func DeleteHttpIncomingResponseHeaderModificationRule(client *Client, request *DeleteHttpIncomingResponseHeaderModificationRuleRequest) (_result *DeleteHttpIncomingResponseHeaderModificationRuleResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &DeleteHttpIncomingResponseHeaderModificationRuleResponse{}
-	_body, _err := DeleteHttpIncomingResponseHeaderModificationRuleWithOptions(client,request, runtime)
+	_body, _err := DeleteHttpIncomingResponseHeaderModificationRuleWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -8765,7 +8993,7 @@ func DeleteHttpRequestHeaderModificationRuleWithOptions(client *Client, request 
 func DeleteHttpRequestHeaderModificationRule(client *Client, request *DeleteHttpRequestHeaderModificationRuleRequest) (_result *DeleteHttpRequestHeaderModificationRuleResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &DeleteHttpRequestHeaderModificationRuleResponse{}
-	_body, _err := DeleteHttpRequestHeaderModificationRuleWithOptions(client,request, runtime)
+	_body, _err := DeleteHttpRequestHeaderModificationRuleWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -8831,7 +9059,7 @@ func DeleteHttpResponseHeaderModificationRuleWithOptions(client *Client, request
 func DeleteHttpResponseHeaderModificationRule(client *Client, request *DeleteHttpResponseHeaderModificationRuleRequest) (_result *DeleteHttpResponseHeaderModificationRuleResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &DeleteHttpResponseHeaderModificationRuleResponse{}
-	_body, _err := DeleteHttpResponseHeaderModificationRuleWithOptions(client,request, runtime)
+	_body, _err := DeleteHttpResponseHeaderModificationRuleWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -8897,7 +9125,7 @@ func DeleteHttpsApplicationConfigurationWithOptions(client *Client, request *Del
 func DeleteHttpsApplicationConfiguration(client *Client, request *DeleteHttpsApplicationConfigurationRequest) (_result *DeleteHttpsApplicationConfigurationResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &DeleteHttpsApplicationConfigurationResponse{}
-	_body, _err := DeleteHttpsApplicationConfigurationWithOptions(client,request, runtime)
+	_body, _err := DeleteHttpsApplicationConfigurationWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -8963,7 +9191,7 @@ func DeleteHttpsBasicConfigurationWithOptions(client *Client, request *DeleteHtt
 func DeleteHttpsBasicConfiguration(client *Client, request *DeleteHttpsBasicConfigurationRequest) (_result *DeleteHttpsBasicConfigurationResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &DeleteHttpsBasicConfigurationResponse{}
-	_body, _err := DeleteHttpsBasicConfigurationWithOptions(client,request, runtime)
+	_body, _err := DeleteHttpsBasicConfigurationWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -9029,7 +9257,7 @@ func DeleteImageTransformWithOptions(client *Client, request *DeleteImageTransfo
 func DeleteImageTransform(client *Client, request *DeleteImageTransformRequest) (_result *DeleteImageTransformResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &DeleteImageTransformResponse{}
-	_body, _err := DeleteImageTransformWithOptions(client,request, runtime)
+	_body, _err := DeleteImageTransformWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -9095,7 +9323,7 @@ func DeleteKeylessServerWithOptions(client *Client, request *DeleteKeylessServer
 func DeleteKeylessServer(client *Client, request *DeleteKeylessServerRequest) (_result *DeleteKeylessServerResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &DeleteKeylessServerResponse{}
-	_body, _err := DeleteKeylessServerWithOptions(client,request, runtime)
+	_body, _err := DeleteKeylessServerWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -9153,7 +9381,7 @@ func DeleteKvWithOptions(client *Client, request *DeleteKvRequest, runtime *dara
 func DeleteKv(client *Client, request *DeleteKvRequest) (_result *DeleteKvResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &DeleteKvResponse{}
-	_body, _err := DeleteKvWithOptions(client,request, runtime)
+	_body, _err := DeleteKvWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -9215,7 +9443,7 @@ func DeleteKvNamespaceWithOptions(client *Client, request *DeleteKvNamespaceRequ
 func DeleteKvNamespace(client *Client, request *DeleteKvNamespaceRequest) (_result *DeleteKvNamespaceResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &DeleteKvNamespaceResponse{}
-	_body, _err := DeleteKvNamespaceWithOptions(client,request, runtime)
+	_body, _err := DeleteKvNamespaceWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -9277,7 +9505,7 @@ func DeleteListWithOptions(client *Client, request *DeleteListRequest, runtime *
 func DeleteList(client *Client, request *DeleteListRequest) (_result *DeleteListResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &DeleteListResponse{}
-	_body, _err := DeleteListWithOptions(client,request, runtime)
+	_body, _err := DeleteListWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -9351,7 +9579,7 @@ func DeleteLoadBalancerWithOptions(client *Client, request *DeleteLoadBalancerRe
 func DeleteLoadBalancer(client *Client, request *DeleteLoadBalancerRequest) (_result *DeleteLoadBalancerResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &DeleteLoadBalancerResponse{}
-	_body, _err := DeleteLoadBalancerWithOptions(client,request, runtime)
+	_body, _err := DeleteLoadBalancerWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -9417,7 +9645,7 @@ func DeleteNetworkOptimizationWithOptions(client *Client, request *DeleteNetwork
 func DeleteNetworkOptimization(client *Client, request *DeleteNetworkOptimizationRequest) (_result *DeleteNetworkOptimizationResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &DeleteNetworkOptimizationResponse{}
-	_body, _err := DeleteNetworkOptimizationWithOptions(client,request, runtime)
+	_body, _err := DeleteNetworkOptimizationWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -9475,7 +9703,7 @@ func DeleteOriginCaCertificateWithOptions(client *Client, request *DeleteOriginC
 func DeleteOriginCaCertificate(client *Client, request *DeleteOriginCaCertificateRequest) (_result *DeleteOriginCaCertificateResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &DeleteOriginCaCertificateResponse{}
-	_body, _err := DeleteOriginCaCertificateWithOptions(client,request, runtime)
+	_body, _err := DeleteOriginCaCertificateWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -9533,7 +9761,7 @@ func DeleteOriginClientCertificateWithOptions(client *Client, request *DeleteOri
 func DeleteOriginClientCertificate(client *Client, request *DeleteOriginClientCertificateRequest) (_result *DeleteOriginClientCertificateResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &DeleteOriginClientCertificateResponse{}
-	_body, _err := DeleteOriginClientCertificateWithOptions(client,request, runtime)
+	_body, _err := DeleteOriginClientCertificateWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -9543,7 +9771,7 @@ func DeleteOriginClientCertificate(client *Client, request *DeleteOriginClientCe
 
 // Summary:
 //
-// # Delete Origin Address Pool
+// Deletes a specified origin pool.
 //
 // @param request - DeleteOriginPoolRequest
 //
@@ -9591,7 +9819,7 @@ func DeleteOriginPoolWithOptions(client *Client, request *DeleteOriginPoolReques
 
 // Summary:
 //
-// # Delete Origin Address Pool
+// Deletes a specified origin pool.
 //
 // @param request - DeleteOriginPoolRequest
 //
@@ -9599,7 +9827,7 @@ func DeleteOriginPoolWithOptions(client *Client, request *DeleteOriginPoolReques
 func DeleteOriginPool(client *Client, request *DeleteOriginPoolRequest) (_result *DeleteOriginPoolResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &DeleteOriginPoolResponse{}
-	_body, _err := DeleteOriginPoolWithOptions(client,request, runtime)
+	_body, _err := DeleteOriginPoolWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -9661,7 +9889,7 @@ func DeleteOriginProtectionWithOptions(client *Client, request *DeleteOriginProt
 func DeleteOriginProtection(client *Client, request *DeleteOriginProtectionRequest) (_result *DeleteOriginProtectionResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &DeleteOriginProtectionResponse{}
-	_body, _err := DeleteOriginProtectionWithOptions(client,request, runtime)
+	_body, _err := DeleteOriginProtectionWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -9727,7 +9955,7 @@ func DeleteOriginRuleWithOptions(client *Client, request *DeleteOriginRuleReques
 func DeleteOriginRule(client *Client, request *DeleteOriginRuleRequest) (_result *DeleteOriginRuleResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &DeleteOriginRuleResponse{}
-	_body, _err := DeleteOriginRuleWithOptions(client,request, runtime)
+	_body, _err := DeleteOriginRuleWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -9789,7 +10017,7 @@ func DeletePageWithOptions(client *Client, request *DeletePageRequest, runtime *
 func DeletePage(client *Client, request *DeletePageRequest) (_result *DeletePageResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &DeletePageResponse{}
-	_body, _err := DeletePageWithOptions(client,request, runtime)
+	_body, _err := DeletePageWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -9799,7 +10027,7 @@ func DeletePage(client *Client, request *DeletePageRequest) (_result *DeletePage
 
 // Summary:
 //
-// Deletes a DNS record based on its RecordId.
+// Deletes a single DNS record for a site based on the record ID.
 //
 // @param request - DeleteRecordRequest
 //
@@ -9847,7 +10075,7 @@ func DeleteRecordWithOptions(client *Client, request *DeleteRecordRequest, runti
 
 // Summary:
 //
-// Deletes a DNS record based on its RecordId.
+// Deletes a single DNS record for a site based on the record ID.
 //
 // @param request - DeleteRecordRequest
 //
@@ -9855,7 +10083,7 @@ func DeleteRecordWithOptions(client *Client, request *DeleteRecordRequest, runti
 func DeleteRecord(client *Client, request *DeleteRecordRequest) (_result *DeleteRecordResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &DeleteRecordResponse{}
-	_body, _err := DeleteRecordWithOptions(client,request, runtime)
+	_body, _err := DeleteRecordWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -9921,7 +10149,7 @@ func DeleteRedirectRuleWithOptions(client *Client, request *DeleteRedirectRuleRe
 func DeleteRedirectRule(client *Client, request *DeleteRedirectRuleRequest) (_result *DeleteRedirectRuleResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &DeleteRedirectRuleResponse{}
-	_body, _err := DeleteRedirectRuleWithOptions(client,request, runtime)
+	_body, _err := DeleteRedirectRuleWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -9987,7 +10215,7 @@ func DeleteRewriteUrlRuleWithOptions(client *Client, request *DeleteRewriteUrlRu
 func DeleteRewriteUrlRule(client *Client, request *DeleteRewriteUrlRuleRequest) (_result *DeleteRewriteUrlRuleResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &DeleteRewriteUrlRuleResponse{}
-	_body, _err := DeleteRewriteUrlRuleWithOptions(client,request, runtime)
+	_body, _err := DeleteRewriteUrlRuleWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -10049,7 +10277,7 @@ func DeleteRoutineWithOptions(client *Client, request *DeleteRoutineRequest, run
 func DeleteRoutine(client *Client, request *DeleteRoutineRequest) (_result *DeleteRoutineResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &DeleteRoutineResponse{}
-	_body, _err := DeleteRoutineWithOptions(client,request, runtime)
+	_body, _err := DeleteRoutineWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -10111,7 +10339,7 @@ func DeleteRoutineBuildConfigurationWithOptions(client *Client, request *DeleteR
 func DeleteRoutineBuildConfiguration(client *Client, request *DeleteRoutineBuildConfigurationRequest) (_result *DeleteRoutineBuildConfigurationResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &DeleteRoutineBuildConfigurationResponse{}
-	_body, _err := DeleteRoutineBuildConfigurationWithOptions(client,request, runtime)
+	_body, _err := DeleteRoutineBuildConfigurationWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -10177,7 +10405,7 @@ func DeleteRoutineCodeVersionWithOptions(client *Client, request *DeleteRoutineC
 func DeleteRoutineCodeVersion(client *Client, request *DeleteRoutineCodeVersionRequest) (_result *DeleteRoutineCodeVersionResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &DeleteRoutineCodeVersionResponse{}
-	_body, _err := DeleteRoutineCodeVersionWithOptions(client,request, runtime)
+	_body, _err := DeleteRoutineCodeVersionWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -10193,9 +10421,9 @@ func DeleteRoutineCodeVersion(client *Client, request *DeleteRoutineCodeVersionR
 //
 // ## Request description
 //
-// - When you create a deployment for a routine code version, the `Env` parameter only supports `staging` for the staging environment and `production` for the production environment.
+// - When you deploy a routine code version, the `Env` parameter only supports the test environment `staging` or the production environment `production`.
 //
-// - The `CodeVersions` parameter supports canary releases for up to two versions, and the sum of the traffic ratios for these versions must equal 100%.
+// - The `CodeVersions` parameter supports canary releases for up to two versions, and the sum of the traffic weights for these versions must equal 100%.
 //
 // @param tmpReq - DeleteRoutineEnvironmentVariablesRequest
 //
@@ -10259,9 +10487,9 @@ func DeleteRoutineEnvironmentVariablesWithOptions(client *Client, tmpReq *Delete
 //
 // ## Request description
 //
-// - When you create a deployment for a routine code version, the `Env` parameter only supports `staging` for the staging environment and `production` for the production environment.
+// - When you deploy a routine code version, the `Env` parameter only supports the test environment `staging` or the production environment `production`.
 //
-// - The `CodeVersions` parameter supports canary releases for up to two versions, and the sum of the traffic ratios for these versions must equal 100%.
+// - The `CodeVersions` parameter supports canary releases for up to two versions, and the sum of the traffic weights for these versions must equal 100%.
 //
 // @param request - DeleteRoutineEnvironmentVariablesRequest
 //
@@ -10269,7 +10497,7 @@ func DeleteRoutineEnvironmentVariablesWithOptions(client *Client, tmpReq *Delete
 func DeleteRoutineEnvironmentVariables(client *Client, request *DeleteRoutineEnvironmentVariablesRequest) (_result *DeleteRoutineEnvironmentVariablesResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &DeleteRoutineEnvironmentVariablesResponse{}
-	_body, _err := DeleteRoutineEnvironmentVariablesWithOptions(client,request, runtime)
+	_body, _err := DeleteRoutineEnvironmentVariablesWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -10345,7 +10573,7 @@ func DeleteRoutineRelatedRecordWithOptions(client *Client, request *DeleteRoutin
 func DeleteRoutineRelatedRecord(client *Client, request *DeleteRoutineRelatedRecordRequest) (_result *DeleteRoutineRelatedRecordResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &DeleteRoutineRelatedRecordResponse{}
-	_body, _err := DeleteRoutineRelatedRecordWithOptions(client,request, runtime)
+	_body, _err := DeleteRoutineRelatedRecordWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -10411,7 +10639,7 @@ func DeleteRoutineRouteWithOptions(client *Client, request *DeleteRoutineRouteRe
 func DeleteRoutineRoute(client *Client, request *DeleteRoutineRouteRequest) (_result *DeleteRoutineRouteResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &DeleteRoutineRouteResponse{}
-	_body, _err := DeleteRoutineRouteWithOptions(client,request, runtime)
+	_body, _err := DeleteRoutineRouteWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -10473,7 +10701,7 @@ func DeleteScheduledPreloadExecutionWithOptions(client *Client, request *DeleteS
 func DeleteScheduledPreloadExecution(client *Client, request *DeleteScheduledPreloadExecutionRequest) (_result *DeleteScheduledPreloadExecutionResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &DeleteScheduledPreloadExecutionResponse{}
-	_body, _err := DeleteScheduledPreloadExecutionWithOptions(client,request, runtime)
+	_body, _err := DeleteScheduledPreloadExecutionWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -10535,7 +10763,7 @@ func DeleteScheduledPreloadJobWithOptions(client *Client, request *DeleteSchedul
 func DeleteScheduledPreloadJob(client *Client, request *DeleteScheduledPreloadJobRequest) (_result *DeleteScheduledPreloadJobResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &DeleteScheduledPreloadJobResponse{}
-	_body, _err := DeleteScheduledPreloadJobWithOptions(client,request, runtime)
+	_body, _err := DeleteScheduledPreloadJobWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -10601,7 +10829,7 @@ func DeleteSiteWithOptions(client *Client, request *DeleteSiteRequest, runtime *
 func DeleteSite(client *Client, request *DeleteSiteRequest) (_result *DeleteSiteResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &DeleteSiteResponse{}
-	_body, _err := DeleteSiteWithOptions(client,request, runtime)
+	_body, _err := DeleteSiteWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -10667,7 +10895,7 @@ func DeleteSiteDeliveryTaskWithOptions(client *Client, request *DeleteSiteDelive
 func DeleteSiteDeliveryTask(client *Client, request *DeleteSiteDeliveryTaskRequest) (_result *DeleteSiteDeliveryTaskResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &DeleteSiteDeliveryTaskResponse{}
-	_body, _err := DeleteSiteDeliveryTaskWithOptions(client,request, runtime)
+	_body, _err := DeleteSiteDeliveryTaskWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -10725,7 +10953,7 @@ func DeleteSiteOriginClientCertificateWithOptions(client *Client, request *Delet
 func DeleteSiteOriginClientCertificate(client *Client, request *DeleteSiteOriginClientCertificateRequest) (_result *DeleteSiteOriginClientCertificateResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &DeleteSiteOriginClientCertificateResponse{}
-	_body, _err := DeleteSiteOriginClientCertificateWithOptions(client,request, runtime)
+	_body, _err := DeleteSiteOriginClientCertificateWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -10787,7 +11015,7 @@ func DeleteSliderCaptchaPageWithOptions(client *Client, request *DeleteSliderCap
 func DeleteSliderCaptchaPage(client *Client, request *DeleteSliderCaptchaPageRequest) (_result *DeleteSliderCaptchaPageResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &DeleteSliderCaptchaPageResponse{}
-	_body, _err := DeleteSliderCaptchaPageWithOptions(client,request, runtime)
+	_body, _err := DeleteSliderCaptchaPageWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -10853,7 +11081,77 @@ func DeleteTransportLayerApplicationWithOptions(client *Client, request *DeleteT
 func DeleteTransportLayerApplication(client *Client, request *DeleteTransportLayerApplicationRequest) (_result *DeleteTransportLayerApplicationResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &DeleteTransportLayerApplicationResponse{}
-	_body, _err := DeleteTransportLayerApplicationWithOptions(client,request, runtime)
+	_body, _err := DeleteTransportLayerApplicationWithOptions(client, request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Deletes a tunnel route in a VPC tunnel. The route and its parent tunnel must be in the active state, and the route must not be referenced by DNS records or source address pools.
+//
+// Description:
+//
+// Deletes a tunnel route in a VPC tunnel. When the deletion request is accepted and a response is returned, the resource is logically deleted. The subsequent cleanup of remote resources is completed asynchronously by the server.
+//
+// @param request - DeleteTunnelRouteRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return DeleteTunnelRouteResponse
+func DeleteTunnelRouteWithOptions(client *Client, request *DeleteTunnelRouteRequest, runtime *dara.RuntimeOptions) (_result *DeleteTunnelRouteResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.TunnelRouteId) {
+		query["TunnelRouteId"] = request.TunnelRouteId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("DeleteTunnelRoute"),
+		Version:     dara.String("2024-09-10"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &DeleteTunnelRouteResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Deletes a tunnel route in a VPC tunnel. The route and its parent tunnel must be in the active state, and the route must not be referenced by DNS records or source address pools.
+//
+// Description:
+//
+// Deletes a tunnel route in a VPC tunnel. When the deletion request is accepted and a response is returned, the resource is logically deleted. The subsequent cleanup of remote resources is completed asynchronously by the server.
+//
+// @param request - DeleteTunnelRouteRequest
+//
+// @return DeleteTunnelRouteResponse
+func DeleteTunnelRoute(client *Client, request *DeleteTunnelRouteRequest) (_result *DeleteTunnelRouteResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &DeleteTunnelRouteResponse{}
+	_body, _err := DeleteTunnelRouteWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -10919,7 +11217,7 @@ func DeleteUrlObservationWithOptions(client *Client, request *DeleteUrlObservati
 func DeleteUrlObservation(client *Client, request *DeleteUrlObservationRequest) (_result *DeleteUrlObservationResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &DeleteUrlObservationResponse{}
-	_body, _err := DeleteUrlObservationWithOptions(client,request, runtime)
+	_body, _err := DeleteUrlObservationWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -11005,7 +11303,7 @@ func DeleteUserDeliveryTaskWithOptions(client *Client, request *DeleteUserDelive
 func DeleteUserDeliveryTask(client *Client, request *DeleteUserDeliveryTaskRequest) (_result *DeleteUserDeliveryTaskResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &DeleteUserDeliveryTaskResponse{}
-	_body, _err := DeleteUserDeliveryTaskWithOptions(client,request, runtime)
+	_body, _err := DeleteUserDeliveryTaskWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -11085,7 +11383,7 @@ func DeleteUserWafRulesetWithOptions(client *Client, request *DeleteUserWafRules
 func DeleteUserWafRuleset(client *Client, request *DeleteUserWafRulesetRequest) (_result *DeleteUserWafRulesetResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &DeleteUserWafRulesetResponse{}
-	_body, _err := DeleteUserWafRulesetWithOptions(client,request, runtime)
+	_body, _err := DeleteUserWafRulesetWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -11095,7 +11393,7 @@ func DeleteUserWafRuleset(client *Client, request *DeleteUserWafRulesetRequest) 
 
 // Summary:
 //
-// Deletes a version of a site. Version 0 cannot be deleted.
+// Deletes a site version. Version 0 cannot be deleted.
 //
 // @param request - DeleteVersionRequest
 //
@@ -11143,7 +11441,7 @@ func DeleteVersionWithOptions(client *Client, request *DeleteVersionRequest, run
 
 // Summary:
 //
-// Deletes a version of a site. Version 0 cannot be deleted.
+// Deletes a site version. Version 0 cannot be deleted.
 //
 // @param request - DeleteVersionRequest
 //
@@ -11151,7 +11449,7 @@ func DeleteVersionWithOptions(client *Client, request *DeleteVersionRequest, run
 func DeleteVersion(client *Client, request *DeleteVersionRequest) (_result *DeleteVersionResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &DeleteVersionResponse{}
-	_body, _err := DeleteVersionWithOptions(client,request, runtime)
+	_body, _err := DeleteVersionWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -11217,7 +11515,77 @@ func DeleteVideoProcessingWithOptions(client *Client, request *DeleteVideoProces
 func DeleteVideoProcessing(client *Client, request *DeleteVideoProcessingRequest) (_result *DeleteVideoProcessingResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &DeleteVideoProcessingResponse{}
-	_body, _err := DeleteVideoProcessingWithOptions(client,request, runtime)
+	_body, _err := DeleteVideoProcessingWithOptions(client, request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Deletes a VPC tunnel and all its tunnel routes. The tunnel must be in the active state, and its routes must not be referenced by DNS records or source address pools.
+//
+// Description:
+//
+// Deletes a VPC tunnel and all its tunnel routes. When the deletion request is accepted and a response is returned, the resource is logically deleted. The subsequent cleanup of remote resources is completed asynchronously by the server.
+//
+// @param request - DeleteVpcTunnelRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return DeleteVpcTunnelResponse
+func DeleteVpcTunnelWithOptions(client *Client, request *DeleteVpcTunnelRequest, runtime *dara.RuntimeOptions) (_result *DeleteVpcTunnelResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.VpcTunnelId) {
+		query["VpcTunnelId"] = request.VpcTunnelId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("DeleteVpcTunnel"),
+		Version:     dara.String("2024-09-10"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &DeleteVpcTunnelResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Deletes a VPC tunnel and all its tunnel routes. The tunnel must be in the active state, and its routes must not be referenced by DNS records or source address pools.
+//
+// Description:
+//
+// Deletes a VPC tunnel and all its tunnel routes. When the deletion request is accepted and a response is returned, the resource is logically deleted. The subsequent cleanup of remote resources is completed asynchronously by the server.
+//
+// @param request - DeleteVpcTunnelRequest
+//
+// @return DeleteVpcTunnelResponse
+func DeleteVpcTunnel(client *Client, request *DeleteVpcTunnelRequest) (_result *DeleteVpcTunnelResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &DeleteVpcTunnelResponse{}
+	_body, _err := DeleteVpcTunnelWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -11289,7 +11657,7 @@ func DeleteWafRuleWithOptions(client *Client, request *DeleteWafRuleRequest, run
 func DeleteWafRule(client *Client, request *DeleteWafRuleRequest) (_result *DeleteWafRuleResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &DeleteWafRuleResponse{}
-	_body, _err := DeleteWafRuleWithOptions(client,request, runtime)
+	_body, _err := DeleteWafRuleWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -11361,7 +11729,7 @@ func DeleteWafRulesetWithOptions(client *Client, request *DeleteWafRulesetReques
 func DeleteWafRuleset(client *Client, request *DeleteWafRulesetRequest) (_result *DeleteWafRulesetResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &DeleteWafRulesetResponse{}
-	_body, _err := DeleteWafRulesetWithOptions(client,request, runtime)
+	_body, _err := DeleteWafRulesetWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -11427,7 +11795,7 @@ func DeleteWaitingRoomWithOptions(client *Client, request *DeleteWaitingRoomRequ
 func DeleteWaitingRoom(client *Client, request *DeleteWaitingRoomRequest) (_result *DeleteWaitingRoomResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &DeleteWaitingRoomResponse{}
-	_body, _err := DeleteWaitingRoomWithOptions(client,request, runtime)
+	_body, _err := DeleteWaitingRoomWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -11493,7 +11861,7 @@ func DeleteWaitingRoomEventWithOptions(client *Client, request *DeleteWaitingRoo
 func DeleteWaitingRoomEvent(client *Client, request *DeleteWaitingRoomEventRequest) (_result *DeleteWaitingRoomEventResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &DeleteWaitingRoomEventResponse{}
-	_body, _err := DeleteWaitingRoomEventWithOptions(client,request, runtime)
+	_body, _err := DeleteWaitingRoomEventWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -11559,7 +11927,7 @@ func DeleteWaitingRoomRuleWithOptions(client *Client, request *DeleteWaitingRoom
 func DeleteWaitingRoomRule(client *Client, request *DeleteWaitingRoomRuleRequest) (_result *DeleteWaitingRoomRuleResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &DeleteWaitingRoomRuleResponse{}
-	_body, _err := DeleteWaitingRoomRuleWithOptions(client,request, runtime)
+	_body, _err := DeleteWaitingRoomRuleWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -11569,7 +11937,7 @@ func DeleteWaitingRoomRule(client *Client, request *DeleteWaitingRoomRuleRequest
 
 // Summary:
 //
-// Queries the price of a bot instance.
+// Queries the pricing of a bot instance.
 //
 // @param request - DescribeBotPriceRequest
 //
@@ -11613,7 +11981,7 @@ func DescribeBotPriceWithOptions(client *Client, request *DescribeBotPriceReques
 
 // Summary:
 //
-// Queries the price of a bot instance.
+// Queries the pricing of a bot instance.
 //
 // @param request - DescribeBotPriceRequest
 //
@@ -11621,7 +11989,7 @@ func DescribeBotPriceWithOptions(client *Client, request *DescribeBotPriceReques
 func DescribeBotPrice(client *Client, request *DescribeBotPriceRequest) (_result *DescribeBotPriceResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &DescribeBotPriceResponse{}
-	_body, _err := DescribeBotPriceWithOptions(client,request, runtime)
+	_body, _err := DescribeBotPriceWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -11631,7 +11999,7 @@ func DescribeBotPrice(client *Client, request *DescribeBotPriceRequest) (_result
 
 // Summary:
 //
-// Invokes DescribeCacheReservePrice to query the price of a query cache reserve instance.
+// Invokes DescribeCacheReservePrice to query the price of a query cache reservation instance.
 //
 // @param request - DescribeCacheReservePriceRequest
 //
@@ -11683,7 +12051,7 @@ func DescribeCacheReservePriceWithOptions(client *Client, request *DescribeCache
 
 // Summary:
 //
-// Invokes DescribeCacheReservePrice to query the price of a query cache reserve instance.
+// Invokes DescribeCacheReservePrice to query the price of a query cache reservation instance.
 //
 // @param request - DescribeCacheReservePriceRequest
 //
@@ -11691,7 +12059,7 @@ func DescribeCacheReservePriceWithOptions(client *Client, request *DescribeCache
 func DescribeCacheReservePrice(client *Client, request *DescribeCacheReservePriceRequest) (_result *DescribeCacheReservePriceResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &DescribeCacheReservePriceResponse{}
-	_body, _err := DescribeCacheReservePriceWithOptions(client,request, runtime)
+	_body, _err := DescribeCacheReservePriceWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -11701,7 +12069,7 @@ func DescribeCacheReservePrice(client *Client, request *DescribeCacheReservePric
 
 // Summary:
 //
-// Queries the price for a cache-retained specification change.
+// Queries the price for a cache retention specification change.
 //
 // @param request - DescribeCacheReservePriceGapRequest
 //
@@ -11749,7 +12117,7 @@ func DescribeCacheReservePriceGapWithOptions(client *Client, request *DescribeCa
 
 // Summary:
 //
-// Queries the price for a cache-retained specification change.
+// Queries the price for a cache retention specification change.
 //
 // @param request - DescribeCacheReservePriceGapRequest
 //
@@ -11757,7 +12125,7 @@ func DescribeCacheReservePriceGapWithOptions(client *Client, request *DescribeCa
 func DescribeCacheReservePriceGap(client *Client, request *DescribeCacheReservePriceGapRequest) (_result *DescribeCacheReservePriceGapResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &DescribeCacheReservePriceGapResponse{}
-	_body, _err := DescribeCacheReservePriceGapWithOptions(client,request, runtime)
+	_body, _err := DescribeCacheReservePriceGapWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -11815,7 +12183,7 @@ func DescribeConditionIPBInfoWithOptions(client *Client, request *DescribeCondit
 func DescribeConditionIPBInfo(client *Client, request *DescribeConditionIPBInfoRequest) (_result *DescribeConditionIPBInfoResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &DescribeConditionIPBInfoResponse{}
-	_body, _err := DescribeConditionIPBInfoWithOptions(client,request, runtime)
+	_body, _err := DescribeConditionIPBInfoWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -11885,7 +12253,7 @@ func DescribeCustomScenePoliciesWithOptions(client *Client, request *DescribeCus
 func DescribeCustomScenePolicies(client *Client, request *DescribeCustomScenePoliciesRequest) (_result *DescribeCustomScenePoliciesResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &DescribeCustomScenePoliciesResponse{}
-	_body, _err := DescribeCustomScenePoliciesWithOptions(client,request, runtime)
+	_body, _err := DescribeCustomScenePoliciesWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -11967,7 +12335,7 @@ func DescribeDDoSAllEventListWithOptions(client *Client, request *DescribeDDoSAl
 func DescribeDDoSAllEventList(client *Client, request *DescribeDDoSAllEventListRequest) (_result *DescribeDDoSAllEventListResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &DescribeDDoSAllEventListResponse{}
-	_body, _err := DescribeDDoSAllEventListWithOptions(client,request, runtime)
+	_body, _err := DescribeDDoSAllEventListWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -12025,7 +12393,7 @@ func DescribeDDoSBpsListWithOptions(client *Client, request *DescribeDDoSBpsList
 func DescribeDDoSBpsList(client *Client, request *DescribeDDoSBpsListRequest) (_result *DescribeDDoSBpsListResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &DescribeDDoSBpsListResponse{}
-	_body, _err := DescribeDDoSBpsListWithOptions(client,request, runtime)
+	_body, _err := DescribeDDoSBpsListWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -12035,7 +12403,7 @@ func DescribeDDoSBpsList(client *Client, request *DescribeDDoSBpsListRequest) (_
 
 // Summary:
 //
-// Queries the peak BPS and PPS data of DDoS network-layer attacks.
+// Queries the peak BPS and PPS data for network-layer DDoS attacks.
 //
 // @param request - DescribeDDoSBpsMaxRequest
 //
@@ -12075,7 +12443,7 @@ func DescribeDDoSBpsMaxWithOptions(client *Client, request *DescribeDDoSBpsMaxRe
 
 // Summary:
 //
-// Queries the peak BPS and PPS data of DDoS network-layer attacks.
+// Queries the peak BPS and PPS data for network-layer DDoS attacks.
 //
 // @param request - DescribeDDoSBpsMaxRequest
 //
@@ -12083,7 +12451,7 @@ func DescribeDDoSBpsMaxWithOptions(client *Client, request *DescribeDDoSBpsMaxRe
 func DescribeDDoSBpsMax(client *Client, request *DescribeDDoSBpsMaxRequest) (_result *DescribeDDoSBpsMaxResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &DescribeDDoSBpsMaxResponse{}
-	_body, _err := DescribeDDoSBpsMaxWithOptions(client,request, runtime)
+	_body, _err := DescribeDDoSBpsMaxWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -12093,7 +12461,7 @@ func DescribeDDoSBpsMax(client *Client, request *DescribeDDoSBpsMaxRequest) (_re
 
 // Summary:
 //
-// Queries the peak values of DDoS attack events within a specified time range.
+// Queries the peak data of DDoS attack events within a specified time range.
 //
 // @param request - DescribeDDoSEventMaxRequest
 //
@@ -12145,7 +12513,7 @@ func DescribeDDoSEventMaxWithOptions(client *Client, request *DescribeDDoSEventM
 
 // Summary:
 //
-// Queries the peak values of DDoS attack events within a specified time range.
+// Queries the peak data of DDoS attack events within a specified time range.
 //
 // @param request - DescribeDDoSEventMaxRequest
 //
@@ -12153,7 +12521,7 @@ func DescribeDDoSEventMaxWithOptions(client *Client, request *DescribeDDoSEventM
 func DescribeDDoSEventMax(client *Client, request *DescribeDDoSEventMaxRequest) (_result *DescribeDDoSEventMaxResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &DescribeDDoSEventMaxResponse{}
-	_body, _err := DescribeDDoSEventMaxWithOptions(client,request, runtime)
+	_body, _err := DescribeDDoSEventMaxWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -12231,7 +12599,7 @@ func DescribeDDoSL7QpsListWithOptions(client *Client, request *DescribeDDoSL7Qps
 func DescribeDDoSL7QpsList(client *Client, request *DescribeDDoSL7QpsListRequest) (_result *DescribeDDoSL7QpsListResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &DescribeDDoSL7QpsListResponse{}
-	_body, _err := DescribeDDoSL7QpsListWithOptions(client,request, runtime)
+	_body, _err := DescribeDDoSL7QpsListWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -12241,7 +12609,7 @@ func DescribeDDoSL7QpsList(client *Client, request *DescribeDDoSL7QpsListRequest
 
 // Summary:
 //
-// Queries the number of DDoS attacks outside China.
+// Queries the number of DDoS attacks from outside China.
 //
 // @param request - DescribeDDoSOverseasAttackCountRequest
 //
@@ -12281,7 +12649,7 @@ func DescribeDDoSOverseasAttackCountWithOptions(client *Client, request *Describ
 
 // Summary:
 //
-// Queries the number of DDoS attacks outside China.
+// Queries the number of DDoS attacks from outside China.
 //
 // @param request - DescribeDDoSOverseasAttackCountRequest
 //
@@ -12289,7 +12657,7 @@ func DescribeDDoSOverseasAttackCountWithOptions(client *Client, request *Describ
 func DescribeDDoSOverseasAttackCount(client *Client, request *DescribeDDoSOverseasAttackCountRequest) (_result *DescribeDDoSOverseasAttackCountResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &DescribeDDoSOverseasAttackCountResponse{}
-	_body, _err := DescribeDDoSOverseasAttackCountWithOptions(client,request, runtime)
+	_body, _err := DescribeDDoSOverseasAttackCountWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -12299,7 +12667,7 @@ func DescribeDDoSOverseasAttackCount(client *Client, request *DescribeDDoSOverse
 
 // Summary:
 //
-// Queries the price of an Anti-DDoS Pro or Anti-DDoS Premium instance.
+// Queries the pricing of a DDoS instance.
 //
 // @param request - DescribeDDoSPriceRequest
 //
@@ -12351,7 +12719,7 @@ func DescribeDDoSPriceWithOptions(client *Client, request *DescribeDDoSPriceRequ
 
 // Summary:
 //
-// Queries the price of an Anti-DDoS Pro or Anti-DDoS Premium instance.
+// Queries the pricing of a DDoS instance.
 //
 // @param request - DescribeDDoSPriceRequest
 //
@@ -12359,7 +12727,7 @@ func DescribeDDoSPriceWithOptions(client *Client, request *DescribeDDoSPriceRequ
 func DescribeDDoSPrice(client *Client, request *DescribeDDoSPriceRequest) (_result *DescribeDDoSPriceResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &DescribeDDoSPriceResponse{}
-	_body, _err := DescribeDDoSPriceWithOptions(client,request, runtime)
+	_body, _err := DescribeDDoSPriceWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -12417,7 +12785,7 @@ func DescribeDdosMaxBurstGbpsWithOptions(client *Client, request *DescribeDdosMa
 func DescribeDdosMaxBurstGbps(client *Client, request *DescribeDdosMaxBurstGbpsRequest) (_result *DescribeDdosMaxBurstGbpsResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &DescribeDdosMaxBurstGbpsResponse{}
-	_body, _err := DescribeDdosMaxBurstGbpsWithOptions(client,request, runtime)
+	_body, _err := DescribeDdosMaxBurstGbpsWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -12475,7 +12843,7 @@ func DescribeEdgeContainerAppStatsWithOptions(client *Client, request *DescribeE
 func DescribeEdgeContainerAppStats(client *Client, request *DescribeEdgeContainerAppStatsRequest) (_result *DescribeEdgeContainerAppStatsResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &DescribeEdgeContainerAppStatsResponse{}
-	_body, _err := DescribeEdgeContainerAppStatsWithOptions(client,request, runtime)
+	_body, _err := DescribeEdgeContainerAppStatsWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -12537,7 +12905,7 @@ func DescribeHttpDDoSAttackIntelligentProtectionWithOptions(client *Client, requ
 func DescribeHttpDDoSAttackIntelligentProtection(client *Client, request *DescribeHttpDDoSAttackIntelligentProtectionRequest) (_result *DescribeHttpDDoSAttackIntelligentProtectionResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &DescribeHttpDDoSAttackIntelligentProtectionResponse{}
-	_body, _err := DescribeHttpDDoSAttackIntelligentProtectionWithOptions(client,request, runtime)
+	_body, _err := DescribeHttpDDoSAttackIntelligentProtectionWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -12599,7 +12967,7 @@ func DescribeHttpDDoSAttackProtectionWithOptions(client *Client, request *Descri
 func DescribeHttpDDoSAttackProtection(client *Client, request *DescribeHttpDDoSAttackProtectionRequest) (_result *DescribeHttpDDoSAttackProtectionResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &DescribeHttpDDoSAttackProtectionResponse{}
-	_body, _err := DescribeHttpDDoSAttackProtectionWithOptions(client,request, runtime)
+	_body, _err := DescribeHttpDDoSAttackProtectionWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -12669,7 +13037,7 @@ func DescribeHttpDDoSAttackRulesWithOptions(client *Client, request *DescribeHtt
 func DescribeHttpDDoSAttackRules(client *Client, request *DescribeHttpDDoSAttackRulesRequest) (_result *DescribeHttpDDoSAttackRulesResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &DescribeHttpDDoSAttackRulesResponse{}
-	_body, _err := DescribeHttpDDoSAttackRulesWithOptions(client,request, runtime)
+	_body, _err := DescribeHttpDDoSAttackRulesWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -12679,7 +13047,7 @@ func DescribeHttpDDoSAttackRules(client *Client, request *DescribeHttpDDoSAttack
 
 // Summary:
 //
-// Queries the accurate access control rules delivered by deep learning and mitigation.
+// Queries the accurate access control rules delivered by deep learning and protection.
 //
 // @param request - DescribeHttpDDoSIntelligentAclRulesRequest
 //
@@ -12735,7 +13103,7 @@ func DescribeHttpDDoSIntelligentAclRulesWithOptions(client *Client, request *Des
 
 // Summary:
 //
-// Queries the accurate access control rules delivered by deep learning and mitigation.
+// Queries the accurate access control rules delivered by deep learning and protection.
 //
 // @param request - DescribeHttpDDoSIntelligentAclRulesRequest
 //
@@ -12743,7 +13111,7 @@ func DescribeHttpDDoSIntelligentAclRulesWithOptions(client *Client, request *Des
 func DescribeHttpDDoSIntelligentAclRules(client *Client, request *DescribeHttpDDoSIntelligentAclRulesRequest) (_result *DescribeHttpDDoSIntelligentAclRulesResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &DescribeHttpDDoSIntelligentAclRulesResponse{}
-	_body, _err := DescribeHttpDDoSIntelligentAclRulesWithOptions(client,request, runtime)
+	_body, _err := DescribeHttpDDoSIntelligentAclRulesWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -12817,7 +13185,7 @@ func DescribeHttpDDoSIntelligentRateLimitRulesWithOptions(client *Client, reques
 func DescribeHttpDDoSIntelligentRateLimitRules(client *Client, request *DescribeHttpDDoSIntelligentRateLimitRulesRequest) (_result *DescribeHttpDDoSIntelligentRateLimitRulesResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &DescribeHttpDDoSIntelligentRateLimitRulesResponse{}
-	_body, _err := DescribeHttpDDoSIntelligentRateLimitRulesWithOptions(client,request, runtime)
+	_body, _err := DescribeHttpDDoSIntelligentRateLimitRulesWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -12859,10 +13227,10 @@ func DescribeKvAccountStatusWithOptions(client *Client, runtime *dara.RuntimeOpt
 // Queries the status information of an account in the KV service.
 //
 // @return DescribeKvAccountStatusResponse
-func DescribeKvAccountStatus(client *Client, ) (_result *DescribeKvAccountStatusResponse, _err error) {
+func DescribeKvAccountStatus(client *Client) (_result *DescribeKvAccountStatusResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &DescribeKvAccountStatusResponse{}
-	_body, _err := DescribeKvAccountStatusWithOptions(client,runtime)
+	_body, _err := DescribeKvAccountStatusWithOptions(client, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -12920,7 +13288,7 @@ func DescribePreloadTasksWithOptions(client *Client, request *DescribePreloadTas
 func DescribePreloadTasks(client *Client, request *DescribePreloadTasksRequest) (_result *DescribePreloadTasksResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &DescribePreloadTasksResponse{}
-	_body, _err := DescribePreloadTasksWithOptions(client,request, runtime)
+	_body, _err := DescribePreloadTasksWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -12978,7 +13346,7 @@ func DescribePurgeTasksWithOptions(client *Client, request *DescribePurgeTasksRe
 func DescribePurgeTasks(client *Client, request *DescribePurgeTasksRequest) (_result *DescribePurgeTasksResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &DescribePurgeTasksResponse{}
-	_body, _err := DescribePurgeTasksWithOptions(client,request, runtime)
+	_body, _err := DescribePurgeTasksWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -13052,7 +13420,7 @@ func DescribeRatePlanInstanceStatusWithOptions(client *Client, request *Describe
 func DescribeRatePlanInstanceStatus(client *Client, request *DescribeRatePlanInstanceStatusRequest) (_result *DescribeRatePlanInstanceStatusResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &DescribeRatePlanInstanceStatusResponse{}
-	_body, _err := DescribeRatePlanInstanceStatusWithOptions(client,request, runtime)
+	_body, _err := DescribeRatePlanInstanceStatusWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -13062,11 +13430,11 @@ func DescribeRatePlanInstanceStatus(client *Client, request *DescribeRatePlanIns
 
 // Summary:
 //
-// Queries the price of a plan, including its type and status.
+// Queries the pricing of plans, including information such as the plan type and plan status.
 //
 // Description:
 //
-// The purchase period is measured in months.
+// The subscription period is measured in months.
 //
 // @param request - DescribeRatePlanPriceRequest
 //
@@ -13118,11 +13486,11 @@ func DescribeRatePlanPriceWithOptions(client *Client, request *DescribeRatePlanP
 
 // Summary:
 //
-// Queries the price of a plan, including its type and status.
+// Queries the pricing of plans, including information such as the plan type and plan status.
 //
 // Description:
 //
-// The purchase period is measured in months.
+// The subscription period is measured in months.
 //
 // @param request - DescribeRatePlanPriceRequest
 //
@@ -13130,7 +13498,7 @@ func DescribeRatePlanPriceWithOptions(client *Client, request *DescribeRatePlanP
 func DescribeRatePlanPrice(client *Client, request *DescribeRatePlanPriceRequest) (_result *DescribeRatePlanPriceResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &DescribeRatePlanPriceResponse{}
-	_body, _err := DescribeRatePlanPriceWithOptions(client,request, runtime)
+	_body, _err := DescribeRatePlanPriceWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -13140,11 +13508,11 @@ func DescribeRatePlanPrice(client *Client, request *DescribeRatePlanPriceRequest
 
 // Summary:
 //
-// Queries the price difference for a plan specification change by calling DescribeRatePlanPriceGap.
+// Queries the price difference for a plan specification change.
 //
 // Description:
 //
-// The plan name and plan code can be obtained from the [DescribeRatePlanPrice](~~DescribeRatePlanPrice~~) operation.
+// You can obtain the plan name and plan code by calling the DescribeRatePlanPrice operation.
 //
 // @param request - DescribeRatePlanPriceGapRequest
 //
@@ -13200,11 +13568,11 @@ func DescribeRatePlanPriceGapWithOptions(client *Client, request *DescribeRatePl
 
 // Summary:
 //
-// Queries the price difference for a plan specification change by calling DescribeRatePlanPriceGap.
+// Queries the price difference for a plan specification change.
 //
 // Description:
 //
-// The plan name and plan code can be obtained from the [DescribeRatePlanPrice](~~DescribeRatePlanPrice~~) operation.
+// You can obtain the plan name and plan code by calling the DescribeRatePlanPrice operation.
 //
 // @param request - DescribeRatePlanPriceGapRequest
 //
@@ -13212,7 +13580,7 @@ func DescribeRatePlanPriceGapWithOptions(client *Client, request *DescribeRatePl
 func DescribeRatePlanPriceGap(client *Client, request *DescribeRatePlanPriceGapRequest) (_result *DescribeRatePlanPriceGapResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &DescribeRatePlanPriceGapResponse{}
-	_body, _err := DescribeRatePlanPriceGapWithOptions(client,request, runtime)
+	_body, _err := DescribeRatePlanPriceGapWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -13222,7 +13590,7 @@ func DescribeRatePlanPriceGap(client *Client, request *DescribeRatePlanPriceGapR
 
 // Summary:
 //
-// Retrieves metadata related to the rules engine.
+// Retrieves metadata related to the rule engine.
 //
 // @param request - DescribeRuleMetadataRequest
 //
@@ -13262,7 +13630,7 @@ func DescribeRuleMetadataWithOptions(client *Client, request *DescribeRuleMetada
 
 // Summary:
 //
-// Retrieves metadata related to the rules engine.
+// Retrieves metadata related to the rule engine.
 //
 // @param request - DescribeRuleMetadataRequest
 //
@@ -13270,7 +13638,7 @@ func DescribeRuleMetadataWithOptions(client *Client, request *DescribeRuleMetada
 func DescribeRuleMetadata(client *Client, request *DescribeRuleMetadataRequest) (_result *DescribeRuleMetadataResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &DescribeRuleMetadataResponse{}
-	_body, _err := DescribeRuleMetadataWithOptions(client,request, runtime)
+	_body, _err := DescribeRuleMetadataWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -13368,7 +13736,7 @@ func DescribeSiteLogsWithOptions(client *Client, request *DescribeSiteLogsReques
 func DescribeSiteLogs(client *Client, request *DescribeSiteLogsRequest) (_result *DescribeSiteLogsResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &DescribeSiteLogsResponse{}
-	_body, _err := DescribeSiteLogsWithOptions(client,request, runtime)
+	_body, _err := DescribeSiteLogsWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -13488,7 +13856,7 @@ func DescribeSiteTimeSeriesDataWithOptions(client *Client, tmpReq *DescribeSiteT
 func DescribeSiteTimeSeriesData(client *Client, request *DescribeSiteTimeSeriesDataRequest) (_result *DescribeSiteTimeSeriesDataResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &DescribeSiteTimeSeriesDataResponse{}
-	_body, _err := DescribeSiteTimeSeriesDataWithOptions(client,request, runtime)
+	_body, _err := DescribeSiteTimeSeriesDataWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -13588,7 +13956,7 @@ func DescribeSiteTopDataWithOptions(client *Client, tmpReq *DescribeSiteTopDataR
 func DescribeSiteTopData(client *Client, request *DescribeSiteTopDataRequest) (_result *DescribeSiteTopDataResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &DescribeSiteTopDataResponse{}
-	_body, _err := DescribeSiteTopDataWithOptions(client,request, runtime)
+	_body, _err := DescribeSiteTopDataWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -13598,25 +13966,25 @@ func DescribeSiteTopData(client *Client, request *DescribeSiteTopDataRequest) (_
 
 // Summary:
 //
-// Retrieves time series data for WAF event analysis of a site.
+// Retrieves the time series data for WAF event analysis of a site.
 //
 // Description:
 //
-// - If you do not specify StartTime and EndTime, this operation returns data from the past 24 hours. If you specify StartTime and EndTime, this operation returns data for the specified time range.
+// - If you do not specify StartTime and EndTime, this operation returns data for the past 24 hours. If you specify StartTime and EndTime, this operation returns data for the specified time range.
 //
-// - The time granularity of the returned data varies based on the time span between StartTime and EndTime.
+// - Returns data with different time granularities based on the time span between StartTime and EndTime.
 //
-//   - Less than or equal to 3 hours: returns data at 1-minute granularity.
+//   - If the span is less than or equal to 3 hours, data with a 1-minute time granularity is returned.
 //
-//   - Greater than 3 hours and less than or equal to 12 hours: returns data at 5-minute granularity.
+//   - If the span is greater than 3 hours and less than or equal to 12 hours, data with a 5-minute time granularity is returned.
 //
-//   - Greater than 12 hours and less than or equal to 1 day: returns data at 15-minute granularity.
+//   - If the span is greater than 12 hours and less than or equal to 1 day, data with a 15-minute time granularity is returned.
 //
-//   - Greater than 1 day and less than or equal to 10 days: returns data at 1-hour granularity.
+//   - If the span is greater than 1 day and less than or equal to 10 days, data with a 1-hour time granularity is returned.
 //
-//   - Greater than 10 days and less than or equal to 31 days: returns data at 1-day granularity.
+//   - If the span is greater than 10 days and less than or equal to 31 days, data with a 1-day time granularity is returned.
 //
-// - Because the number of access requests during the query period may be large, the data analytics results may be based on sampling.
+// - Because the number of accesses in the queried time range is large, data analytics may involve sampling.
 //
 // @param tmpReq - DescribeSiteWafTimeSeriesDataRequest
 //
@@ -13682,25 +14050,25 @@ func DescribeSiteWafTimeSeriesDataWithOptions(client *Client, tmpReq *DescribeSi
 
 // Summary:
 //
-// Retrieves time series data for WAF event analysis of a site.
+// Retrieves the time series data for WAF event analysis of a site.
 //
 // Description:
 //
-// - If you do not specify StartTime and EndTime, this operation returns data from the past 24 hours. If you specify StartTime and EndTime, this operation returns data for the specified time range.
+// - If you do not specify StartTime and EndTime, this operation returns data for the past 24 hours. If you specify StartTime and EndTime, this operation returns data for the specified time range.
 //
-// - The time granularity of the returned data varies based on the time span between StartTime and EndTime.
+// - Returns data with different time granularities based on the time span between StartTime and EndTime.
 //
-//   - Less than or equal to 3 hours: returns data at 1-minute granularity.
+//   - If the span is less than or equal to 3 hours, data with a 1-minute time granularity is returned.
 //
-//   - Greater than 3 hours and less than or equal to 12 hours: returns data at 5-minute granularity.
+//   - If the span is greater than 3 hours and less than or equal to 12 hours, data with a 5-minute time granularity is returned.
 //
-//   - Greater than 12 hours and less than or equal to 1 day: returns data at 15-minute granularity.
+//   - If the span is greater than 12 hours and less than or equal to 1 day, data with a 15-minute time granularity is returned.
 //
-//   - Greater than 1 day and less than or equal to 10 days: returns data at 1-hour granularity.
+//   - If the span is greater than 1 day and less than or equal to 10 days, data with a 1-hour time granularity is returned.
 //
-//   - Greater than 10 days and less than or equal to 31 days: returns data at 1-day granularity.
+//   - If the span is greater than 10 days and less than or equal to 31 days, data with a 1-day time granularity is returned.
 //
-// - Because the number of access requests during the query period may be large, the data analytics results may be based on sampling.
+// - Because the number of accesses in the queried time range is large, data analytics may involve sampling.
 //
 // @param request - DescribeSiteWafTimeSeriesDataRequest
 //
@@ -13708,7 +14076,7 @@ func DescribeSiteWafTimeSeriesDataWithOptions(client *Client, tmpReq *DescribeSi
 func DescribeSiteWafTimeSeriesData(client *Client, request *DescribeSiteWafTimeSeriesDataRequest) (_result *DescribeSiteWafTimeSeriesDataResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &DescribeSiteWafTimeSeriesDataResponse{}
-	_body, _err := DescribeSiteWafTimeSeriesDataWithOptions(client,request, runtime)
+	_body, _err := DescribeSiteWafTimeSeriesDataWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -13718,13 +14086,13 @@ func DescribeSiteWafTimeSeriesData(client *Client, request *DescribeSiteWafTimeS
 
 // Summary:
 //
-// Retrieves the top data from WAF event analysis for a website.
+// Retrieves the top WAF event analysis data for a site.
 //
 // Description:
 //
-// - If you do not specify StartTime or EndTime, this operation returns data from the past 24 hours. If you specify StartTime and EndTime, this operation returns data for the specified time range.
+// - If you do not specify StartTime and EndTime, this operation returns data for the past 24 hours. If you specify StartTime and EndTime, this operation returns data for the specified time range.
 //
-// - Because of the high number of access requests during the query time range, data analytics may involve sampling.
+// - Due to the high volume of access requests in the queried time range, data analytics may involve sampling.
 //
 // @param tmpReq - DescribeSiteWafTopDataRequest
 //
@@ -13794,13 +14162,13 @@ func DescribeSiteWafTopDataWithOptions(client *Client, tmpReq *DescribeSiteWafTo
 
 // Summary:
 //
-// Retrieves the top data from WAF event analysis for a website.
+// Retrieves the top WAF event analysis data for a site.
 //
 // Description:
 //
-// - If you do not specify StartTime or EndTime, this operation returns data from the past 24 hours. If you specify StartTime and EndTime, this operation returns data for the specified time range.
+// - If you do not specify StartTime and EndTime, this operation returns data for the past 24 hours. If you specify StartTime and EndTime, this operation returns data for the specified time range.
 //
-// - Because of the high number of access requests during the query time range, data analytics may involve sampling.
+// - Due to the high volume of access requests in the queried time range, data analytics may involve sampling.
 //
 // @param request - DescribeSiteWafTopDataRequest
 //
@@ -13808,7 +14176,7 @@ func DescribeSiteWafTopDataWithOptions(client *Client, tmpReq *DescribeSiteWafTo
 func DescribeSiteWafTopData(client *Client, request *DescribeSiteWafTopDataRequest) (_result *DescribeSiteWafTopDataResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &DescribeSiteWafTopDataResponse{}
-	_body, _err := DescribeSiteWafTopDataWithOptions(client,request, runtime)
+	_body, _err := DescribeSiteWafTopDataWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -13818,11 +14186,66 @@ func DescribeSiteWafTopData(client *Client, request *DescribeSiteWafTopDataReque
 
 // Summary:
 //
-// Retrieves the details of a diagnostic report. 1. Call GenerateTraceDiagnose to obtain a diagnostic link. 2. Open the link in a browser to complete client diagnostics. 3. Call ListTraceTasks to obtain the TaskId/TraceId. 4. Call this operation to retrieve the report.
+// Queries the pricing of a static IP instance.
+//
+// @param request - DescribeStaticIPPriceRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return DescribeStaticIPPriceResponse
+func DescribeStaticIPPriceWithOptions(client *Client, request *DescribeStaticIPPriceRequest, runtime *dara.RuntimeOptions) (_result *DescribeStaticIPPriceResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	req := &openapiutil.OpenApiRequest{}
+	params := &openapiutil.Params{
+		Action:      dara.String("DescribeStaticIPPrice"),
+		Version:     dara.String("2024-09-10"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &DescribeStaticIPPriceResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the pricing of a static IP instance.
+//
+// @param request - DescribeStaticIPPriceRequest
+//
+// @return DescribeStaticIPPriceResponse
+func DescribeStaticIPPrice(client *Client, request *DescribeStaticIPPriceRequest) (_result *DescribeStaticIPPriceResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &DescribeStaticIPPriceResponse{}
+	_body, _err := DescribeStaticIPPriceWithOptions(client, request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Retrieves the details of a diagnostic report. 1. Call GenerateTraceDiagnose to obtain the diagnostic link. 2. Open the link in a browser to complete the client-side diagnosis. 3. Call ListTraceTasks to obtain the TaskId or TraceId. 4. Call this operation to retrieve the report.
 //
 // Description:
 //
-//	Notice: Make sure that you have activated the Layer 4 acceleration service before calling this operation.1. Call GenerateTraceDiagnose to obtain a diagnostic link. 2. Open the link in a browser to complete client diagnostics. 3. Call ListTraceTasks to obtain the TaskId/TraceId. 4. Call this operation to retrieve the report.
+//	Notice: Make sure that the Layer 4 acceleration service is enabled before you call this operation.1. Call GenerateTraceDiagnose to obtain the diagnostic link. 2. Open the link in a browser to complete the client-side diagnosis. 3. Call ListTraceTasks to obtain the TaskId or TraceId. 4. Call this operation to retrieve the report.
 //
 // @param request - DescribeTraceDiagnoseReportRequest
 //
@@ -13870,11 +14293,11 @@ func DescribeTraceDiagnoseReportWithOptions(client *Client, request *DescribeTra
 
 // Summary:
 //
-// Retrieves the details of a diagnostic report. 1. Call GenerateTraceDiagnose to obtain a diagnostic link. 2. Open the link in a browser to complete client diagnostics. 3. Call ListTraceTasks to obtain the TaskId/TraceId. 4. Call this operation to retrieve the report.
+// Retrieves the details of a diagnostic report. 1. Call GenerateTraceDiagnose to obtain the diagnostic link. 2. Open the link in a browser to complete the client-side diagnosis. 3. Call ListTraceTasks to obtain the TaskId or TraceId. 4. Call this operation to retrieve the report.
 //
 // Description:
 //
-//	Notice: Make sure that you have activated the Layer 4 acceleration service before calling this operation.1. Call GenerateTraceDiagnose to obtain a diagnostic link. 2. Open the link in a browser to complete client diagnostics. 3. Call ListTraceTasks to obtain the TaskId/TraceId. 4. Call this operation to retrieve the report.
+//	Notice: Make sure that the Layer 4 acceleration service is enabled before you call this operation.1. Call GenerateTraceDiagnose to obtain the diagnostic link. 2. Open the link in a browser to complete the client-side diagnosis. 3. Call ListTraceTasks to obtain the TaskId or TraceId. 4. Call this operation to retrieve the report.
 //
 // @param request - DescribeTraceDiagnoseReportRequest
 //
@@ -13882,7 +14305,7 @@ func DescribeTraceDiagnoseReportWithOptions(client *Client, request *DescribeTra
 func DescribeTraceDiagnoseReport(client *Client, request *DescribeTraceDiagnoseReportRequest) (_result *DescribeTraceDiagnoseReportResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &DescribeTraceDiagnoseReportResponse{}
-	_body, _err := DescribeTraceDiagnoseReportWithOptions(client,request, runtime)
+	_body, _err := DescribeTraceDiagnoseReportWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -13972,7 +14395,7 @@ func DescribeUrlObservationDataWithOptions(client *Client, request *DescribeUrlO
 func DescribeUrlObservationData(client *Client, request *DescribeUrlObservationDataRequest) (_result *DescribeUrlObservationDataResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &DescribeUrlObservationDataResponse{}
-	_body, _err := DescribeUrlObservationDataWithOptions(client,request, runtime)
+	_body, _err := DescribeUrlObservationDataWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -13982,7 +14405,7 @@ func DescribeUrlObservationData(client *Client, request *DescribeUrlObservationD
 
 // Summary:
 //
-// Queries the resource plan information of the current user.
+// Queries the current resource plan information of a user.
 //
 // @param request - DescribeUserResourcePackageRequest
 //
@@ -14050,7 +14473,7 @@ func DescribeUserResourcePackageWithOptions(client *Client, request *DescribeUse
 
 // Summary:
 //
-// Queries the resource plan information of the current user.
+// Queries the current resource plan information of a user.
 //
 // @param request - DescribeUserResourcePackageRequest
 //
@@ -14058,7 +14481,7 @@ func DescribeUserResourcePackageWithOptions(client *Client, request *DescribeUse
 func DescribeUserResourcePackage(client *Client, request *DescribeUserResourcePackageRequest) (_result *DescribeUserResourcePackageResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &DescribeUserResourcePackageResponse{}
-	_body, _err := DescribeUserResourcePackageWithOptions(client,request, runtime)
+	_body, _err := DescribeUserResourcePackageWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -14068,17 +14491,17 @@ func DescribeUserResourcePackage(client *Client, request *DescribeUserResourcePa
 
 // Summary:
 //
-// Queries the usage data of WAF by calling DescribeWafUsageData.
+// Queries the usage data of WAF.
 //
 // Description:
 //
-// Maximum storage duration: 93 days.
+// Maximum data storage duration: 93 days
 //
-//   - Maximum query time range: 31 days.
+//   - Maximum allowed query time span: 31 days
 //
-//   - Default time range: 24 hours.
+//   - Default time span: 24 hours
 //
-// All times are expressed in UTC+0.
+// All times are expressed in UTC.
 //
 // @param request - DescribeWafUsageDataRequest
 //
@@ -14142,17 +14565,17 @@ func DescribeWafUsageDataWithOptions(client *Client, request *DescribeWafUsageDa
 
 // Summary:
 //
-// Queries the usage data of WAF by calling DescribeWafUsageData.
+// Queries the usage data of WAF.
 //
 // Description:
 //
-// Maximum storage duration: 93 days.
+// Maximum data storage duration: 93 days
 //
-//   - Maximum query time range: 31 days.
+//   - Maximum allowed query time span: 31 days
 //
-//   - Default time range: 24 hours.
+//   - Default time span: 24 hours
 //
-// All times are expressed in UTC+0.
+// All times are expressed in UTC.
 //
 // @param request - DescribeWafUsageDataRequest
 //
@@ -14160,7 +14583,7 @@ func DescribeWafUsageDataWithOptions(client *Client, request *DescribeWafUsageDa
 func DescribeWafUsageData(client *Client, request *DescribeWafUsageDataRequest) (_result *DescribeWafUsageDataResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &DescribeWafUsageDataResponse{}
-	_body, _err := DescribeWafUsageDataWithOptions(client,request, runtime)
+	_body, _err := DescribeWafUsageDataWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -14222,7 +14645,7 @@ func DisableCustomScenePolicyWithOptions(client *Client, request *DisableCustomS
 func DisableCustomScenePolicy(client *Client, request *DisableCustomScenePolicyRequest) (_result *DisableCustomScenePolicyResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &DisableCustomScenePolicyResponse{}
-	_body, _err := DisableCustomScenePolicyWithOptions(client,request, runtime)
+	_body, _err := DisableCustomScenePolicyWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -14300,7 +14723,7 @@ func EditSiteWafSettingsWithOptions(client *Client, tmpReq *EditSiteWafSettingsR
 func EditSiteWafSettings(client *Client, request *EditSiteWafSettingsRequest) (_result *EditSiteWafSettingsResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &EditSiteWafSettingsResponse{}
-	_body, _err := EditSiteWafSettingsWithOptions(client,request, runtime)
+	_body, _err := EditSiteWafSettingsWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -14362,7 +14785,7 @@ func EnableCustomScenePolicyWithOptions(client *Client, request *EnableCustomSce
 func EnableCustomScenePolicy(client *Client, request *EnableCustomScenePolicyRequest) (_result *EnableCustomScenePolicyResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &EnableCustomScenePolicyResponse{}
-	_body, _err := EnableCustomScenePolicyWithOptions(client,request, runtime)
+	_body, _err := EnableCustomScenePolicyWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -14372,7 +14795,7 @@ func EnableCustomScenePolicy(client *Client, request *EnableCustomScenePolicyReq
 
 // Summary:
 //
-// Exports the CNAME values of all records for the current site. When you switch the site access mode to CNAME access, you can call this operation to retrieve pre-configured CNAME values and prevent service interruptions.
+// Exports the CNAME values of all records for the current site. When you switch the site onboarding method to CNAME onboarding, you can call this operation to retrieve pre-configured CNAME records to prevent service interruptions.
 //
 // @param request - ExportRecordCnamesRequest
 //
@@ -14412,7 +14835,7 @@ func ExportRecordCnamesWithOptions(client *Client, request *ExportRecordCnamesRe
 
 // Summary:
 //
-// Exports the CNAME values of all records for the current site. When you switch the site access mode to CNAME access, you can call this operation to retrieve pre-configured CNAME values and prevent service interruptions.
+// Exports the CNAME values of all records for the current site. When you switch the site onboarding method to CNAME onboarding, you can call this operation to retrieve pre-configured CNAME records to prevent service interruptions.
 //
 // @param request - ExportRecordCnamesRequest
 //
@@ -14420,7 +14843,7 @@ func ExportRecordCnamesWithOptions(client *Client, request *ExportRecordCnamesRe
 func ExportRecordCnames(client *Client, request *ExportRecordCnamesRequest) (_result *ExportRecordCnamesResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &ExportRecordCnamesResponse{}
-	_body, _err := ExportRecordCnamesWithOptions(client,request, runtime)
+	_body, _err := ExportRecordCnamesWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -14478,7 +14901,7 @@ func ExportRecordsWithOptions(client *Client, request *ExportRecordsRequest, run
 func ExportRecords(client *Client, request *ExportRecordsRequest) (_result *ExportRecordsResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &ExportRecordsResponse{}
-	_body, _err := ExportRecordsWithOptions(client,request, runtime)
+	_body, _err := ExportRecordsWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -14544,7 +14967,7 @@ func GenerateTraceDiagnoseWithOptions(client *Client, request *GenerateTraceDiag
 func GenerateTraceDiagnose(client *Client, request *GenerateTraceDiagnoseRequest) (_result *GenerateTraceDiagnoseResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &GenerateTraceDiagnoseResponse{}
-	_body, _err := GenerateTraceDiagnoseWithOptions(client,request, runtime)
+	_body, _err := GenerateTraceDiagnoseWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -14610,7 +15033,7 @@ func GetApiSchemaUsageWithOptions(client *Client, request *GetApiSchemaUsageRequ
 func GetApiSchemaUsage(client *Client, request *GetApiSchemaUsageRequest) (_result *GetApiSchemaUsageResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &GetApiSchemaUsageResponse{}
-	_body, _err := GetApiSchemaUsageWithOptions(client,request, runtime)
+	_body, _err := GetApiSchemaUsageWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -14676,7 +15099,7 @@ func GetAutomaticFrequencyControlConfigWithOptions(client *Client, request *GetA
 func GetAutomaticFrequencyControlConfig(client *Client, request *GetAutomaticFrequencyControlConfigRequest) (_result *GetAutomaticFrequencyControlConfigResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &GetAutomaticFrequencyControlConfigResponse{}
-	_body, _err := GetAutomaticFrequencyControlConfigWithOptions(client,request, runtime)
+	_body, _err := GetAutomaticFrequencyControlConfigWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -14734,7 +15157,7 @@ func GetCacheReserveWithOptions(client *Client, request *GetCacheReserveRequest,
 func GetCacheReserve(client *Client, request *GetCacheReserveRequest) (_result *GetCacheReserveResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &GetCacheReserveResponse{}
-	_body, _err := GetCacheReserveWithOptions(client,request, runtime)
+	_body, _err := GetCacheReserveWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -14776,10 +15199,10 @@ func GetCacheReserveSpecificationWithOptions(client *Client, runtime *dara.Runti
 // Queries the available specifications of cache reserve instances.
 //
 // @return GetCacheReserveSpecificationResponse
-func GetCacheReserveSpecification(client *Client, ) (_result *GetCacheReserveSpecificationResponse, _err error) {
+func GetCacheReserveSpecification(client *Client) (_result *GetCacheReserveSpecificationResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &GetCacheReserveSpecificationResponse{}
-	_body, _err := GetCacheReserveSpecificationWithOptions(client,runtime)
+	_body, _err := GetCacheReserveSpecificationWithOptions(client, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -14837,7 +15260,7 @@ func GetCacheRuleWithOptions(client *Client, request *GetCacheRuleRequest, runti
 func GetCacheRule(client *Client, request *GetCacheRuleRequest) (_result *GetCacheRuleResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &GetCacheRuleResponse{}
-	_body, _err := GetCacheRuleWithOptions(client,request, runtime)
+	_body, _err := GetCacheRuleWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -14895,7 +15318,7 @@ func GetCacheTagWithOptions(client *Client, request *GetCacheTagRequest, runtime
 func GetCacheTag(client *Client, request *GetCacheTagRequest) (_result *GetCacheTagResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &GetCacheTagResponse{}
-	_body, _err := GetCacheTagWithOptions(client,request, runtime)
+	_body, _err := GetCacheTagWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -14961,7 +15384,7 @@ func GetCertificateWithOptions(client *Client, request *GetCertificateRequest, r
 func GetCertificate(client *Client, request *GetCertificateRequest) (_result *GetCertificateResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &GetCertificateResponse{}
-	_body, _err := GetCertificateWithOptions(client,request, runtime)
+	_body, _err := GetCertificateWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -15019,7 +15442,7 @@ func GetCertificateQuotaWithOptions(client *Client, request *GetCertificateQuota
 func GetCertificateQuota(client *Client, request *GetCertificateQuotaRequest) (_result *GetCertificateQuotaResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &GetCertificateQuotaResponse{}
-	_body, _err := GetCertificateQuotaWithOptions(client,request, runtime)
+	_body, _err := GetCertificateQuotaWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -15077,7 +15500,7 @@ func GetClientCaCertificateWithOptions(client *Client, request *GetClientCaCerti
 func GetClientCaCertificate(client *Client, request *GetClientCaCertificateRequest) (_result *GetClientCaCertificateResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &GetClientCaCertificateResponse{}
-	_body, _err := GetClientCaCertificateWithOptions(client,request, runtime)
+	_body, _err := GetClientCaCertificateWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -15087,7 +15510,7 @@ func GetClientCaCertificate(client *Client, request *GetClientCaCertificateReque
 
 // Summary:
 //
-// Retrieves the domain name bindinglist for a specified client CA certificate. If no certificate is specified, the domain name binding list for the ESA CA certificate is returned.
+// Retrieves the list of domain names bound to a specified client CA certificate. If no certificate is specified, retrieves the list of domain names bound to the ESA CA certificate.
 //
 // @param request - GetClientCaCertificateHostnamesRequest
 //
@@ -15135,7 +15558,7 @@ func GetClientCaCertificateHostnamesWithOptions(client *Client, request *GetClie
 
 // Summary:
 //
-// Retrieves the domain name bindinglist for a specified client CA certificate. If no certificate is specified, the domain name binding list for the ESA CA certificate is returned.
+// Retrieves the list of domain names bound to a specified client CA certificate. If no certificate is specified, retrieves the list of domain names bound to the ESA CA certificate.
 //
 // @param request - GetClientCaCertificateHostnamesRequest
 //
@@ -15143,7 +15566,7 @@ func GetClientCaCertificateHostnamesWithOptions(client *Client, request *GetClie
 func GetClientCaCertificateHostnames(client *Client, request *GetClientCaCertificateHostnamesRequest) (_result *GetClientCaCertificateHostnamesResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &GetClientCaCertificateHostnamesResponse{}
-	_body, _err := GetClientCaCertificateHostnamesWithOptions(client,request, runtime)
+	_body, _err := GetClientCaCertificateHostnamesWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -15201,7 +15624,7 @@ func GetClientCertificateWithOptions(client *Client, request *GetClientCertifica
 func GetClientCertificate(client *Client, request *GetClientCertificateRequest) (_result *GetClientCertificateResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &GetClientCertificateResponse{}
-	_body, _err := GetClientCertificateWithOptions(client,request, runtime)
+	_body, _err := GetClientCertificateWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -15259,7 +15682,7 @@ func GetClientCertificateHostnamesWithOptions(client *Client, request *GetClient
 func GetClientCertificateHostnames(client *Client, request *GetClientCertificateHostnamesRequest) (_result *GetClientCertificateHostnamesResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &GetClientCertificateHostnamesResponse{}
-	_body, _err := GetClientCertificateHostnamesWithOptions(client,request, runtime)
+	_body, _err := GetClientCertificateHostnamesWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -15317,7 +15740,7 @@ func GetCnameFlatteningWithOptions(client *Client, request *GetCnameFlatteningRe
 func GetCnameFlattening(client *Client, request *GetCnameFlatteningRequest) (_result *GetCnameFlatteningResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &GetCnameFlatteningResponse{}
-	_body, _err := GetCnameFlatteningWithOptions(client,request, runtime)
+	_body, _err := GetCnameFlatteningWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -15375,7 +15798,7 @@ func GetCompressionRuleWithOptions(client *Client, request *GetCompressionRuleRe
 func GetCompressionRule(client *Client, request *GetCompressionRuleRequest) (_result *GetCompressionRuleResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &GetCompressionRuleResponse{}
-	_body, _err := GetCompressionRuleWithOptions(client,request, runtime)
+	_body, _err := GetCompressionRuleWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -15433,7 +15856,7 @@ func GetCrossBorderOptimizationWithOptions(client *Client, request *GetCrossBord
 func GetCrossBorderOptimization(client *Client, request *GetCrossBorderOptimizationRequest) (_result *GetCrossBorderOptimizationResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &GetCrossBorderOptimizationResponse{}
-	_body, _err := GetCrossBorderOptimizationWithOptions(client,request, runtime)
+	_body, _err := GetCrossBorderOptimizationWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -15495,7 +15918,7 @@ func GetCustomHostnameWithOptions(client *Client, request *GetCustomHostnameRequ
 func GetCustomHostname(client *Client, request *GetCustomHostnameRequest) (_result *GetCustomHostnameResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &GetCustomHostnameResponse{}
-	_body, _err := GetCustomHostnameWithOptions(client,request, runtime)
+	_body, _err := GetCustomHostnameWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -15561,7 +15984,7 @@ func GetCustomResponseCodeRuleWithOptions(client *Client, request *GetCustomResp
 func GetCustomResponseCodeRule(client *Client, request *GetCustomResponseCodeRuleRequest) (_result *GetCustomResponseCodeRuleResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &GetCustomResponseCodeRuleResponse{}
-	_body, _err := GetCustomResponseCodeRuleWithOptions(client,request, runtime)
+	_body, _err := GetCustomResponseCodeRuleWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -15619,7 +16042,7 @@ func GetDcvDelegationWithOptions(client *Client, request *GetDcvDelegationReques
 func GetDcvDelegation(client *Client, request *GetDcvDelegationRequest) (_result *GetDcvDelegationResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &GetDcvDelegationResponse{}
-	_body, _err := GetDcvDelegationWithOptions(client,request, runtime)
+	_body, _err := GetDcvDelegationWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -15677,7 +16100,7 @@ func GetDevelopmentModeWithOptions(client *Client, request *GetDevelopmentModeRe
 func GetDevelopmentMode(client *Client, request *GetDevelopmentModeRequest) (_result *GetDevelopmentModeResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &GetDevelopmentModeResponse{}
-	_body, _err := GetDevelopmentModeWithOptions(client,request, runtime)
+	_body, _err := GetDevelopmentModeWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -15739,7 +16162,7 @@ func GetEdgeContainerWithOptions(client *Client, request *GetEdgeContainerReques
 func GetEdgeContainer(client *Client, request *GetEdgeContainerRequest) (_result *GetEdgeContainerResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &GetEdgeContainerResponse{}
-	_body, _err := GetEdgeContainerWithOptions(client,request, runtime)
+	_body, _err := GetEdgeContainerWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -15801,7 +16224,7 @@ func GetEdgeContainerAppWithOptions(client *Client, request *GetEdgeContainerApp
 func GetEdgeContainerApp(client *Client, request *GetEdgeContainerAppRequest) (_result *GetEdgeContainerAppResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &GetEdgeContainerAppResponse{}
-	_body, _err := GetEdgeContainerAppWithOptions(client,request, runtime)
+	_body, _err := GetEdgeContainerAppWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -15859,7 +16282,7 @@ func GetEdgeContainerAppLogRiverWithOptions(client *Client, request *GetEdgeCont
 func GetEdgeContainerAppLogRiver(client *Client, request *GetEdgeContainerAppLogRiverRequest) (_result *GetEdgeContainerAppLogRiverResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &GetEdgeContainerAppLogRiverResponse{}
-	_body, _err := GetEdgeContainerAppLogRiverWithOptions(client,request, runtime)
+	_body, _err := GetEdgeContainerAppLogRiverWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -15921,7 +16344,7 @@ func GetEdgeContainerAppResourceCapacityWithOptions(client *Client, request *Get
 func GetEdgeContainerAppResourceCapacity(client *Client, request *GetEdgeContainerAppResourceCapacityRequest) (_result *GetEdgeContainerAppResourceCapacityResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &GetEdgeContainerAppResourceCapacityResponse{}
-	_body, _err := GetEdgeContainerAppResourceCapacityWithOptions(client,request, runtime)
+	_body, _err := GetEdgeContainerAppResourceCapacityWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -15983,7 +16406,7 @@ func GetEdgeContainerAppResourceReserveWithOptions(client *Client, request *GetE
 func GetEdgeContainerAppResourceReserve(client *Client, request *GetEdgeContainerAppResourceReserveRequest) (_result *GetEdgeContainerAppResourceReserveResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &GetEdgeContainerAppResourceReserveResponse{}
-	_body, _err := GetEdgeContainerAppResourceReserveWithOptions(client,request, runtime)
+	_body, _err := GetEdgeContainerAppResourceReserveWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -16045,7 +16468,7 @@ func GetEdgeContainerAppResourceStatusWithOptions(client *Client, request *GetEd
 func GetEdgeContainerAppResourceStatus(client *Client, request *GetEdgeContainerAppResourceStatusRequest) (_result *GetEdgeContainerAppResourceStatusResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &GetEdgeContainerAppResourceStatusResponse{}
-	_body, _err := GetEdgeContainerAppResourceStatusWithOptions(client,request, runtime)
+	_body, _err := GetEdgeContainerAppResourceStatusWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -16119,7 +16542,7 @@ func GetEdgeContainerAppStatusWithOptions(client *Client, request *GetEdgeContai
 func GetEdgeContainerAppStatus(client *Client, request *GetEdgeContainerAppStatusRequest) (_result *GetEdgeContainerAppStatusResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &GetEdgeContainerAppStatusResponse{}
-	_body, _err := GetEdgeContainerAppStatusWithOptions(client,request, runtime)
+	_body, _err := GetEdgeContainerAppStatusWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -16129,7 +16552,7 @@ func GetEdgeContainerAppStatus(client *Client, request *GetEdgeContainerAppStatu
 
 // Summary:
 //
-// Retrieves the version information of an edge container application. You can use the version information to select a specific version for publishing.
+// Retrieves the version information of an edge container application to select a version for release.
 //
 // @param request - GetEdgeContainerAppVersionRequest
 //
@@ -16169,7 +16592,7 @@ func GetEdgeContainerAppVersionWithOptions(client *Client, request *GetEdgeConta
 
 // Summary:
 //
-// Retrieves the version information of an edge container application. You can use the version information to select a specific version for publishing.
+// Retrieves the version information of an edge container application to select a version for release.
 //
 // @param request - GetEdgeContainerAppVersionRequest
 //
@@ -16177,7 +16600,7 @@ func GetEdgeContainerAppVersionWithOptions(client *Client, request *GetEdgeConta
 func GetEdgeContainerAppVersion(client *Client, request *GetEdgeContainerAppVersionRequest) (_result *GetEdgeContainerAppVersionResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &GetEdgeContainerAppVersionResponse{}
-	_body, _err := GetEdgeContainerAppVersionWithOptions(client,request, runtime)
+	_body, _err := GetEdgeContainerAppVersionWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -16235,7 +16658,7 @@ func GetEdgeContainerDeployRegionsWithOptions(client *Client, request *GetEdgeCo
 func GetEdgeContainerDeployRegions(client *Client, request *GetEdgeContainerDeployRegionsRequest) (_result *GetEdgeContainerDeployRegionsResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &GetEdgeContainerDeployRegionsResponse{}
-	_body, _err := GetEdgeContainerDeployRegionsWithOptions(client,request, runtime)
+	_body, _err := GetEdgeContainerDeployRegionsWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -16293,7 +16716,7 @@ func GetEdgeContainerLogsWithOptions(client *Client, request *GetEdgeContainerLo
 func GetEdgeContainerLogs(client *Client, request *GetEdgeContainerLogsRequest) (_result *GetEdgeContainerLogsResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &GetEdgeContainerLogsResponse{}
-	_body, _err := GetEdgeContainerLogsWithOptions(client,request, runtime)
+	_body, _err := GetEdgeContainerLogsWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -16351,7 +16774,7 @@ func GetEdgeContainerStagingDeployStatusWithOptions(client *Client, request *Get
 func GetEdgeContainerStagingDeployStatus(client *Client, request *GetEdgeContainerStagingDeployStatusRequest) (_result *GetEdgeContainerStagingDeployStatusResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &GetEdgeContainerStagingDeployStatusResponse{}
-	_body, _err := GetEdgeContainerStagingDeployStatusWithOptions(client,request, runtime)
+	_body, _err := GetEdgeContainerStagingDeployStatusWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -16413,7 +16836,7 @@ func GetEdgeContainerTerminalWithOptions(client *Client, request *GetEdgeContain
 func GetEdgeContainerTerminal(client *Client, request *GetEdgeContainerTerminalRequest) (_result *GetEdgeContainerTerminalResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &GetEdgeContainerTerminalResponse{}
-	_body, _err := GetEdgeContainerTerminalWithOptions(client,request, runtime)
+	_body, _err := GetEdgeContainerTerminalWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -16471,7 +16894,7 @@ func GetErServiceWithOptions(client *Client, request *GetErServiceRequest, runti
 func GetErService(client *Client, request *GetErServiceRequest) (_result *GetErServiceResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &GetErServiceResponse{}
-	_body, _err := GetErServiceWithOptions(client,request, runtime)
+	_body, _err := GetErServiceWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -16537,7 +16960,7 @@ func GetErrorPagesRedirectRuleWithOptions(client *Client, request *GetErrorPages
 func GetErrorPagesRedirectRule(client *Client, request *GetErrorPagesRedirectRuleRequest) (_result *GetErrorPagesRedirectRuleResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &GetErrorPagesRedirectRuleResponse{}
-	_body, _err := GetErrorPagesRedirectRuleWithOptions(client,request, runtime)
+	_body, _err := GetErrorPagesRedirectRuleWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -16547,7 +16970,7 @@ func GetErrorPagesRedirectRule(client *Client, request *GetErrorPagesRedirectRul
 
 // Summary:
 //
-// Downloads the failed file for a specified upload task.
+// Retrieves the download link for failed files.
 //
 // @param request - GetFailFileRequest
 //
@@ -16587,7 +17010,7 @@ func GetFailFileWithOptions(client *Client, request *GetFailFileRequest, runtime
 
 // Summary:
 //
-// Downloads the failed file for a specified upload task.
+// Retrieves the download link for failed files.
 //
 // @param request - GetFailFileRequest
 //
@@ -16595,7 +17018,7 @@ func GetFailFileWithOptions(client *Client, request *GetFailFileRequest, runtime
 func GetFailFile(client *Client, request *GetFailFileRequest) (_result *GetFailFileResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &GetFailFileResponse{}
-	_body, _err := GetFailFileWithOptions(client,request, runtime)
+	_body, _err := GetFailFileWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -16653,7 +17076,7 @@ func GetHttpIncomingRequestHeaderModificationRuleWithOptions(client *Client, req
 func GetHttpIncomingRequestHeaderModificationRule(client *Client, request *GetHttpIncomingRequestHeaderModificationRuleRequest) (_result *GetHttpIncomingRequestHeaderModificationRuleResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &GetHttpIncomingRequestHeaderModificationRuleResponse{}
-	_body, _err := GetHttpIncomingRequestHeaderModificationRuleWithOptions(client,request, runtime)
+	_body, _err := GetHttpIncomingRequestHeaderModificationRuleWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -16711,7 +17134,7 @@ func GetHttpIncomingResponseHeaderModificationRuleWithOptions(client *Client, re
 func GetHttpIncomingResponseHeaderModificationRule(client *Client, request *GetHttpIncomingResponseHeaderModificationRuleRequest) (_result *GetHttpIncomingResponseHeaderModificationRuleResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &GetHttpIncomingResponseHeaderModificationRuleResponse{}
-	_body, _err := GetHttpIncomingResponseHeaderModificationRuleWithOptions(client,request, runtime)
+	_body, _err := GetHttpIncomingResponseHeaderModificationRuleWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -16769,7 +17192,7 @@ func GetHttpRequestHeaderModificationRuleWithOptions(client *Client, request *Ge
 func GetHttpRequestHeaderModificationRule(client *Client, request *GetHttpRequestHeaderModificationRuleRequest) (_result *GetHttpRequestHeaderModificationRuleResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &GetHttpRequestHeaderModificationRuleResponse{}
-	_body, _err := GetHttpRequestHeaderModificationRuleWithOptions(client,request, runtime)
+	_body, _err := GetHttpRequestHeaderModificationRuleWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -16827,7 +17250,7 @@ func GetHttpResponseHeaderModificationRuleWithOptions(client *Client, request *G
 func GetHttpResponseHeaderModificationRule(client *Client, request *GetHttpResponseHeaderModificationRuleRequest) (_result *GetHttpResponseHeaderModificationRuleResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &GetHttpResponseHeaderModificationRuleResponse{}
-	_body, _err := GetHttpResponseHeaderModificationRuleWithOptions(client,request, runtime)
+	_body, _err := GetHttpResponseHeaderModificationRuleWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -16885,7 +17308,7 @@ func GetHttpsApplicationConfigurationWithOptions(client *Client, request *GetHtt
 func GetHttpsApplicationConfiguration(client *Client, request *GetHttpsApplicationConfigurationRequest) (_result *GetHttpsApplicationConfigurationResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &GetHttpsApplicationConfigurationResponse{}
-	_body, _err := GetHttpsApplicationConfigurationWithOptions(client,request, runtime)
+	_body, _err := GetHttpsApplicationConfigurationWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -16943,7 +17366,7 @@ func GetHttpsBasicConfigurationWithOptions(client *Client, request *GetHttpsBasi
 func GetHttpsBasicConfiguration(client *Client, request *GetHttpsBasicConfigurationRequest) (_result *GetHttpsBasicConfigurationResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &GetHttpsBasicConfigurationResponse{}
-	_body, _err := GetHttpsBasicConfigurationWithOptions(client,request, runtime)
+	_body, _err := GetHttpsBasicConfigurationWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -17001,7 +17424,7 @@ func GetIPv6WithOptions(client *Client, request *GetIPv6Request, runtime *dara.R
 func GetIPv6(client *Client, request *GetIPv6Request) (_result *GetIPv6Response, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &GetIPv6Response{}
-	_body, _err := GetIPv6WithOptions(client,request, runtime)
+	_body, _err := GetIPv6WithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -17059,7 +17482,7 @@ func GetImageTransformWithOptions(client *Client, request *GetImageTransformRequ
 func GetImageTransform(client *Client, request *GetImageTransformRequest) (_result *GetImageTransformResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &GetImageTransformResponse{}
-	_body, _err := GetImageTransformWithOptions(client,request, runtime)
+	_body, _err := GetImageTransformWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -17125,7 +17548,7 @@ func GetKeylessServerWithOptions(client *Client, request *GetKeylessServerReques
 func GetKeylessServer(client *Client, request *GetKeylessServerRequest) (_result *GetKeylessServerResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &GetKeylessServerResponse{}
-	_body, _err := GetKeylessServerWithOptions(client,request, runtime)
+	_body, _err := GetKeylessServerWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -17183,7 +17606,7 @@ func GetKvWithOptions(client *Client, request *GetKvRequest, runtime *dara.Runti
 func GetKv(client *Client, request *GetKvRequest) (_result *GetKvResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &GetKvResponse{}
-	_body, _err := GetKvWithOptions(client,request, runtime)
+	_body, _err := GetKvWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -17225,10 +17648,10 @@ func GetKvAccountWithOptions(client *Client, runtime *dara.RuntimeOptions) (_res
 // Retrieves usage information for an account in the KV service, including a list of all namespaces.
 //
 // @return GetKvAccountResponse
-func GetKvAccount(client *Client, ) (_result *GetKvAccountResponse, _err error) {
+func GetKvAccount(client *Client) (_result *GetKvAccountResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &GetKvAccountResponse{}
-	_body, _err := GetKvAccountWithOptions(client,runtime)
+	_body, _err := GetKvAccountWithOptions(client, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -17294,7 +17717,7 @@ func GetKvDetailWithOptions(client *Client, request *GetKvDetailRequest, runtime
 func GetKvDetail(client *Client, request *GetKvDetailRequest) (_result *GetKvDetailResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &GetKvDetailResponse{}
-	_body, _err := GetKvDetailWithOptions(client,request, runtime)
+	_body, _err := GetKvDetailWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -17352,7 +17775,7 @@ func GetKvNamespaceWithOptions(client *Client, request *GetKvNamespaceRequest, r
 func GetKvNamespace(client *Client, request *GetKvNamespaceRequest) (_result *GetKvNamespaceResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &GetKvNamespaceResponse{}
-	_body, _err := GetKvNamespaceWithOptions(client,request, runtime)
+	_body, _err := GetKvNamespaceWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -17414,7 +17837,7 @@ func GetListWithOptions(client *Client, request *GetListRequest, runtime *dara.R
 func GetList(client *Client, request *GetListRequest) (_result *GetListResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &GetListResponse{}
-	_body, _err := GetListWithOptions(client,request, runtime)
+	_body, _err := GetListWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -17480,7 +17903,7 @@ func GetLoadBalancerWithOptions(client *Client, request *GetLoadBalancerRequest,
 func GetLoadBalancer(client *Client, request *GetLoadBalancerRequest) (_result *GetLoadBalancerResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &GetLoadBalancerResponse{}
-	_body, _err := GetLoadBalancerWithOptions(client,request, runtime)
+	_body, _err := GetLoadBalancerWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -17538,7 +17961,7 @@ func GetMainDomainNameWithOptions(client *Client, request *GetMainDomainNameRequ
 func GetMainDomainName(client *Client, request *GetMainDomainNameRequest) (_result *GetMainDomainNameResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &GetMainDomainNameResponse{}
-	_body, _err := GetMainDomainNameWithOptions(client,request, runtime)
+	_body, _err := GetMainDomainNameWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -17596,7 +18019,7 @@ func GetManagedTransformWithOptions(client *Client, request *GetManagedTransform
 func GetManagedTransform(client *Client, request *GetManagedTransformRequest) (_result *GetManagedTransformResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &GetManagedTransformResponse{}
-	_body, _err := GetManagedTransformWithOptions(client,request, runtime)
+	_body, _err := GetManagedTransformWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -17606,11 +18029,13 @@ func GetManagedTransform(client *Client, request *GetManagedTransformRequest) (_
 
 // Summary:
 //
-// Retrieves the information of the longest-matching active site for a given record name under the current user. For example, if the input record name is www.test.example.com and the user has two active sites (test.example.com and example.com), the API returns the longest-matching active site test.example.com. If no matching active site is found, an error is returned.
+// Queries the information of the longest matching active site based on a specified record name. For example, if the input record name is www.test.example.com and the user has two active sites, test.example.com and example.com, the API returns the longest matching active site, test.example.com. If no active site is matched, an error is returned.
 //
 // Description:
 //
 // Used with the Edge Routine (ER) feature to automatically match an active site.
+//
+// This operation only matches sites in the active state. A site enters the active state only after DNS provisioning is completed and the site passes verification through VerifySite. You can call ListSites or GetSite to query the site status.
 //
 // @param request - GetMatchSiteRequest
 //
@@ -17650,11 +18075,13 @@ func GetMatchSiteWithOptions(client *Client, request *GetMatchSiteRequest, runti
 
 // Summary:
 //
-// Retrieves the information of the longest-matching active site for a given record name under the current user. For example, if the input record name is www.test.example.com and the user has two active sites (test.example.com and example.com), the API returns the longest-matching active site test.example.com. If no matching active site is found, an error is returned.
+// Queries the information of the longest matching active site based on a specified record name. For example, if the input record name is www.test.example.com and the user has two active sites, test.example.com and example.com, the API returns the longest matching active site, test.example.com. If no active site is matched, an error is returned.
 //
 // Description:
 //
 // Used with the Edge Routine (ER) feature to automatically match an active site.
+//
+// This operation only matches sites in the active state. A site enters the active state only after DNS provisioning is completed and the site passes verification through VerifySite. You can call ListSites or GetSite to query the site status.
 //
 // @param request - GetMatchSiteRequest
 //
@@ -17662,7 +18089,7 @@ func GetMatchSiteWithOptions(client *Client, request *GetMatchSiteRequest, runti
 func GetMatchSite(client *Client, request *GetMatchSiteRequest) (_result *GetMatchSiteResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &GetMatchSiteResponse{}
-	_body, _err := GetMatchSiteWithOptions(client,request, runtime)
+	_body, _err := GetMatchSiteWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -17720,7 +18147,7 @@ func GetNetworkOptimizationWithOptions(client *Client, request *GetNetworkOptimi
 func GetNetworkOptimization(client *Client, request *GetNetworkOptimizationRequest) (_result *GetNetworkOptimizationResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &GetNetworkOptimizationResponse{}
-	_body, _err := GetNetworkOptimizationWithOptions(client,request, runtime)
+	_body, _err := GetNetworkOptimizationWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -17778,7 +18205,7 @@ func GetOriginCaCertificateWithOptions(client *Client, request *GetOriginCaCerti
 func GetOriginCaCertificate(client *Client, request *GetOriginCaCertificateRequest) (_result *GetOriginCaCertificateResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &GetOriginCaCertificateResponse{}
-	_body, _err := GetOriginCaCertificateWithOptions(client,request, runtime)
+	_body, _err := GetOriginCaCertificateWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -17788,7 +18215,7 @@ func GetOriginCaCertificate(client *Client, request *GetOriginCaCertificateReque
 
 // Summary:
 //
-// Retrieves the back-to-origin client certificate information at the domain name granularity.
+// Retrieves the origin client certificate information at the domain name level.
 //
 // @param request - GetOriginClientCertificateRequest
 //
@@ -17828,7 +18255,7 @@ func GetOriginClientCertificateWithOptions(client *Client, request *GetOriginCli
 
 // Summary:
 //
-// Retrieves the back-to-origin client certificate information at the domain name granularity.
+// Retrieves the origin client certificate information at the domain name level.
 //
 // @param request - GetOriginClientCertificateRequest
 //
@@ -17836,7 +18263,7 @@ func GetOriginClientCertificateWithOptions(client *Client, request *GetOriginCli
 func GetOriginClientCertificate(client *Client, request *GetOriginClientCertificateRequest) (_result *GetOriginClientCertificateResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &GetOriginClientCertificateResponse{}
-	_body, _err := GetOriginClientCertificateWithOptions(client,request, runtime)
+	_body, _err := GetOriginClientCertificateWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -17894,7 +18321,7 @@ func GetOriginClientCertificateHostnamesWithOptions(client *Client, request *Get
 func GetOriginClientCertificateHostnames(client *Client, request *GetOriginClientCertificateHostnamesRequest) (_result *GetOriginClientCertificateHostnamesResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &GetOriginClientCertificateHostnamesResponse{}
-	_body, _err := GetOriginClientCertificateHostnamesWithOptions(client,request, runtime)
+	_body, _err := GetOriginClientCertificateHostnamesWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -17904,7 +18331,11 @@ func GetOriginClientCertificateHostnames(client *Client, request *GetOriginClien
 
 // Summary:
 //
-// Retrieves a specific source address pool by its source address pool ID.
+// Retrieves the information of a single origin address pool by origin address pool ID.
+//
+// Description:
+//
+// Queries the configuration of a single origin address pool, including all its origin servers and back-to-origin authentication information.
 //
 // @param request - GetOriginPoolRequest
 //
@@ -17944,7 +18375,11 @@ func GetOriginPoolWithOptions(client *Client, request *GetOriginPoolRequest, run
 
 // Summary:
 //
-// Retrieves a specific source address pool by its source address pool ID.
+// Retrieves the information of a single origin address pool by origin address pool ID.
+//
+// Description:
+//
+// Queries the configuration of a single origin address pool, including all its origin servers and back-to-origin authentication information.
 //
 // @param request - GetOriginPoolRequest
 //
@@ -17952,7 +18387,7 @@ func GetOriginPoolWithOptions(client *Client, request *GetOriginPoolRequest, run
 func GetOriginPool(client *Client, request *GetOriginPoolRequest) (_result *GetOriginPoolResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &GetOriginPoolResponse{}
-	_body, _err := GetOriginPoolWithOptions(client,request, runtime)
+	_body, _err := GetOriginPoolWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -18010,7 +18445,7 @@ func GetOriginProtectionWithOptions(client *Client, request *GetOriginProtection
 func GetOriginProtection(client *Client, request *GetOriginProtectionRequest) (_result *GetOriginProtectionResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &GetOriginProtectionResponse{}
-	_body, _err := GetOriginProtectionWithOptions(client,request, runtime)
+	_body, _err := GetOriginProtectionWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -18068,7 +18503,7 @@ func GetOriginRuleWithOptions(client *Client, request *GetOriginRuleRequest, run
 func GetOriginRule(client *Client, request *GetOriginRuleRequest) (_result *GetOriginRuleResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &GetOriginRuleResponse{}
-	_body, _err := GetOriginRuleWithOptions(client,request, runtime)
+	_body, _err := GetOriginRuleWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -18130,7 +18565,7 @@ func GetPageWithOptions(client *Client, request *GetPageRequest, runtime *dara.R
 func GetPage(client *Client, request *GetPageRequest) (_result *GetPageResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &GetPageResponse{}
-	_body, _err := GetPageWithOptions(client,request, runtime)
+	_body, _err := GetPageWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -18196,7 +18631,7 @@ func GetPageShieldWithOptions(client *Client, request *GetPageShieldRequest, run
 func GetPageShield(client *Client, request *GetPageShieldRequest) (_result *GetPageShieldResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &GetPageShieldResponse{}
-	_body, _err := GetPageShieldWithOptions(client,request, runtime)
+	_body, _err := GetPageShieldWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -18258,7 +18693,7 @@ func GetPerformanceDataCollectionWithOptions(client *Client, request *GetPerform
 func GetPerformanceDataCollection(client *Client, request *GetPerformanceDataCollectionRequest) (_result *GetPerformanceDataCollectionResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &GetPerformanceDataCollectionResponse{}
-	_body, _err := GetPerformanceDataCollectionWithOptions(client,request, runtime)
+	_body, _err := GetPerformanceDataCollectionWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -18324,7 +18759,7 @@ func GetPurgeQuotaWithOptions(client *Client, request *GetPurgeQuotaRequest, run
 func GetPurgeQuota(client *Client, request *GetPurgeQuotaRequest) (_result *GetPurgeQuotaResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &GetPurgeQuotaResponse{}
-	_body, _err := GetPurgeQuotaWithOptions(client,request, runtime)
+	_body, _err := GetPurgeQuotaWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -18382,7 +18817,7 @@ func GetRealtimeDeliveryFieldWithOptions(client *Client, request *GetRealtimeDel
 func GetRealtimeDeliveryField(client *Client, request *GetRealtimeDeliveryFieldRequest) (_result *GetRealtimeDeliveryFieldResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &GetRealtimeDeliveryFieldResponse{}
-	_body, _err := GetRealtimeDeliveryFieldWithOptions(client,request, runtime)
+	_body, _err := GetRealtimeDeliveryFieldWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -18393,6 +18828,10 @@ func GetRealtimeDeliveryField(client *Client, request *GetRealtimeDeliveryFieldR
 // Summary:
 //
 // Retrieves the detailed configuration information of a single DNS record, including the record value, priority, and back-to-origin authentication configuration (exclusive to CNAME records).
+//
+// Description:
+//
+// Queries the detailed configuration of a single DNS record, including information such as the record value, TTL, proxy acceleration, and origin server type.
 //
 // @param request - GetRecordRequest
 //
@@ -18434,13 +18873,17 @@ func GetRecordWithOptions(client *Client, request *GetRecordRequest, runtime *da
 //
 // Retrieves the detailed configuration information of a single DNS record, including the record value, priority, and back-to-origin authentication configuration (exclusive to CNAME records).
 //
+// Description:
+//
+// Queries the detailed configuration of a single DNS record, including information such as the record value, TTL, proxy acceleration, and origin server type.
+//
 // @param request - GetRecordRequest
 //
 // @return GetRecordResponse
 func GetRecord(client *Client, request *GetRecordRequest) (_result *GetRecordResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &GetRecordResponse{}
-	_body, _err := GetRecordWithOptions(client,request, runtime)
+	_body, _err := GetRecordWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -18498,7 +18941,7 @@ func GetRedirectRuleWithOptions(client *Client, request *GetRedirectRuleRequest,
 func GetRedirectRule(client *Client, request *GetRedirectRuleRequest) (_result *GetRedirectRuleResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &GetRedirectRuleResponse{}
-	_body, _err := GetRedirectRuleWithOptions(client,request, runtime)
+	_body, _err := GetRedirectRuleWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -18560,7 +19003,7 @@ func GetReleaseTimeWithOptions(client *Client, request *GetReleaseTimeRequest, r
 func GetReleaseTime(client *Client, request *GetReleaseTimeRequest) (_result *GetReleaseTimeResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &GetReleaseTimeResponse{}
-	_body, _err := GetReleaseTimeWithOptions(client,request, runtime)
+	_body, _err := GetReleaseTimeWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -18618,7 +19061,7 @@ func GetRewriteUrlRuleWithOptions(client *Client, request *GetRewriteUrlRuleRequ
 func GetRewriteUrlRule(client *Client, request *GetRewriteUrlRuleRequest) (_result *GetRewriteUrlRuleResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &GetRewriteUrlRuleResponse{}
-	_body, _err := GetRewriteUrlRuleWithOptions(client,request, runtime)
+	_body, _err := GetRewriteUrlRuleWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -18680,7 +19123,7 @@ func GetRoutineWithOptions(client *Client, request *GetRoutineRequest, runtime *
 func GetRoutine(client *Client, request *GetRoutineRequest) (_result *GetRoutineResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &GetRoutineResponse{}
-	_body, _err := GetRoutineWithOptions(client,request, runtime)
+	_body, _err := GetRoutineWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -18742,7 +19185,7 @@ func GetRoutineAccessTokenWithOptions(client *Client, request *GetRoutineAccessT
 func GetRoutineAccessToken(client *Client, request *GetRoutineAccessTokenRequest) (_result *GetRoutineAccessTokenResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &GetRoutineAccessTokenResponse{}
-	_body, _err := GetRoutineAccessTokenWithOptions(client,request, runtime)
+	_body, _err := GetRoutineAccessTokenWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -18804,7 +19247,7 @@ func GetRoutineBuildWithOptions(client *Client, request *GetRoutineBuildRequest,
 func GetRoutineBuild(client *Client, request *GetRoutineBuildRequest) (_result *GetRoutineBuildResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &GetRoutineBuildResponse{}
-	_body, _err := GetRoutineBuildWithOptions(client,request, runtime)
+	_body, _err := GetRoutineBuildWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -18866,7 +19309,7 @@ func GetRoutineBuildConfigurationWithOptions(client *Client, request *GetRoutine
 func GetRoutineBuildConfiguration(client *Client, request *GetRoutineBuildConfigurationRequest) (_result *GetRoutineBuildConfigurationResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &GetRoutineBuildConfigurationResponse{}
-	_body, _err := GetRoutineBuildConfigurationWithOptions(client,request, runtime)
+	_body, _err := GetRoutineBuildConfigurationWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -18932,7 +19375,7 @@ func GetRoutineCodeVersionWithOptions(client *Client, request *GetRoutineCodeVer
 func GetRoutineCodeVersion(client *Client, request *GetRoutineCodeVersionRequest) (_result *GetRoutineCodeVersionResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &GetRoutineCodeVersionResponse{}
-	_body, _err := GetRoutineCodeVersionWithOptions(client,request, runtime)
+	_body, _err := GetRoutineCodeVersionWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -18942,13 +19385,13 @@ func GetRoutineCodeVersion(client *Client, request *GetRoutineCodeVersionRequest
 
 // Summary:
 //
-// Queries the status and other information of a specific code version of a specified Routine.
+// Queries the status and other information of a specific code version of a specified routine.
 //
 // Description:
 //
-// ## Operation description
+// ## Request description
 //
-// By calling this API operation, you can retrieve detailed information about a specific code version of a Routine, including but not limited to the version status, creation time, and whether the version contains Assets resource files. You must specify the Routine name and the code version number as request parameters.
+// Invoke this API to obtain detailed information about a specific code version of a routine, including but not limited to the version status, creation time, and whether it contains asset files. You must provide the routine name and the specific code version number as parameters in the request.
 //
 // @param request - GetRoutineCodeVersionInfoRequest
 //
@@ -18996,13 +19439,13 @@ func GetRoutineCodeVersionInfoWithOptions(client *Client, request *GetRoutineCod
 
 // Summary:
 //
-// Queries the status and other information of a specific code version of a specified Routine.
+// Queries the status and other information of a specific code version of a specified routine.
 //
 // Description:
 //
-// ## Operation description
+// ## Request description
 //
-// By calling this API operation, you can retrieve detailed information about a specific code version of a Routine, including but not limited to the version status, creation time, and whether the version contains Assets resource files. You must specify the Routine name and the code version number as request parameters.
+// Invoke this API to obtain detailed information about a specific code version of a routine, including but not limited to the version status, creation time, and whether it contains asset files. You must provide the routine name and the specific code version number as parameters in the request.
 //
 // @param request - GetRoutineCodeVersionInfoRequest
 //
@@ -19010,7 +19453,7 @@ func GetRoutineCodeVersionInfoWithOptions(client *Client, request *GetRoutineCod
 func GetRoutineCodeVersionInfo(client *Client, request *GetRoutineCodeVersionInfoRequest) (_result *GetRoutineCodeVersionInfoResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &GetRoutineCodeVersionInfoResponse{}
-	_body, _err := GetRoutineCodeVersionInfoWithOptions(client,request, runtime)
+	_body, _err := GetRoutineCodeVersionInfoWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -19076,7 +19519,7 @@ func GetRoutineRouteWithOptions(client *Client, request *GetRoutineRouteRequest,
 func GetRoutineRoute(client *Client, request *GetRoutineRouteRequest) (_result *GetRoutineRouteResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &GetRoutineRouteResponse{}
-	_body, _err := GetRoutineRouteWithOptions(client,request, runtime)
+	_body, _err := GetRoutineRouteWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -19154,7 +19597,7 @@ func GetRoutineStagingCodeUploadInfoWithOptions(client *Client, request *GetRout
 func GetRoutineStagingCodeUploadInfo(client *Client, request *GetRoutineStagingCodeUploadInfoRequest) (_result *GetRoutineStagingCodeUploadInfoResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &GetRoutineStagingCodeUploadInfoResponse{}
-	_body, _err := GetRoutineStagingCodeUploadInfoWithOptions(client,request, runtime)
+	_body, _err := GetRoutineStagingCodeUploadInfoWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -19196,10 +19639,10 @@ func GetRoutineStagingEnvIpWithOptions(client *Client, runtime *dara.RuntimeOpti
 // 查询边缘函数测试环境IP
 //
 // @return GetRoutineStagingEnvIpResponse
-func GetRoutineStagingEnvIp(client *Client, ) (_result *GetRoutineStagingEnvIpResponse, _err error) {
+func GetRoutineStagingEnvIp(client *Client) (_result *GetRoutineStagingEnvIpResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &GetRoutineStagingEnvIpResponse{}
-	_body, _err := GetRoutineStagingEnvIpWithOptions(client,runtime)
+	_body, _err := GetRoutineStagingEnvIpWithOptions(client, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -19241,10 +19684,10 @@ func GetRoutineUserInfoWithOptions(client *Client, runtime *dara.RuntimeOptions)
 // 查询用户的Routine列表
 //
 // @return GetRoutineUserInfoResponse
-func GetRoutineUserInfo(client *Client, ) (_result *GetRoutineUserInfoResponse, _err error) {
+func GetRoutineUserInfo(client *Client) (_result *GetRoutineUserInfoResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &GetRoutineUserInfoResponse{}
-	_body, _err := GetRoutineUserInfoWithOptions(client,runtime)
+	_body, _err := GetRoutineUserInfoWithOptions(client, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -19302,7 +19745,7 @@ func GetScheduledPreloadJobWithOptions(client *Client, request *GetScheduledPrel
 func GetScheduledPreloadJob(client *Client, request *GetScheduledPreloadJobRequest) (_result *GetScheduledPreloadJobResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &GetScheduledPreloadJobResponse{}
-	_body, _err := GetScheduledPreloadJobWithOptions(client,request, runtime)
+	_body, _err := GetScheduledPreloadJobWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -19360,7 +19803,7 @@ func GetSeoBypassWithOptions(client *Client, request *GetSeoBypassRequest, runti
 func GetSeoBypass(client *Client, request *GetSeoBypassRequest) (_result *GetSeoBypassResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &GetSeoBypassResponse{}
-	_body, _err := GetSeoBypassWithOptions(client,request, runtime)
+	_body, _err := GetSeoBypassWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -19418,7 +19861,7 @@ func GetSiteWithOptions(client *Client, request *GetSiteRequest, runtime *dara.R
 func GetSite(client *Client, request *GetSiteRequest) (_result *GetSiteResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &GetSiteResponse{}
-	_body, _err := GetSiteWithOptions(client,request, runtime)
+	_body, _err := GetSiteWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -19476,7 +19919,7 @@ func GetSiteCurrentNSWithOptions(client *Client, request *GetSiteCurrentNSReques
 func GetSiteCurrentNS(client *Client, request *GetSiteCurrentNSRequest) (_result *GetSiteCurrentNSResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &GetSiteCurrentNSResponse{}
-	_body, _err := GetSiteCurrentNSWithOptions(client,request, runtime)
+	_body, _err := GetSiteCurrentNSWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -19550,7 +19993,7 @@ func GetSiteCustomLogWithOptions(client *Client, request *GetSiteCustomLogReques
 func GetSiteCustomLog(client *Client, request *GetSiteCustomLogRequest) (_result *GetSiteCustomLogResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &GetSiteCustomLogResponse{}
-	_body, _err := GetSiteCustomLogWithOptions(client,request, runtime)
+	_body, _err := GetSiteCustomLogWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -19608,7 +20051,7 @@ func GetSiteDeliveryTaskWithOptions(client *Client, request *GetSiteDeliveryTask
 func GetSiteDeliveryTask(client *Client, request *GetSiteDeliveryTaskRequest) (_result *GetSiteDeliveryTaskResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &GetSiteDeliveryTaskResponse{}
-	_body, _err := GetSiteDeliveryTaskWithOptions(client,request, runtime)
+	_body, _err := GetSiteDeliveryTaskWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -19694,7 +20137,7 @@ func GetSiteLogDeliveryQuotaWithOptions(client *Client, request *GetSiteLogDeliv
 func GetSiteLogDeliveryQuota(client *Client, request *GetSiteLogDeliveryQuotaRequest) (_result *GetSiteLogDeliveryQuotaResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &GetSiteLogDeliveryQuotaResponse{}
-	_body, _err := GetSiteLogDeliveryQuotaWithOptions(client,request, runtime)
+	_body, _err := GetSiteLogDeliveryQuotaWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -19752,7 +20195,7 @@ func GetSiteNameExclusiveWithOptions(client *Client, request *GetSiteNameExclusi
 func GetSiteNameExclusive(client *Client, request *GetSiteNameExclusiveRequest) (_result *GetSiteNameExclusiveResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &GetSiteNameExclusiveResponse{}
-	_body, _err := GetSiteNameExclusiveWithOptions(client,request, runtime)
+	_body, _err := GetSiteNameExclusiveWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -19762,7 +20205,7 @@ func GetSiteNameExclusive(client *Client, request *GetSiteNameExclusiveRequest) 
 
 // Summary:
 //
-// Retrieves the back-to-origin client certificate information at the site level.
+// Retrieves the site-level origin client certificate information.
 //
 // @param request - GetSiteOriginClientCertificateRequest
 //
@@ -19802,7 +20245,7 @@ func GetSiteOriginClientCertificateWithOptions(client *Client, request *GetSiteO
 
 // Summary:
 //
-// Retrieves the back-to-origin client certificate information at the site level.
+// Retrieves the site-level origin client certificate information.
 //
 // @param request - GetSiteOriginClientCertificateRequest
 //
@@ -19810,7 +20253,7 @@ func GetSiteOriginClientCertificateWithOptions(client *Client, request *GetSiteO
 func GetSiteOriginClientCertificate(client *Client, request *GetSiteOriginClientCertificateRequest) (_result *GetSiteOriginClientCertificateResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &GetSiteOriginClientCertificateResponse{}
-	_body, _err := GetSiteOriginClientCertificateWithOptions(client,request, runtime)
+	_body, _err := GetSiteOriginClientCertificateWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -19876,7 +20319,7 @@ func GetSitePauseWithOptions(client *Client, request *GetSitePauseRequest, runti
 func GetSitePause(client *Client, request *GetSitePauseRequest) (_result *GetSitePauseResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &GetSitePauseResponse{}
-	_body, _err := GetSitePauseWithOptions(client,request, runtime)
+	_body, _err := GetSitePauseWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -19934,7 +20377,7 @@ func GetSiteTrafficSequenceWithOptions(client *Client, request *GetSiteTrafficSe
 func GetSiteTrafficSequence(client *Client, request *GetSiteTrafficSequenceRequest) (_result *GetSiteTrafficSequenceResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &GetSiteTrafficSequenceResponse{}
-	_body, _err := GetSiteTrafficSequenceWithOptions(client,request, runtime)
+	_body, _err := GetSiteTrafficSequenceWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -20004,7 +20447,7 @@ func GetSiteWafSettingsWithOptions(client *Client, request *GetSiteWafSettingsRe
 func GetSiteWafSettings(client *Client, request *GetSiteWafSettingsRequest) (_result *GetSiteWafSettingsResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &GetSiteWafSettingsResponse{}
-	_body, _err := GetSiteWafSettingsWithOptions(client,request, runtime)
+	_body, _err := GetSiteWafSettingsWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -20066,7 +20509,7 @@ func GetSliderCaptchaPageWithOptions(client *Client, request *GetSliderCaptchaPa
 func GetSliderCaptchaPage(client *Client, request *GetSliderCaptchaPageRequest) (_result *GetSliderCaptchaPageResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &GetSliderCaptchaPageResponse{}
-	_body, _err := GetSliderCaptchaPageWithOptions(client,request, runtime)
+	_body, _err := GetSliderCaptchaPageWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -20124,7 +20567,7 @@ func GetTieredCacheWithOptions(client *Client, request *GetTieredCacheRequest, r
 func GetTieredCache(client *Client, request *GetTieredCacheRequest) (_result *GetTieredCacheResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &GetTieredCacheResponse{}
-	_body, _err := GetTieredCacheWithOptions(client,request, runtime)
+	_body, _err := GetTieredCacheWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -20182,7 +20625,77 @@ func GetTransportLayerApplicationWithOptions(client *Client, request *GetTranspo
 func GetTransportLayerApplication(client *Client, request *GetTransportLayerApplicationRequest) (_result *GetTransportLayerApplicationResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &GetTransportLayerApplicationResponse{}
-	_body, _err := GetTransportLayerApplicationWithOptions(client,request, runtime)
+	_body, _err := GetTransportLayerApplicationWithOptions(client, request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the details of a specified tunnel route and the references to the route by DNS records and origin pools. The reference information is grouped by site.
+//
+// Description:
+//
+// Queries the details of a single tunnel route and the references to the route by DNS records and origin pools. The reference information is grouped by site.
+//
+// @param request - GetTunnelRouteRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetTunnelRouteResponse
+func GetTunnelRouteWithOptions(client *Client, request *GetTunnelRouteRequest, runtime *dara.RuntimeOptions) (_result *GetTunnelRouteResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.TunnelRouteId) {
+		query["TunnelRouteId"] = request.TunnelRouteId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("GetTunnelRoute"),
+		Version:     dara.String("2024-09-10"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &GetTunnelRouteResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the details of a specified tunnel route and the references to the route by DNS records and origin pools. The reference information is grouped by site.
+//
+// Description:
+//
+// Queries the details of a single tunnel route and the references to the route by DNS records and origin pools. The reference information is grouped by site.
+//
+// @param request - GetTunnelRouteRequest
+//
+// @return GetTunnelRouteResponse
+func GetTunnelRoute(client *Client, request *GetTunnelRouteRequest) (_result *GetTunnelRouteResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &GetTunnelRouteResponse{}
+	_body, _err := GetTunnelRouteWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -20240,7 +20753,7 @@ func GetUploadTaskWithOptions(client *Client, request *GetUploadTaskRequest, run
 func GetUploadTask(client *Client, request *GetUploadTaskRequest) (_result *GetUploadTaskResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &GetUploadTaskResponse{}
-	_body, _err := GetUploadTaskWithOptions(client,request, runtime)
+	_body, _err := GetUploadTaskWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -20310,7 +20823,7 @@ func GetUserDeliveryTaskWithOptions(client *Client, request *GetUserDeliveryTask
 func GetUserDeliveryTask(client *Client, request *GetUserDeliveryTaskRequest) (_result *GetUserDeliveryTaskResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &GetUserDeliveryTaskResponse{}
-	_body, _err := GetUserDeliveryTaskWithOptions(client,request, runtime)
+	_body, _err := GetUserDeliveryTaskWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -20376,7 +20889,7 @@ func GetUserLogDeliveryQuotaWithOptions(client *Client, request *GetUserLogDeliv
 func GetUserLogDeliveryQuota(client *Client, request *GetUserLogDeliveryQuotaRequest) (_result *GetUserLogDeliveryQuotaResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &GetUserLogDeliveryQuotaResponse{}
-	_body, _err := GetUserLogDeliveryQuotaWithOptions(client,request, runtime)
+	_body, _err := GetUserLogDeliveryQuotaWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -20386,7 +20899,7 @@ func GetUserLogDeliveryQuota(client *Client, request *GetUserLogDeliveryQuotaReq
 
 // Summary:
 //
-// Queries the maximum value of a numeric quota across all plans under a user.
+// Queries the maximum value of a numeric quota across all plans of the user.
 //
 // Description:
 //
@@ -20434,7 +20947,7 @@ func GetUserMaxPlanQuotaWithOptions(client *Client, request *GetUserMaxPlanQuota
 
 // Summary:
 //
-// Queries the maximum value of a numeric quota across all plans under a user.
+// Queries the maximum value of a numeric quota across all plans of the user.
 //
 // Description:
 //
@@ -20446,7 +20959,7 @@ func GetUserMaxPlanQuotaWithOptions(client *Client, request *GetUserMaxPlanQuota
 func GetUserMaxPlanQuota(client *Client, request *GetUserMaxPlanQuotaRequest) (_result *GetUserMaxPlanQuotaResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &GetUserMaxPlanQuotaResponse{}
-	_body, _err := GetUserMaxPlanQuotaWithOptions(client,request, runtime)
+	_body, _err := GetUserMaxPlanQuotaWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -20524,7 +21037,7 @@ func GetUserWafRulesetWithOptions(client *Client, request *GetUserWafRulesetRequ
 func GetUserWafRuleset(client *Client, request *GetUserWafRulesetRequest) (_result *GetUserWafRulesetResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &GetUserWafRulesetResponse{}
-	_body, _err := GetUserWafRulesetWithOptions(client,request, runtime)
+	_body, _err := GetUserWafRulesetWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -20590,7 +21103,77 @@ func GetVideoProcessingWithOptions(client *Client, request *GetVideoProcessingRe
 func GetVideoProcessing(client *Client, request *GetVideoProcessingRequest) (_result *GetVideoProcessingResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &GetVideoProcessingResponse{}
-	_body, _err := GetVideoProcessingWithOptions(client,request, runtime)
+	_body, _err := GetVideoProcessingWithOptions(client, request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the details of a specified VPC tunnel, including all tunnel routes under it and the references to each route by DNS records and origin pools.
+//
+// Description:
+//
+// Queries the details of a single VPC tunnel, including all undeleted tunnel routes under the tunnel and the references to each route by DNS records and origin pools.
+//
+// @param request - GetVpcTunnelRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetVpcTunnelResponse
+func GetVpcTunnelWithOptions(client *Client, request *GetVpcTunnelRequest, runtime *dara.RuntimeOptions) (_result *GetVpcTunnelResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.VpcTunnelId) {
+		query["VpcTunnelId"] = request.VpcTunnelId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("GetVpcTunnel"),
+		Version:     dara.String("2024-09-10"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &GetVpcTunnelResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the details of a specified VPC tunnel, including all tunnel routes under it and the references to each route by DNS records and origin pools.
+//
+// Description:
+//
+// Queries the details of a single VPC tunnel, including all undeleted tunnel routes under the tunnel and the references to each route by DNS records and origin pools.
+//
+// @param request - GetVpcTunnelRequest
+//
+// @return GetVpcTunnelResponse
+func GetVpcTunnel(client *Client, request *GetVpcTunnelRequest) (_result *GetVpcTunnelResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &GetVpcTunnelResponse{}
+	_body, _err := GetVpcTunnelWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -20632,10 +21215,10 @@ func GetWafBotAppKeyWithOptions(client *Client, runtime *dara.RuntimeOptions) (_
 // This interface is used to obtain the application key (AppKey) for the BOT behavior detection feature in the site\\"s Web Application Firewall (WAF). The key is typically used for authentication and data exchange with the WAF service.
 //
 // @return GetWafBotAppKeyResponse
-func GetWafBotAppKey(client *Client, ) (_result *GetWafBotAppKeyResponse, _err error) {
+func GetWafBotAppKey(client *Client) (_result *GetWafBotAppKeyResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &GetWafBotAppKeyResponse{}
-	_body, _err := GetWafBotAppKeyWithOptions(client,runtime)
+	_body, _err := GetWafBotAppKeyWithOptions(client, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -20709,7 +21292,7 @@ func GetWafFilterWithOptions(client *Client, request *GetWafFilterRequest, runti
 func GetWafFilter(client *Client, request *GetWafFilterRequest) (_result *GetWafFilterResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &GetWafFilterResponse{}
-	_body, _err := GetWafFilterWithOptions(client,request, runtime)
+	_body, _err := GetWafFilterWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -20719,7 +21302,7 @@ func GetWafFilter(client *Client, request *GetWafFilterRequest) (_result *GetWaf
 
 // Summary:
 //
-// Retrieves quota details for Web Application Firewall (WAF) resources. These quotas define the quantity limits of corresponding resources that a customer can use, such as managed rule groups, custom lists, custom response pages, and scenario-specific protection rules.
+// Retrieves the quota details of Web Application Firewall (WAF) resources. These quotas define the quantity limits of the corresponding resources that customers can use, such as the number of managed rule groups, custom lists, custom response pages, and scenario-specific protection rules.
 //
 // @param request - GetWafQuotaRequest
 //
@@ -20763,7 +21346,7 @@ func GetWafQuotaWithOptions(client *Client, request *GetWafQuotaRequest, runtime
 
 // Summary:
 //
-// Retrieves quota details for Web Application Firewall (WAF) resources. These quotas define the quantity limits of corresponding resources that a customer can use, such as managed rule groups, custom lists, custom response pages, and scenario-specific protection rules.
+// Retrieves the quota details of Web Application Firewall (WAF) resources. These quotas define the quantity limits of the corresponding resources that customers can use, such as the number of managed rule groups, custom lists, custom response pages, and scenario-specific protection rules.
 //
 // @param request - GetWafQuotaRequest
 //
@@ -20771,7 +21354,7 @@ func GetWafQuotaWithOptions(client *Client, request *GetWafQuotaRequest, runtime
 func GetWafQuota(client *Client, request *GetWafQuotaRequest) (_result *GetWafQuotaResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &GetWafQuotaResponse{}
-	_body, _err := GetWafQuotaWithOptions(client,request, runtime)
+	_body, _err := GetWafQuotaWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -20837,7 +21420,7 @@ func GetWafRuleWithOptions(client *Client, request *GetWafRuleRequest, runtime *
 func GetWafRule(client *Client, request *GetWafRuleRequest) (_result *GetWafRuleResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &GetWafRuleResponse{}
-	_body, _err := GetWafRuleWithOptions(client,request, runtime)
+	_body, _err := GetWafRuleWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -20907,7 +21490,7 @@ func GetWafRulesetWithOptions(client *Client, request *GetWafRulesetRequest, run
 func GetWafRuleset(client *Client, request *GetWafRulesetRequest) (_result *GetWafRulesetResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &GetWafRulesetResponse{}
-	_body, _err := GetWafRulesetWithOptions(client,request, runtime)
+	_body, _err := GetWafRulesetWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -20917,7 +21500,7 @@ func GetWafRuleset(client *Client, request *GetWafRulesetRequest) (_result *GetW
 
 // Summary:
 //
-// Queries the preview page URL of a waiting room.
+// Queries the preview page URL for a waiting room.
 //
 // @param request - GetWaitingRoomPreviewPageRequest
 //
@@ -20957,7 +21540,7 @@ func GetWaitingRoomPreviewPageWithOptions(client *Client, request *GetWaitingRoo
 
 // Summary:
 //
-// Queries the preview page URL of a waiting room.
+// Queries the preview page URL for a waiting room.
 //
 // @param request - GetWaitingRoomPreviewPageRequest
 //
@@ -20965,7 +21548,7 @@ func GetWaitingRoomPreviewPageWithOptions(client *Client, request *GetWaitingRoo
 func GetWaitingRoomPreviewPage(client *Client, request *GetWaitingRoomPreviewPageRequest) (_result *GetWaitingRoomPreviewPageResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &GetWaitingRoomPreviewPageResponse{}
-	_body, _err := GetWaitingRoomPreviewPageWithOptions(client,request, runtime)
+	_body, _err := GetWaitingRoomPreviewPageWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -21023,7 +21606,7 @@ func ListAWSRegionInfosWithOptions(client *Client, request *ListAWSRegionInfosRe
 func ListAWSRegionInfos(client *Client, request *ListAWSRegionInfosRequest) (_result *ListAWSRegionInfosResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &ListAWSRegionInfosResponse{}
-	_body, _err := ListAWSRegionInfosWithOptions(client,request, runtime)
+	_body, _err := ListAWSRegionInfosWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -21081,7 +21664,7 @@ func ListAsyncTasksWithOptions(client *Client, request *ListAsyncTasksRequest, r
 func ListAsyncTasks(client *Client, request *ListAsyncTasksRequest) (_result *ListAsyncTasksResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &ListAsyncTasksResponse{}
-	_body, _err := ListAsyncTasksWithOptions(client,request, runtime)
+	_body, _err := ListAsyncTasksWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -21091,7 +21674,7 @@ func ListAsyncTasks(client *Client, request *ListAsyncTasksRequest) (_result *Li
 
 // Summary:
 //
-// Queries bot security instances.
+// Queries Bot security instances.
 //
 // @param request - ListBotInstancesRequest
 //
@@ -21155,7 +21738,7 @@ func ListBotInstancesWithOptions(client *Client, request *ListBotInstancesReques
 
 // Summary:
 //
-// Queries bot security instances.
+// Queries Bot security instances.
 //
 // @param request - ListBotInstancesRequest
 //
@@ -21163,7 +21746,7 @@ func ListBotInstancesWithOptions(client *Client, request *ListBotInstancesReques
 func ListBotInstances(client *Client, request *ListBotInstancesRequest) (_result *ListBotInstancesResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &ListBotInstancesResponse{}
-	_body, _err := ListBotInstancesWithOptions(client,request, runtime)
+	_body, _err := ListBotInstancesWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -21221,7 +21804,7 @@ func ListCacheReserveInstancesWithOptions(client *Client, request *ListCacheRese
 func ListCacheReserveInstances(client *Client, request *ListCacheReserveInstancesRequest) (_result *ListCacheReserveInstancesResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &ListCacheReserveInstancesResponse{}
-	_body, _err := ListCacheReserveInstancesWithOptions(client,request, runtime)
+	_body, _err := ListCacheReserveInstancesWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -21279,7 +21862,7 @@ func ListCacheRulesWithOptions(client *Client, request *ListCacheRulesRequest, r
 func ListCacheRules(client *Client, request *ListCacheRulesRequest) (_result *ListCacheRulesResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &ListCacheRulesResponse{}
-	_body, _err := ListCacheRulesWithOptions(client,request, runtime)
+	_body, _err := ListCacheRulesWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -21289,7 +21872,7 @@ func ListCacheRules(client *Client, request *ListCacheRulesRequest) (_result *Li
 
 // Summary:
 //
-// Queries the list of China Shield certificates.
+// Queries the list of SSL certificates.
 //
 // @param request - ListCasCertificatesRequest
 //
@@ -21345,7 +21928,7 @@ func ListCasCertificatesWithOptions(client *Client, request *ListCasCertificates
 
 // Summary:
 //
-// Queries the list of China Shield certificates.
+// Queries the list of SSL certificates.
 //
 // @param request - ListCasCertificatesRequest
 //
@@ -21353,7 +21936,7 @@ func ListCasCertificatesWithOptions(client *Client, request *ListCasCertificates
 func ListCasCertificates(client *Client, request *ListCasCertificatesRequest) (_result *ListCasCertificatesResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &ListCasCertificatesResponse{}
-	_body, _err := ListCasCertificatesWithOptions(client,request, runtime)
+	_body, _err := ListCasCertificatesWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -21435,7 +22018,7 @@ func ListCertificatesWithOptions(client *Client, request *ListCertificatesReques
 func ListCertificates(client *Client, request *ListCertificatesRequest) (_result *ListCertificatesResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &ListCertificatesResponse{}
-	_body, _err := ListCertificatesWithOptions(client,request, runtime)
+	_body, _err := ListCertificatesWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -21509,7 +22092,7 @@ func ListCertificatesByRecordWithOptions(client *Client, request *ListCertificat
 func ListCertificatesByRecord(client *Client, request *ListCertificatesByRecordRequest) (_result *ListCertificatesByRecordResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &ListCertificatesByRecordResponse{}
-	_body, _err := ListCertificatesByRecordWithOptions(client,request, runtime)
+	_body, _err := ListCertificatesByRecordWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -21567,7 +22150,7 @@ func ListCiphersWithOptions(client *Client, request *ListCiphersRequest, runtime
 func ListCiphers(client *Client, request *ListCiphersRequest) (_result *ListCiphersResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &ListCiphersResponse{}
-	_body, _err := ListCiphersWithOptions(client,request, runtime)
+	_body, _err := ListCiphersWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -21625,7 +22208,7 @@ func ListClientCaCertificatesWithOptions(client *Client, request *ListClientCaCe
 func ListClientCaCertificates(client *Client, request *ListClientCaCertificatesRequest) (_result *ListClientCaCertificatesResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &ListClientCaCertificatesResponse{}
-	_body, _err := ListClientCaCertificatesWithOptions(client,request, runtime)
+	_body, _err := ListClientCaCertificatesWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -21683,7 +22266,7 @@ func ListClientCertificatesWithOptions(client *Client, request *ListClientCertif
 func ListClientCertificates(client *Client, request *ListClientCertificatesRequest) (_result *ListClientCertificatesResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &ListClientCertificatesResponse{}
-	_body, _err := ListClientCertificatesWithOptions(client,request, runtime)
+	_body, _err := ListClientCertificatesWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -21741,7 +22324,7 @@ func ListCompressionRulesWithOptions(client *Client, request *ListCompressionRul
 func ListCompressionRules(client *Client, request *ListCompressionRulesRequest) (_result *ListCompressionRulesResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &ListCompressionRulesResponse{}
-	_body, _err := ListCompressionRulesWithOptions(client,request, runtime)
+	_body, _err := ListCompressionRulesWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -21827,7 +22410,7 @@ func ListCustomHostnamesWithOptions(client *Client, request *ListCustomHostnames
 func ListCustomHostnames(client *Client, request *ListCustomHostnamesRequest) (_result *ListCustomHostnamesResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &ListCustomHostnamesResponse{}
-	_body, _err := ListCustomHostnamesWithOptions(client,request, runtime)
+	_body, _err := ListCustomHostnamesWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -21913,7 +22496,7 @@ func ListCustomResponseCodeRulesWithOptions(client *Client, request *ListCustomR
 func ListCustomResponseCodeRules(client *Client, request *ListCustomResponseCodeRulesRequest) (_result *ListCustomResponseCodeRulesResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &ListCustomResponseCodeRulesResponse{}
-	_body, _err := ListCustomResponseCodeRulesWithOptions(client,request, runtime)
+	_body, _err := ListCustomResponseCodeRulesWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -21999,7 +22582,7 @@ func ListDDoSInstancesWithOptions(client *Client, request *ListDDoSInstancesRequ
 func ListDDoSInstances(client *Client, request *ListDDoSInstancesRequest) (_result *ListDDoSInstancesResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &ListDDoSInstancesResponse{}
-	_body, _err := ListDDoSInstancesWithOptions(client,request, runtime)
+	_body, _err := ListDDoSInstancesWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -22065,7 +22648,7 @@ func ListESAIPInfoWithOptions(client *Client, request *ListESAIPInfoRequest, run
 func ListESAIPInfo(client *Client, request *ListESAIPInfoRequest) (_result *ListESAIPInfoResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &ListESAIPInfoResponse{}
-	_body, _err := ListESAIPInfoWithOptions(client,request, runtime)
+	_body, _err := ListESAIPInfoWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -22127,7 +22710,7 @@ func ListEdgeContainerAppImageSecretsWithOptions(client *Client, request *ListEd
 func ListEdgeContainerAppImageSecrets(client *Client, request *ListEdgeContainerAppImageSecretsRequest) (_result *ListEdgeContainerAppImageSecretsResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &ListEdgeContainerAppImageSecretsResponse{}
-	_body, _err := ListEdgeContainerAppImageSecretsWithOptions(client,request, runtime)
+	_body, _err := ListEdgeContainerAppImageSecretsWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -22185,7 +22768,7 @@ func ListEdgeContainerAppRecordsWithOptions(client *Client, request *ListEdgeCon
 func ListEdgeContainerAppRecords(client *Client, request *ListEdgeContainerAppRecordsRequest) (_result *ListEdgeContainerAppRecordsResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &ListEdgeContainerAppRecordsResponse{}
-	_body, _err := ListEdgeContainerAppRecordsWithOptions(client,request, runtime)
+	_body, _err := ListEdgeContainerAppRecordsWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -22243,7 +22826,7 @@ func ListEdgeContainerAppVersionsWithOptions(client *Client, request *ListEdgeCo
 func ListEdgeContainerAppVersions(client *Client, request *ListEdgeContainerAppVersionsRequest) (_result *ListEdgeContainerAppVersionsResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &ListEdgeContainerAppVersionsResponse{}
-	_body, _err := ListEdgeContainerAppVersionsWithOptions(client,request, runtime)
+	_body, _err := ListEdgeContainerAppVersionsWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -22325,7 +22908,7 @@ func ListEdgeContainerAppsWithOptions(client *Client, request *ListEdgeContainer
 func ListEdgeContainerApps(client *Client, request *ListEdgeContainerAppsRequest) (_result *ListEdgeContainerAppsResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &ListEdgeContainerAppsResponse{}
-	_body, _err := ListEdgeContainerAppsWithOptions(client,request, runtime)
+	_body, _err := ListEdgeContainerAppsWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -22383,7 +22966,7 @@ func ListEdgeContainerRecordsWithOptions(client *Client, request *ListEdgeContai
 func ListEdgeContainerRecords(client *Client, request *ListEdgeContainerRecordsRequest) (_result *ListEdgeContainerRecordsResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &ListEdgeContainerRecordsResponse{}
-	_body, _err := ListEdgeContainerRecordsWithOptions(client,request, runtime)
+	_body, _err := ListEdgeContainerRecordsWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -22425,10 +23008,10 @@ func ListEdgeRoutinePlansWithOptions(client *Client, runtime *dara.RuntimeOption
 // Queries Edge Routine plans.
 //
 // @return ListEdgeRoutinePlansResponse
-func ListEdgeRoutinePlans(client *Client, ) (_result *ListEdgeRoutinePlansResponse, _err error) {
+func ListEdgeRoutinePlans(client *Client) (_result *ListEdgeRoutinePlansResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &ListEdgeRoutinePlansResponse{}
-	_body, _err := ListEdgeRoutinePlansWithOptions(client,runtime)
+	_body, _err := ListEdgeRoutinePlansWithOptions(client, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -22494,7 +23077,7 @@ func ListEdgeRoutineRecordsWithOptions(client *Client, request *ListEdgeRoutineR
 func ListEdgeRoutineRecords(client *Client, request *ListEdgeRoutineRecordsRequest) (_result *ListEdgeRoutineRecordsResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &ListEdgeRoutineRecordsResponse{}
-	_body, _err := ListEdgeRoutineRecordsWithOptions(client,request, runtime)
+	_body, _err := ListEdgeRoutineRecordsWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -22552,7 +23135,7 @@ func ListEnvironmentsWithOptions(client *Client, request *ListEnvironmentsReques
 func ListEnvironments(client *Client, request *ListEnvironmentsRequest) (_result *ListEnvironmentsResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &ListEnvironmentsResponse{}
-	_body, _err := ListEnvironmentsWithOptions(client,request, runtime)
+	_body, _err := ListEnvironmentsWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -22638,7 +23221,7 @@ func ListErrorPagesRedirectRulesWithOptions(client *Client, request *ListErrorPa
 func ListErrorPagesRedirectRules(client *Client, request *ListErrorPagesRedirectRulesRequest) (_result *ListErrorPagesRedirectRulesResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &ListErrorPagesRedirectRulesResponse{}
-	_body, _err := ListErrorPagesRedirectRulesWithOptions(client,request, runtime)
+	_body, _err := ListErrorPagesRedirectRulesWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -22696,7 +23279,7 @@ func ListHttpIncomingRequestHeaderModificationRulesWithOptions(client *Client, r
 func ListHttpIncomingRequestHeaderModificationRules(client *Client, request *ListHttpIncomingRequestHeaderModificationRulesRequest) (_result *ListHttpIncomingRequestHeaderModificationRulesResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &ListHttpIncomingRequestHeaderModificationRulesResponse{}
-	_body, _err := ListHttpIncomingRequestHeaderModificationRulesWithOptions(client,request, runtime)
+	_body, _err := ListHttpIncomingRequestHeaderModificationRulesWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -22754,7 +23337,7 @@ func ListHttpIncomingResponseHeaderModificationRulesWithOptions(client *Client, 
 func ListHttpIncomingResponseHeaderModificationRules(client *Client, request *ListHttpIncomingResponseHeaderModificationRulesRequest) (_result *ListHttpIncomingResponseHeaderModificationRulesResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &ListHttpIncomingResponseHeaderModificationRulesResponse{}
-	_body, _err := ListHttpIncomingResponseHeaderModificationRulesWithOptions(client,request, runtime)
+	_body, _err := ListHttpIncomingResponseHeaderModificationRulesWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -22812,7 +23395,7 @@ func ListHttpRequestHeaderModificationRulesWithOptions(client *Client, request *
 func ListHttpRequestHeaderModificationRules(client *Client, request *ListHttpRequestHeaderModificationRulesRequest) (_result *ListHttpRequestHeaderModificationRulesResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &ListHttpRequestHeaderModificationRulesResponse{}
-	_body, _err := ListHttpRequestHeaderModificationRulesWithOptions(client,request, runtime)
+	_body, _err := ListHttpRequestHeaderModificationRulesWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -22870,7 +23453,7 @@ func ListHttpResponseHeaderModificationRulesWithOptions(client *Client, request 
 func ListHttpResponseHeaderModificationRules(client *Client, request *ListHttpResponseHeaderModificationRulesRequest) (_result *ListHttpResponseHeaderModificationRulesResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &ListHttpResponseHeaderModificationRulesResponse{}
-	_body, _err := ListHttpResponseHeaderModificationRulesWithOptions(client,request, runtime)
+	_body, _err := ListHttpResponseHeaderModificationRulesWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -22928,7 +23511,7 @@ func ListHttpsApplicationConfigurationsWithOptions(client *Client, request *List
 func ListHttpsApplicationConfigurations(client *Client, request *ListHttpsApplicationConfigurationsRequest) (_result *ListHttpsApplicationConfigurationsResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &ListHttpsApplicationConfigurationsResponse{}
-	_body, _err := ListHttpsApplicationConfigurationsWithOptions(client,request, runtime)
+	_body, _err := ListHttpsApplicationConfigurationsWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -22986,7 +23569,7 @@ func ListHttpsBasicConfigurationsWithOptions(client *Client, request *ListHttpsB
 func ListHttpsBasicConfigurations(client *Client, request *ListHttpsBasicConfigurationsRequest) (_result *ListHttpsBasicConfigurationsResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &ListHttpsBasicConfigurationsResponse{}
-	_body, _err := ListHttpsBasicConfigurationsWithOptions(client,request, runtime)
+	_body, _err := ListHttpsBasicConfigurationsWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -23044,7 +23627,7 @@ func ListImageTransformsWithOptions(client *Client, request *ListImageTransforms
 func ListImageTransforms(client *Client, request *ListImageTransformsRequest) (_result *ListImageTransformsResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &ListImageTransformsResponse{}
-	_body, _err := ListImageTransformsWithOptions(client,request, runtime)
+	_body, _err := ListImageTransformsWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -23102,7 +23685,7 @@ func ListInstanceQuotasWithOptions(client *Client, request *ListInstanceQuotasRe
 func ListInstanceQuotas(client *Client, request *ListInstanceQuotasRequest) (_result *ListInstanceQuotasResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &ListInstanceQuotasResponse{}
-	_body, _err := ListInstanceQuotasWithOptions(client,request, runtime)
+	_body, _err := ListInstanceQuotasWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -23160,7 +23743,7 @@ func ListInstanceQuotasWithUsageWithOptions(client *Client, request *ListInstanc
 func ListInstanceQuotasWithUsage(client *Client, request *ListInstanceQuotasWithUsageRequest) (_result *ListInstanceQuotasWithUsageResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &ListInstanceQuotasWithUsageResponse{}
-	_body, _err := ListInstanceQuotasWithUsageWithOptions(client,request, runtime)
+	_body, _err := ListInstanceQuotasWithUsageWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -23228,7 +23811,7 @@ func ListInstancesQuotaWithOptions(client *Client, request *ListInstancesQuotaRe
 func ListInstancesQuota(client *Client, request *ListInstancesQuotaRequest) (_result *ListInstancesQuotaResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &ListInstancesQuotaResponse{}
-	_body, _err := ListInstancesQuotaWithOptions(client,request, runtime)
+	_body, _err := ListInstancesQuotaWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -23298,7 +23881,7 @@ func ListKeylessServersWithOptions(client *Client, request *ListKeylessServersRe
 func ListKeylessServers(client *Client, request *ListKeylessServersRequest) (_result *ListKeylessServersResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &ListKeylessServersResponse{}
-	_body, _err := ListKeylessServersWithOptions(client,request, runtime)
+	_body, _err := ListKeylessServersWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -23356,7 +23939,7 @@ func ListKvsWithOptions(client *Client, request *ListKvsRequest, runtime *dara.R
 func ListKvs(client *Client, request *ListKvsRequest) (_result *ListKvsResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &ListKvsResponse{}
-	_body, _err := ListKvsWithOptions(client,request, runtime)
+	_body, _err := ListKvsWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -23432,7 +24015,7 @@ func ListListsWithOptions(client *Client, tmpReq *ListListsRequest, runtime *dar
 func ListLists(client *Client, request *ListListsRequest) (_result *ListListsResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &ListListsResponse{}
-	_body, _err := ListListsWithOptions(client,request, runtime)
+	_body, _err := ListListsWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -23442,19 +24025,21 @@ func ListLists(client *Client, request *ListListsRequest) (_result *ListListsRes
 
 // Summary:
 //
-// # Query the status of origins in load balancers
+// Queries the status of origin servers under load balancing instances. You can specify multiple load balancing instance IDs in a single request, separated by commas.
 //
 // Description:
 //
-// Query the status of origins under load balancers. You can pass multiple load balancer IDs at once, separated by commas. This is for load balancers that have monitors configured. It will probe the origins in the source address pools used by the load balancers and record the current status of each origin.
+// Queries the status of origin servers under load balancing instances. You can specify multiple load balancing instance IDs separated by commas in a single request. This operation applies to load balancing instances configured with a monitor. It probes each origin server in the origin IPAM pools used by the load balancing instances and records the current status of each origin server.
 //
-// - Healthy(healthy): The probe result is available.
+// - healthy: The probe result indicates that the origin server is active.
 //
-// - Unhealthy(unhealthy): The probe result is unavailable.
+// - unhealthy: The probe result indicates that the origin server is unavailable.
 //
-// - Unknown(unknown): Unknown, the monitor has not yet probed.
+// - unknown: The status is unknown because the monitor has not probed the origin server yet.
 //
-// - Undetected(undetected): The load balancer to which the origin belongs is not bound to a monitor.
+// - undetected: The load balancing instance to which the origin server belongs is not bound to a monitor.
+//
+// > Before you invoke this operation, invoke CreateOriginPool to create an origin IPAM pool, and then invoke CreateLoadBalancer to create a load balancing instance. You can invoke ListLoadBalancers to query LoadBalancerIds.
 //
 // @param request - ListLoadBalancerOriginStatusRequest
 //
@@ -23494,19 +24079,21 @@ func ListLoadBalancerOriginStatusWithOptions(client *Client, request *ListLoadBa
 
 // Summary:
 //
-// # Query the status of origins in load balancers
+// Queries the status of origin servers under load balancing instances. You can specify multiple load balancing instance IDs in a single request, separated by commas.
 //
 // Description:
 //
-// Query the status of origins under load balancers. You can pass multiple load balancer IDs at once, separated by commas. This is for load balancers that have monitors configured. It will probe the origins in the source address pools used by the load balancers and record the current status of each origin.
+// Queries the status of origin servers under load balancing instances. You can specify multiple load balancing instance IDs separated by commas in a single request. This operation applies to load balancing instances configured with a monitor. It probes each origin server in the origin IPAM pools used by the load balancing instances and records the current status of each origin server.
 //
-// - Healthy(healthy): The probe result is available.
+// - healthy: The probe result indicates that the origin server is active.
 //
-// - Unhealthy(unhealthy): The probe result is unavailable.
+// - unhealthy: The probe result indicates that the origin server is unavailable.
 //
-// - Unknown(unknown): Unknown, the monitor has not yet probed.
+// - unknown: The status is unknown because the monitor has not probed the origin server yet.
 //
-// - Undetected(undetected): The load balancer to which the origin belongs is not bound to a monitor.
+// - undetected: The load balancing instance to which the origin server belongs is not bound to a monitor.
+//
+// > Before you invoke this operation, invoke CreateOriginPool to create an origin IPAM pool, and then invoke CreateLoadBalancer to create a load balancing instance. You can invoke ListLoadBalancers to query LoadBalancerIds.
 //
 // @param request - ListLoadBalancerOriginStatusRequest
 //
@@ -23514,7 +24101,7 @@ func ListLoadBalancerOriginStatusWithOptions(client *Client, request *ListLoadBa
 func ListLoadBalancerOriginStatus(client *Client, request *ListLoadBalancerOriginStatusRequest) (_result *ListLoadBalancerOriginStatusResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &ListLoadBalancerOriginStatusResponse{}
-	_body, _err := ListLoadBalancerOriginStatusWithOptions(client,request, runtime)
+	_body, _err := ListLoadBalancerOriginStatusWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -23580,7 +24167,7 @@ func ListLoadBalancerRegionsWithOptions(client *Client, request *ListLoadBalance
 func ListLoadBalancerRegions(client *Client, request *ListLoadBalancerRegionsRequest) (_result *ListLoadBalancerRegionsResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &ListLoadBalancerRegionsResponse{}
-	_body, _err := ListLoadBalancerRegionsWithOptions(client,request, runtime)
+	_body, _err := ListLoadBalancerRegionsWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -23638,7 +24225,7 @@ func ListLoadBalancersWithOptions(client *Client, request *ListLoadBalancersRequ
 func ListLoadBalancers(client *Client, request *ListLoadBalancersRequest) (_result *ListLoadBalancersResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &ListLoadBalancersResponse{}
-	_body, _err := ListLoadBalancersWithOptions(client,request, runtime)
+	_body, _err := ListLoadBalancersWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -23704,7 +24291,7 @@ func ListManagedRulesGroupsWithOptions(client *Client, request *ListManagedRules
 func ListManagedRulesGroups(client *Client, request *ListManagedRulesGroupsRequest) (_result *ListManagedRulesGroupsResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &ListManagedRulesGroupsResponse{}
-	_body, _err := ListManagedRulesGroupsWithOptions(client,request, runtime)
+	_body, _err := ListManagedRulesGroupsWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -23762,7 +24349,7 @@ func ListNetworkOptimizationsWithOptions(client *Client, request *ListNetworkOpt
 func ListNetworkOptimizations(client *Client, request *ListNetworkOptimizationsRequest) (_result *ListNetworkOptimizationsResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &ListNetworkOptimizationsResponse{}
-	_body, _err := ListNetworkOptimizationsWithOptions(client,request, runtime)
+	_body, _err := ListNetworkOptimizationsWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -23820,7 +24407,7 @@ func ListOriginCaCertificatesWithOptions(client *Client, request *ListOriginCaCe
 func ListOriginCaCertificates(client *Client, request *ListOriginCaCertificatesRequest) (_result *ListOriginCaCertificatesResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &ListOriginCaCertificatesResponse{}
-	_body, _err := ListOriginCaCertificatesWithOptions(client,request, runtime)
+	_body, _err := ListOriginCaCertificatesWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -23878,7 +24465,7 @@ func ListOriginClientCertificatesWithOptions(client *Client, request *ListOrigin
 func ListOriginClientCertificates(client *Client, request *ListOriginClientCertificatesRequest) (_result *ListOriginClientCertificatesResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &ListOriginClientCertificatesResponse{}
-	_body, _err := ListOriginClientCertificatesWithOptions(client,request, runtime)
+	_body, _err := ListOriginClientCertificatesWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -23888,7 +24475,11 @@ func ListOriginClientCertificates(client *Client, request *ListOriginClientCerti
 
 // Summary:
 //
-// Queries all origin address pools under a site. Supports pagination and exact or fuzzy search by origin address pool name.
+// Queries all origin address pools under a site, with support for pagination and exact or fuzzy searches by origin address pool name.
+//
+// Description:
+//
+// Performs a paging query of origin address pools under a site. This operation supports name matching, and the response includes the origins in each origin address pool.
 //
 // @param request - ListOriginPoolsRequest
 //
@@ -23928,7 +24519,11 @@ func ListOriginPoolsWithOptions(client *Client, request *ListOriginPoolsRequest,
 
 // Summary:
 //
-// Queries all origin address pools under a site. Supports pagination and exact or fuzzy search by origin address pool name.
+// Queries all origin address pools under a site, with support for pagination and exact or fuzzy searches by origin address pool name.
+//
+// Description:
+//
+// Performs a paging query of origin address pools under a site. This operation supports name matching, and the response includes the origins in each origin address pool.
 //
 // @param request - ListOriginPoolsRequest
 //
@@ -23936,7 +24531,7 @@ func ListOriginPoolsWithOptions(client *Client, request *ListOriginPoolsRequest,
 func ListOriginPools(client *Client, request *ListOriginPoolsRequest) (_result *ListOriginPoolsResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &ListOriginPoolsResponse{}
-	_body, _err := ListOriginPoolsWithOptions(client,request, runtime)
+	_body, _err := ListOriginPoolsWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -23994,7 +24589,7 @@ func ListOriginRulesWithOptions(client *Client, request *ListOriginRulesRequest,
 func ListOriginRules(client *Client, request *ListOriginRulesRequest) (_result *ListOriginRulesResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &ListOriginRulesResponse{}
-	_body, _err := ListOriginRulesWithOptions(client,request, runtime)
+	_body, _err := ListOriginRulesWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -24070,7 +24665,7 @@ func ListPagesWithOptions(client *Client, tmpReq *ListPagesRequest, runtime *dar
 func ListPages(client *Client, request *ListPagesRequest) (_result *ListPagesResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &ListPagesResponse{}
-	_body, _err := ListPagesWithOptions(client,request, runtime)
+	_body, _err := ListPagesWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -24080,11 +24675,11 @@ func ListPages(client *Client, request *ListPagesRequest) (_result *ListPagesRes
 
 // Summary:
 //
-// Queries the pay-as-you-go plan instances.
+// Queries a list of pay-as-you-go plan instances.
 //
 // Description:
 //
-// Queries the pay-as-you-go plan instances under your account. You can filter and sort the instances based on various conditions.
+// This operation queries the list of pay-as-you-go plan instances under a user account. It supports filtering and sorting by various conditions.
 //
 // @param request - ListPostpaidRatePlanInstancesRequest
 //
@@ -24124,11 +24719,11 @@ func ListPostpaidRatePlanInstancesWithOptions(client *Client, request *ListPostp
 
 // Summary:
 //
-// Queries the pay-as-you-go plan instances.
+// Queries a list of pay-as-you-go plan instances.
 //
 // Description:
 //
-// Queries the pay-as-you-go plan instances under your account. You can filter and sort the instances based on various conditions.
+// This operation queries the list of pay-as-you-go plan instances under a user account. It supports filtering and sorting by various conditions.
 //
 // @param request - ListPostpaidRatePlanInstancesRequest
 //
@@ -24136,7 +24731,7 @@ func ListPostpaidRatePlanInstancesWithOptions(client *Client, request *ListPostp
 func ListPostpaidRatePlanInstances(client *Client, request *ListPostpaidRatePlanInstancesRequest) (_result *ListPostpaidRatePlanInstancesResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &ListPostpaidRatePlanInstancesResponse{}
-	_body, _err := ListPostpaidRatePlanInstancesWithOptions(client,request, runtime)
+	_body, _err := ListPostpaidRatePlanInstancesWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -24146,11 +24741,11 @@ func ListPostpaidRatePlanInstances(client *Client, request *ListPostpaidRatePlan
 
 // Summary:
 //
-// Queries the list of pay-as-you-go site plans available for purchase by a user.
+// Queries the pay-as-you-go site plans available for purchase.
 //
 // Description:
 //
-// By specifying the AliUid of a user and the service region (China site or international site), the API returns all pay-as-you-go site plans applicable to the user, including plan names, billing methods, and pricing information.
+// This operation returns all pay-as-you-go site plans applicable to a user based on the specified AliUid and service region (Chinese site or International site). The response includes details such as the plan name, billing method, and pricing.
 //
 // @param request - ListPostpaidSitePlansRequest
 //
@@ -24187,11 +24782,11 @@ func ListPostpaidSitePlansWithOptions(client *Client, request *ListPostpaidSiteP
 
 // Summary:
 //
-// Queries the list of pay-as-you-go site plans available for purchase by a user.
+// Queries the pay-as-you-go site plans available for purchase.
 //
 // Description:
 //
-// By specifying the AliUid of a user and the service region (China site or international site), the API returns all pay-as-you-go site plans applicable to the user, including plan names, billing methods, and pricing information.
+// This operation returns all pay-as-you-go site plans applicable to a user based on the specified AliUid and service region (Chinese site or International site). The response includes details such as the plan name, billing method, and pricing.
 //
 // @param request - ListPostpaidSitePlansRequest
 //
@@ -24199,7 +24794,7 @@ func ListPostpaidSitePlansWithOptions(client *Client, request *ListPostpaidSiteP
 func ListPostpaidSitePlans(client *Client, request *ListPostpaidSitePlansRequest) (_result *ListPostpaidSitePlansResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &ListPostpaidSitePlansResponse{}
-	_body, _err := ListPostpaidSitePlansWithOptions(client,request, runtime)
+	_body, _err := ListPostpaidSitePlansWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -24209,7 +24804,7 @@ func ListPostpaidSitePlans(client *Client, request *ListPostpaidSitePlansRequest
 
 // Summary:
 //
-// Queries the minimum required plan version for site plan quotas, indicating the lowest plan version to which you must upgrade to use a quota.
+// Queries the minimum plan version required for a site plan quota to take effect.
 //
 // @param request - ListQuotasMinEffectPlanRequest
 //
@@ -24249,7 +24844,7 @@ func ListQuotasMinEffectPlanWithOptions(client *Client, request *ListQuotasMinEf
 
 // Summary:
 //
-// Queries the minimum required plan version for site plan quotas, indicating the lowest plan version to which you must upgrade to use a quota.
+// Queries the minimum plan version required for a site plan quota to take effect.
 //
 // @param request - ListQuotasMinEffectPlanRequest
 //
@@ -24257,7 +24852,7 @@ func ListQuotasMinEffectPlanWithOptions(client *Client, request *ListQuotasMinEf
 func ListQuotasMinEffectPlan(client *Client, request *ListQuotasMinEffectPlanRequest) (_result *ListQuotasMinEffectPlanResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &ListQuotasMinEffectPlanResponse{}
-	_body, _err := ListQuotasMinEffectPlanWithOptions(client,request, runtime)
+	_body, _err := ListQuotasMinEffectPlanWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -24271,7 +24866,7 @@ func ListQuotasMinEffectPlan(client *Client, request *ListQuotasMinEffectPlanReq
 //
 // Description:
 //
-// DNS records associated with edge containers, Edge Routines, and Layer 4 acceleration are not returned by this API operation.
+// DNS records for edge containers, edge functions, and Layer 4 acceleration are not returned by this API operation.
 //
 // @param request - ListRecordsRequest
 //
@@ -24315,7 +24910,7 @@ func ListRecordsWithOptions(client *Client, request *ListRecordsRequest, runtime
 //
 // Description:
 //
-// DNS records associated with edge containers, Edge Routines, and Layer 4 acceleration are not returned by this API operation.
+// DNS records for edge containers, edge functions, and Layer 4 acceleration are not returned by this API operation.
 //
 // @param request - ListRecordsRequest
 //
@@ -24323,7 +24918,7 @@ func ListRecordsWithOptions(client *Client, request *ListRecordsRequest, runtime
 func ListRecords(client *Client, request *ListRecordsRequest) (_result *ListRecordsResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &ListRecordsResponse{}
-	_body, _err := ListRecordsWithOptions(client,request, runtime)
+	_body, _err := ListRecordsWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -24381,7 +24976,7 @@ func ListRedirectRulesWithOptions(client *Client, request *ListRedirectRulesRequ
 func ListRedirectRules(client *Client, request *ListRedirectRulesRequest) (_result *ListRedirectRulesResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &ListRedirectRulesResponse{}
-	_body, _err := ListRedirectRulesWithOptions(client,request, runtime)
+	_body, _err := ListRedirectRulesWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -24439,7 +25034,7 @@ func ListRewriteUrlRulesWithOptions(client *Client, request *ListRewriteUrlRules
 func ListRewriteUrlRules(client *Client, request *ListRewriteUrlRulesRequest) (_result *ListRewriteUrlRulesResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &ListRewriteUrlRulesResponse{}
-	_body, _err := ListRewriteUrlRulesWithOptions(client,request, runtime)
+	_body, _err := ListRewriteUrlRulesWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -24449,7 +25044,7 @@ func ListRewriteUrlRules(client *Client, request *ListRewriteUrlRulesRequest) (_
 
 // Summary:
 //
-// Lists the build configurations for multiple routines by name.
+// Queries the build configurations of one or more routines.
 //
 // @param request - ListRoutineBuildConfigurationsRequest
 //
@@ -24493,7 +25088,7 @@ func ListRoutineBuildConfigurationsWithOptions(client *Client, request *ListRout
 
 // Summary:
 //
-// Lists the build configurations for multiple routines by name.
+// Queries the build configurations of one or more routines.
 //
 // @param request - ListRoutineBuildConfigurationsRequest
 //
@@ -24501,7 +25096,7 @@ func ListRoutineBuildConfigurationsWithOptions(client *Client, request *ListRout
 func ListRoutineBuildConfigurations(client *Client, request *ListRoutineBuildConfigurationsRequest) (_result *ListRoutineBuildConfigurationsResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &ListRoutineBuildConfigurationsResponse{}
-	_body, _err := ListRoutineBuildConfigurationsWithOptions(client,request, runtime)
+	_body, _err := ListRoutineBuildConfigurationsWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -24511,7 +25106,7 @@ func ListRoutineBuildConfigurations(client *Client, request *ListRoutineBuildCon
 
 // Summary:
 //
-// Queries the list of Edge Routine (ER) build tasks.
+// Retrieves a list of ER build tasks.
 //
 // @param request - ListRoutineBuildsRequest
 //
@@ -24575,7 +25170,7 @@ func ListRoutineBuildsWithOptions(client *Client, request *ListRoutineBuildsRequ
 
 // Summary:
 //
-// Queries the list of Edge Routine (ER) build tasks.
+// Retrieves a list of ER build tasks.
 //
 // @param request - ListRoutineBuildsRequest
 //
@@ -24583,7 +25178,7 @@ func ListRoutineBuildsWithOptions(client *Client, request *ListRoutineBuildsRequ
 func ListRoutineBuilds(client *Client, request *ListRoutineBuildsRequest) (_result *ListRoutineBuildsResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &ListRoutineBuildsResponse{}
-	_body, _err := ListRoutineBuildsWithOptions(client,request, runtime)
+	_body, _err := ListRoutineBuildsWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -24625,10 +25220,10 @@ func ListRoutineCanaryAreasWithOptions(client *Client, runtime *dara.RuntimeOpti
 // 查询Routine灰度环境列表
 //
 // @return ListRoutineCanaryAreasResponse
-func ListRoutineCanaryAreas(client *Client, ) (_result *ListRoutineCanaryAreasResponse, _err error) {
+func ListRoutineCanaryAreas(client *Client) (_result *ListRoutineCanaryAreasResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &ListRoutineCanaryAreasResponse{}
-	_body, _err := ListRoutineCanaryAreasWithOptions(client,runtime)
+	_body, _err := ListRoutineCanaryAreasWithOptions(client, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -24714,7 +25309,7 @@ func ListRoutineCodeVersionsWithOptions(client *Client, request *ListRoutineCode
 func ListRoutineCodeVersions(client *Client, request *ListRoutineCodeVersionsRequest) (_result *ListRoutineCodeVersionsResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &ListRoutineCodeVersionsResponse{}
-	_body, _err := ListRoutineCodeVersionsWithOptions(client,request, runtime)
+	_body, _err := ListRoutineCodeVersionsWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -24724,11 +25319,11 @@ func ListRoutineCodeVersions(client *Client, request *ListRoutineCodeVersionsReq
 
 // Summary:
 //
-// Queries the environment variables of a Routine.
+// Queries the environment variables of an Edge Routine.
 //
 // Description:
 //
-// This operation allows you to perform a paged query of all Edge Routines (Routines) created under your account, and provides the Routine quota and usage for your current plan. You can specify the paging parameters `PageNumber` and `PageSize` to control the number of returned results, and use `SearchKeyWord` to perform a fuzzy search to filter specific Routine names.
+// This operation allows you to perform a paged query to list all Edge Routines created under your account and provides the quota and usage of Edge Routines for the current plan. You can specify the paging parameters `PageNumber` and `PageSize` to control the number of returned results, and use `SearchKeyWord` to perform a fuzzy search to filter specific Edge Routine names.
 //
 // @param request - ListRoutineEnvironmentVariablesRequest
 //
@@ -24788,11 +25383,11 @@ func ListRoutineEnvironmentVariablesWithOptions(client *Client, request *ListRou
 
 // Summary:
 //
-// Queries the environment variables of a Routine.
+// Queries the environment variables of an Edge Routine.
 //
 // Description:
 //
-// This operation allows you to perform a paged query of all Edge Routines (Routines) created under your account, and provides the Routine quota and usage for your current plan. You can specify the paging parameters `PageNumber` and `PageSize` to control the number of returned results, and use `SearchKeyWord` to perform a fuzzy search to filter specific Routine names.
+// This operation allows you to perform a paged query to list all Edge Routines created under your account and provides the quota and usage of Edge Routines for the current plan. You can specify the paging parameters `PageNumber` and `PageSize` to control the number of returned results, and use `SearchKeyWord` to perform a fuzzy search to filter specific Edge Routine names.
 //
 // @param request - ListRoutineEnvironmentVariablesRequest
 //
@@ -24800,7 +25395,7 @@ func ListRoutineEnvironmentVariablesWithOptions(client *Client, request *ListRou
 func ListRoutineEnvironmentVariables(client *Client, request *ListRoutineEnvironmentVariablesRequest) (_result *ListRoutineEnvironmentVariablesResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &ListRoutineEnvironmentVariablesResponse{}
-	_body, _err := ListRoutineEnvironmentVariablesWithOptions(client,request, runtime)
+	_body, _err := ListRoutineEnvironmentVariablesWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -24882,7 +25477,7 @@ func ListRoutineRelatedRecordsWithOptions(client *Client, request *ListRoutineRe
 func ListRoutineRelatedRecords(client *Client, request *ListRoutineRelatedRecordsRequest) (_result *ListRoutineRelatedRecordsResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &ListRoutineRelatedRecordsResponse{}
-	_body, _err := ListRoutineRelatedRecordsWithOptions(client,request, runtime)
+	_body, _err := ListRoutineRelatedRecordsWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -24952,7 +25547,7 @@ func ListRoutineRoutesWithOptions(client *Client, request *ListRoutineRoutesRequ
 func ListRoutineRoutes(client *Client, request *ListRoutineRoutesRequest) (_result *ListRoutineRoutesResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &ListRoutineRoutesResponse{}
-	_body, _err := ListRoutineRoutesWithOptions(client,request, runtime)
+	_body, _err := ListRoutineRoutesWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -25010,7 +25605,7 @@ func ListScheduledPreloadExecutionsWithOptions(client *Client, request *ListSche
 func ListScheduledPreloadExecutions(client *Client, request *ListScheduledPreloadExecutionsRequest) (_result *ListScheduledPreloadExecutionsResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &ListScheduledPreloadExecutionsResponse{}
-	_body, _err := ListScheduledPreloadExecutionsWithOptions(client,request, runtime)
+	_body, _err := ListScheduledPreloadExecutionsWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -25068,7 +25663,7 @@ func ListScheduledPreloadJobsWithOptions(client *Client, request *ListScheduledP
 func ListScheduledPreloadJobs(client *Client, request *ListScheduledPreloadJobsRequest) (_result *ListScheduledPreloadJobsResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &ListScheduledPreloadJobsResponse{}
-	_body, _err := ListScheduledPreloadJobsWithOptions(client,request, runtime)
+	_body, _err := ListScheduledPreloadJobsWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -25126,7 +25721,7 @@ func ListSiteDeliveryTasksWithOptions(client *Client, request *ListSiteDeliveryT
 func ListSiteDeliveryTasks(client *Client, request *ListSiteDeliveryTasksRequest) (_result *ListSiteDeliveryTasksResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &ListSiteDeliveryTasksResponse{}
-	_body, _err := ListSiteDeliveryTasksWithOptions(client,request, runtime)
+	_body, _err := ListSiteDeliveryTasksWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -25184,7 +25779,7 @@ func ListSiteFunctionsWithOptions(client *Client, request *ListSiteFunctionsRequ
 func ListSiteFunctions(client *Client, request *ListSiteFunctionsRequest) (_result *ListSiteFunctionsResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &ListSiteFunctionsResponse{}
-	_body, _err := ListSiteFunctionsWithOptions(client,request, runtime)
+	_body, _err := ListSiteFunctionsWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -25242,7 +25837,7 @@ func ListSiteOriginClientCertificatesWithOptions(client *Client, request *ListSi
 func ListSiteOriginClientCertificates(client *Client, request *ListSiteOriginClientCertificatesRequest) (_result *ListSiteOriginClientCertificatesResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &ListSiteOriginClientCertificatesResponse{}
-	_body, _err := ListSiteOriginClientCertificatesWithOptions(client,request, runtime)
+	_body, _err := ListSiteOriginClientCertificatesWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -25324,7 +25919,7 @@ func ListSiteRoutesWithOptions(client *Client, request *ListSiteRoutesRequest, r
 func ListSiteRoutes(client *Client, request *ListSiteRoutesRequest) (_result *ListSiteRoutesResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &ListSiteRoutesResponse{}
-	_body, _err := ListSiteRoutesWithOptions(client,request, runtime)
+	_body, _err := ListSiteRoutesWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -25388,7 +25983,7 @@ func ListSitesWithOptions(client *Client, tmpReq *ListSitesRequest, runtime *dar
 func ListSites(client *Client, request *ListSitesRequest) (_result *ListSitesResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &ListSitesResponse{}
-	_body, _err := ListSitesWithOptions(client,request, runtime)
+	_body, _err := ListSitesWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -25464,7 +26059,7 @@ func ListSliderCaptchaPagesWithOptions(client *Client, tmpReq *ListSliderCaptcha
 func ListSliderCaptchaPages(client *Client, request *ListSliderCaptchaPagesRequest) (_result *ListSliderCaptchaPagesResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &ListSliderCaptchaPagesResponse{}
-	_body, _err := ListSliderCaptchaPagesWithOptions(client,request, runtime)
+	_body, _err := ListSliderCaptchaPagesWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -25550,7 +26145,7 @@ func ListTagResourcesWithOptions(client *Client, request *ListTagResourcesReques
 func ListTagResources(client *Client, request *ListTagResourcesRequest) (_result *ListTagResourcesResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &ListTagResourcesResponse{}
-	_body, _err := ListTagResourcesWithOptions(client,request, runtime)
+	_body, _err := ListTagResourcesWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -25644,7 +26239,7 @@ func ListTraceTasksWithOptions(client *Client, request *ListTraceTasksRequest, r
 func ListTraceTasks(client *Client, request *ListTraceTasksRequest) (_result *ListTraceTasksResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &ListTraceTasksResponse{}
-	_body, _err := ListTraceTasksWithOptions(client,request, runtime)
+	_body, _err := ListTraceTasksWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -25702,7 +26297,105 @@ func ListTransportLayerApplicationsWithOptions(client *Client, request *ListTran
 func ListTransportLayerApplications(client *Client, request *ListTransportLayerApplicationsRequest) (_result *ListTransportLayerApplicationsResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &ListTransportLayerApplicationsResponse{}
-	_body, _err := ListTransportLayerApplicationsWithOptions(client,request, runtime)
+	_body, _err := ListTransportLayerApplicationsWithOptions(client, request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries tunnel routes under the current account by page. You can filter the results by VPC tunnel, resource type, region, and status.
+//
+// Description:
+//
+// Queries tunnel routes under the current account by page. You can filter the results by VPC tunnel, resource type, region, and status.
+//
+// @param request - ListTunnelRoutesRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ListTunnelRoutesResponse
+func ListTunnelRoutesWithOptions(client *Client, request *ListTunnelRoutesRequest, runtime *dara.RuntimeOptions) (_result *ListTunnelRoutesResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.PageNumber) {
+		query["PageNumber"] = request.PageNumber
+	}
+
+	if !dara.IsNil(request.PageSize) {
+		query["PageSize"] = request.PageSize
+	}
+
+	if !dara.IsNil(request.Region) {
+		query["Region"] = request.Region
+	}
+
+	if !dara.IsNil(request.SortBy) {
+		query["SortBy"] = request.SortBy
+	}
+
+	if !dara.IsNil(request.SortOrder) {
+		query["SortOrder"] = request.SortOrder
+	}
+
+	if !dara.IsNil(request.Status) {
+		query["Status"] = request.Status
+	}
+
+	if !dara.IsNil(request.Type) {
+		query["Type"] = request.Type
+	}
+
+	if !dara.IsNil(request.VpcTunnelId) {
+		query["VpcTunnelId"] = request.VpcTunnelId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ListTunnelRoutes"),
+		Version:     dara.String("2024-09-10"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ListTunnelRoutesResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries tunnel routes under the current account by page. You can filter the results by VPC tunnel, resource type, region, and status.
+//
+// Description:
+//
+// Queries tunnel routes under the current account by page. You can filter the results by VPC tunnel, resource type, region, and status.
+//
+// @param request - ListTunnelRoutesRequest
+//
+// @return ListTunnelRoutesResponse
+func ListTunnelRoutes(client *Client, request *ListTunnelRoutesRequest) (_result *ListTunnelRoutesResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &ListTunnelRoutesResponse{}
+	_body, _err := ListTunnelRoutesWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -25760,7 +26453,7 @@ func ListUploadTasksWithOptions(client *Client, request *ListUploadTasksRequest,
 func ListUploadTasks(client *Client, request *ListUploadTasksRequest) (_result *ListUploadTasksResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &ListUploadTasksResponse{}
-	_body, _err := ListUploadTasksWithOptions(client,request, runtime)
+	_body, _err := ListUploadTasksWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -25834,7 +26527,7 @@ func ListUrlObservationsWithOptions(client *Client, request *ListUrlObservations
 func ListUrlObservations(client *Client, request *ListUrlObservationsRequest) (_result *ListUrlObservationsResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &ListUrlObservationsResponse{}
-	_body, _err := ListUrlObservationsWithOptions(client,request, runtime)
+	_body, _err := ListUrlObservationsWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -25892,7 +26585,7 @@ func ListUserDeliveryTasksWithOptions(client *Client, request *ListUserDeliveryT
 func ListUserDeliveryTasks(client *Client, request *ListUserDeliveryTasksRequest) (_result *ListUserDeliveryTasksResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &ListUserDeliveryTasksResponse{}
-	_body, _err := ListUserDeliveryTasksWithOptions(client,request, runtime)
+	_body, _err := ListUserDeliveryTasksWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -25902,7 +26595,7 @@ func ListUserDeliveryTasks(client *Client, request *ListUserDeliveryTasksRequest
 
 // Summary:
 //
-// Queries the details of the plan instances purchased by the user.
+// Queries the plan instances purchased by the user and their details.
 //
 // @param request - ListUserRatePlanInstancesRequest
 //
@@ -25942,7 +26635,7 @@ func ListUserRatePlanInstancesWithOptions(client *Client, request *ListUserRateP
 
 // Summary:
 //
-// Queries the details of the plan instances purchased by the user.
+// Queries the plan instances purchased by the user and their details.
 //
 // @param request - ListUserRatePlanInstancesRequest
 //
@@ -25950,7 +26643,7 @@ func ListUserRatePlanInstancesWithOptions(client *Client, request *ListUserRateP
 func ListUserRatePlanInstances(client *Client, request *ListUserRatePlanInstancesRequest) (_result *ListUserRatePlanInstancesResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &ListUserRatePlanInstancesResponse{}
-	_body, _err := ListUserRatePlanInstancesWithOptions(client,request, runtime)
+	_body, _err := ListUserRatePlanInstancesWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -26028,7 +26721,7 @@ func ListUserRoutinesWithOptions(client *Client, request *ListUserRoutinesReques
 func ListUserRoutines(client *Client, request *ListUserRoutinesRequest) (_result *ListUserRoutinesResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &ListUserRoutinesResponse{}
-	_body, _err := ListUserRoutinesWithOptions(client,request, runtime)
+	_body, _err := ListUserRoutinesWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -26140,7 +26833,7 @@ func ListUserWafRulesetsWithOptions(client *Client, tmpReq *ListUserWafRulesetsR
 func ListUserWafRulesets(client *Client, request *ListUserWafRulesetsRequest) (_result *ListUserWafRulesetsResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &ListUserWafRulesetsResponse{}
-	_body, _err := ListUserWafRulesetsWithOptions(client,request, runtime)
+	_body, _err := ListUserWafRulesetsWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -26198,7 +26891,7 @@ func ListVersionsWithOptions(client *Client, request *ListVersionsRequest, runti
 func ListVersions(client *Client, request *ListVersionsRequest) (_result *ListVersionsResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &ListVersionsResponse{}
-	_body, _err := ListVersionsWithOptions(client,request, runtime)
+	_body, _err := ListVersionsWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -26284,7 +26977,7 @@ func ListVideoProcessingsWithOptions(client *Client, request *ListVideoProcessin
 func ListVideoProcessings(client *Client, request *ListVideoProcessingsRequest) (_result *ListVideoProcessingsResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &ListVideoProcessingsResponse{}
-	_body, _err := ListVideoProcessingsWithOptions(client,request, runtime)
+	_body, _err := ListVideoProcessingsWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -26294,7 +26987,97 @@ func ListVideoProcessings(client *Client, request *ListVideoProcessingsRequest) 
 
 // Summary:
 //
-// Lists all managed rules under Web Application Firewall (WAF) or filters the rules based on specific conditions. You can use this operation to query the details of WAF managed rules in a paginated manner.
+// Performs a paged query of the VPC tunnels under the current account. Supports paging, filtering by name and status. The response includes the tunnel routing for each tunnel.
+//
+// Description:
+//
+// Performs a paged query of the VPC tunnels under the current account. Supports paging, fuzzy matching by name, and filtering by status. The response includes the undeleted routing under each tunnel.
+//
+// @param request - ListVpcTunnelsRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ListVpcTunnelsResponse
+func ListVpcTunnelsWithOptions(client *Client, request *ListVpcTunnelsRequest, runtime *dara.RuntimeOptions) (_result *ListVpcTunnelsResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.Name) {
+		query["Name"] = request.Name
+	}
+
+	if !dara.IsNil(request.PageNumber) {
+		query["PageNumber"] = request.PageNumber
+	}
+
+	if !dara.IsNil(request.PageSize) {
+		query["PageSize"] = request.PageSize
+	}
+
+	if !dara.IsNil(request.SortBy) {
+		query["SortBy"] = request.SortBy
+	}
+
+	if !dara.IsNil(request.SortOrder) {
+		query["SortOrder"] = request.SortOrder
+	}
+
+	if !dara.IsNil(request.Status) {
+		query["Status"] = request.Status
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ListVpcTunnels"),
+		Version:     dara.String("2024-09-10"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ListVpcTunnelsResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Performs a paged query of the VPC tunnels under the current account. Supports paging, filtering by name and status. The response includes the tunnel routing for each tunnel.
+//
+// Description:
+//
+// Performs a paged query of the VPC tunnels under the current account. Supports paging, fuzzy matching by name, and filtering by status. The response includes the undeleted routing under each tunnel.
+//
+// @param request - ListVpcTunnelsRequest
+//
+// @return ListVpcTunnelsResponse
+func ListVpcTunnels(client *Client, request *ListVpcTunnelsRequest) (_result *ListVpcTunnelsResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &ListVpcTunnelsResponse{}
+	_body, _err := ListVpcTunnelsWithOptions(client, request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Lists all managed rules of Web Application Firewall (WAF) or filters the rules based on specific conditions. You can call this operation to query the details of WAF managed rules in a paginated manner.
 //
 // @param tmpReq - ListWafManagedRulesRequest
 //
@@ -26384,7 +27167,7 @@ func ListWafManagedRulesWithOptions(client *Client, tmpReq *ListWafManagedRulesR
 
 // Summary:
 //
-// Lists all managed rules under Web Application Firewall (WAF) or filters the rules based on specific conditions. You can use this operation to query the details of WAF managed rules in a paginated manner.
+// Lists all managed rules of Web Application Firewall (WAF) or filters the rules based on specific conditions. You can call this operation to query the details of WAF managed rules in a paginated manner.
 //
 // @param request - ListWafManagedRulesRequest
 //
@@ -26392,7 +27175,7 @@ func ListWafManagedRulesWithOptions(client *Client, tmpReq *ListWafManagedRulesR
 func ListWafManagedRules(client *Client, request *ListWafManagedRulesRequest) (_result *ListWafManagedRulesResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &ListWafManagedRulesResponse{}
-	_body, _err := ListWafManagedRulesWithOptions(client,request, runtime)
+	_body, _err := ListWafManagedRulesWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -26458,7 +27241,7 @@ func ListWafPhasesWithOptions(client *Client, request *ListWafPhasesRequest, run
 func ListWafPhases(client *Client, request *ListWafPhasesRequest) (_result *ListWafPhasesResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &ListWafPhasesResponse{}
-	_body, _err := ListWafPhasesWithOptions(client,request, runtime)
+	_body, _err := ListWafPhasesWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -26550,7 +27333,7 @@ func ListWafRulesWithOptions(client *Client, tmpReq *ListWafRulesRequest, runtim
 func ListWafRules(client *Client, request *ListWafRulesRequest) (_result *ListWafRulesResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &ListWafRulesResponse{}
-	_body, _err := ListWafRulesWithOptions(client,request, runtime)
+	_body, _err := ListWafRulesWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -26638,7 +27421,7 @@ func ListWafRulesetsWithOptions(client *Client, tmpReq *ListWafRulesetsRequest, 
 func ListWafRulesets(client *Client, request *ListWafRulesetsRequest) (_result *ListWafRulesetsResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &ListWafRulesetsResponse{}
-	_body, _err := ListWafRulesetsWithOptions(client,request, runtime)
+	_body, _err := ListWafRulesetsWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -26718,7 +27501,7 @@ func ListWafTemplateRulesWithOptions(client *Client, tmpReq *ListWafTemplateRule
 func ListWafTemplateRules(client *Client, request *ListWafTemplateRulesRequest) (_result *ListWafTemplateRulesResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &ListWafTemplateRulesResponse{}
-	_body, _err := ListWafTemplateRulesWithOptions(client,request, runtime)
+	_body, _err := ListWafTemplateRulesWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -26788,7 +27571,7 @@ func ListWafUsageOfRulesWithOptions(client *Client, request *ListWafUsageOfRules
 func ListWafUsageOfRules(client *Client, request *ListWafUsageOfRulesRequest) (_result *ListWafUsageOfRulesResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &ListWafUsageOfRulesResponse{}
-	_body, _err := ListWafUsageOfRulesWithOptions(client,request, runtime)
+	_body, _err := ListWafUsageOfRulesWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -26854,7 +27637,7 @@ func ListWaitingRoomEventsWithOptions(client *Client, request *ListWaitingRoomEv
 func ListWaitingRoomEvents(client *Client, request *ListWaitingRoomEventsRequest) (_result *ListWaitingRoomEventsResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &ListWaitingRoomEventsResponse{}
-	_body, _err := ListWaitingRoomEventsWithOptions(client,request, runtime)
+	_body, _err := ListWaitingRoomEventsWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -26920,7 +27703,7 @@ func ListWaitingRoomRulesWithOptions(client *Client, request *ListWaitingRoomRul
 func ListWaitingRoomRules(client *Client, request *ListWaitingRoomRulesRequest) (_result *ListWaitingRoomRulesResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &ListWaitingRoomRulesResponse{}
-	_body, _err := ListWaitingRoomRulesWithOptions(client,request, runtime)
+	_body, _err := ListWaitingRoomRulesWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -26986,7 +27769,7 @@ func ListWaitingRoomsWithOptions(client *Client, request *ListWaitingRoomsReques
 func ListWaitingRooms(client *Client, request *ListWaitingRoomsRequest) (_result *ListWaitingRoomsResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &ListWaitingRoomsResponse{}
-	_body, _err := ListWaitingRoomsWithOptions(client,request, runtime)
+	_body, _err := ListWaitingRoomsWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -27058,7 +27841,7 @@ func ModifyInstanceFeaturesWithOptions(client *Client, tmpReq *ModifyInstanceFea
 func ModifyInstanceFeatures(client *Client, request *ModifyInstanceFeaturesRequest) (_result *ModifyInstanceFeaturesResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &ModifyInstanceFeaturesResponse{}
-	_body, _err := ModifyInstanceFeaturesWithOptions(client,request, runtime)
+	_body, _err := ModifyInstanceFeaturesWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -27068,7 +27851,7 @@ func ModifyInstanceFeatures(client *Client, request *ModifyInstanceFeaturesReque
 
 // Summary:
 //
-// Disables plan-related configurations with one click when changing the plan for a site.
+// Disables plan-related configurations when a site changes its plan.
 //
 // @param request - ModifySiteFeaturesRequest
 //
@@ -27120,7 +27903,7 @@ func ModifySiteFeaturesWithOptions(client *Client, request *ModifySiteFeaturesRe
 
 // Summary:
 //
-// Disables plan-related configurations with one click when changing the plan for a site.
+// Disables plan-related configurations when a site changes its plan.
 //
 // @param request - ModifySiteFeaturesRequest
 //
@@ -27128,7 +27911,7 @@ func ModifySiteFeaturesWithOptions(client *Client, request *ModifySiteFeaturesRe
 func ModifySiteFeatures(client *Client, request *ModifySiteFeaturesRequest) (_result *ModifySiteFeaturesResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &ModifySiteFeaturesResponse{}
-	_body, _err := ModifySiteFeaturesWithOptions(client,request, runtime)
+	_body, _err := ModifySiteFeaturesWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -27138,7 +27921,7 @@ func ModifySiteFeatures(client *Client, request *ModifySiteFeaturesRequest) (_re
 
 // Summary:
 //
-// Activates the edge container service.
+// Activates Edge Container Service.
 //
 // @param request - OpenEdgeContainerRequest
 //
@@ -27182,7 +27965,7 @@ func OpenEdgeContainerWithOptions(client *Client, request *OpenEdgeContainerRequ
 
 // Summary:
 //
-// Activates the edge container service.
+// Activates Edge Container Service.
 //
 // @param request - OpenEdgeContainerRequest
 //
@@ -27190,7 +27973,7 @@ func OpenEdgeContainerWithOptions(client *Client, request *OpenEdgeContainerRequ
 func OpenEdgeContainer(client *Client, request *OpenEdgeContainerRequest) (_result *OpenEdgeContainerResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &OpenEdgeContainerResponse{}
-	_body, _err := OpenEdgeContainerWithOptions(client,request, runtime)
+	_body, _err := OpenEdgeContainerWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -27252,7 +28035,7 @@ func OpenErServiceWithOptions(client *Client, request *OpenErServiceRequest, run
 func OpenErService(client *Client, request *OpenErServiceRequest) (_result *OpenErServiceResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &OpenErServiceResponse{}
-	_body, _err := OpenErServiceWithOptions(client,request, runtime)
+	_body, _err := OpenErServiceWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -27332,7 +28115,7 @@ func PreloadCachesWithOptions(client *Client, tmpReq *PreloadCachesRequest, runt
 func PreloadCaches(client *Client, request *PreloadCachesRequest) (_result *PreloadCachesResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &PreloadCachesResponse{}
-	_body, _err := PreloadCachesWithOptions(client,request, runtime)
+	_body, _err := PreloadCachesWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -27442,7 +28225,7 @@ func PublishEdgeContainerAppVersionWithOptions(client *Client, tmpReq *PublishEd
 func PublishEdgeContainerAppVersion(client *Client, request *PublishEdgeContainerAppVersionRequest) (_result *PublishEdgeContainerAppVersionResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &PublishEdgeContainerAppVersionResponse{}
-	_body, _err := PublishEdgeContainerAppVersionWithOptions(client,request, runtime)
+	_body, _err := PublishEdgeContainerAppVersionWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -27452,7 +28235,7 @@ func PublishEdgeContainerAppVersion(client *Client, request *PublishEdgeContaine
 
 // Summary:
 //
-// Publishes a specific version of Edge Routine code to a staging or production environment. When publishing to the production environment, you can perform a canary release to specific regions.
+// Publishes a specific version of Edge Routine code to a test or production environment. For production environments, you can perform a canary release to specific regions.
 //
 // @param request - PublishRoutineCodeVersionRequest
 //
@@ -27504,7 +28287,7 @@ func PublishRoutineCodeVersionWithOptions(client *Client, request *PublishRoutin
 
 // Summary:
 //
-// Publishes a specific version of Edge Routine code to a staging or production environment. When publishing to the production environment, you can perform a canary release to specific regions.
+// Publishes a specific version of Edge Routine code to a test or production environment. For production environments, you can perform a canary release to specific regions.
 //
 // @param request - PublishRoutineCodeVersionRequest
 //
@@ -27512,7 +28295,7 @@ func PublishRoutineCodeVersionWithOptions(client *Client, request *PublishRoutin
 func PublishRoutineCodeVersion(client *Client, request *PublishRoutineCodeVersionRequest) (_result *PublishRoutineCodeVersionResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &PublishRoutineCodeVersionResponse{}
-	_body, _err := PublishRoutineCodeVersionWithOptions(client,request, runtime)
+	_body, _err := PublishRoutineCodeVersionWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -27522,7 +28305,7 @@ func PublishRoutineCodeVersion(client *Client, request *PublishRoutineCodeVersio
 
 // Summary:
 //
-// Purchases a new bot instance.
+// Purchases a bot instance.
 //
 // @param request - PurchaseBotInstanceRequest
 //
@@ -27570,7 +28353,7 @@ func PurchaseBotInstanceWithOptions(client *Client, request *PurchaseBotInstance
 
 // Summary:
 //
-// Purchases a new bot instance.
+// Purchases a bot instance.
 //
 // @param request - PurchaseBotInstanceRequest
 //
@@ -27578,7 +28361,7 @@ func PurchaseBotInstanceWithOptions(client *Client, request *PurchaseBotInstance
 func PurchaseBotInstance(client *Client, request *PurchaseBotInstanceRequest) (_result *PurchaseBotInstanceResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &PurchaseBotInstanceResponse{}
-	_body, _err := PurchaseBotInstanceWithOptions(client,request, runtime)
+	_body, _err := PurchaseBotInstanceWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -27660,7 +28443,7 @@ func PurchaseCacheReserveWithOptions(client *Client, request *PurchaseCacheReser
 func PurchaseCacheReserve(client *Client, request *PurchaseCacheReserveRequest) (_result *PurchaseCacheReserveResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &PurchaseCacheReserveResponse{}
-	_body, _err := PurchaseCacheReserveWithOptions(client,request, runtime)
+	_body, _err := PurchaseCacheReserveWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -27670,7 +28453,7 @@ func PurchaseCacheReserve(client *Client, request *PurchaseCacheReserveRequest) 
 
 // Summary:
 //
-// Purchases a new Anti-DDoS Pro or Anti-DDoS Premium instance.
+// Purchases a DDoS instance.
 //
 // @param request - PurchaseDDoSInstanceRequest
 //
@@ -27726,7 +28509,7 @@ func PurchaseDDoSInstanceWithOptions(client *Client, request *PurchaseDDoSInstan
 
 // Summary:
 //
-// Purchases a new Anti-DDoS Pro or Anti-DDoS Premium instance.
+// Purchases a DDoS instance.
 //
 // @param request - PurchaseDDoSInstanceRequest
 //
@@ -27734,7 +28517,7 @@ func PurchaseDDoSInstanceWithOptions(client *Client, request *PurchaseDDoSInstan
 func PurchaseDDoSInstance(client *Client, request *PurchaseDDoSInstanceRequest) (_result *PurchaseDDoSInstanceResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &PurchaseDDoSInstanceResponse{}
-	_body, _err := PurchaseDDoSInstanceWithOptions(client,request, runtime)
+	_body, _err := PurchaseDDoSInstanceWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -27744,13 +28527,13 @@ func PurchaseDDoSInstance(client *Client, request *PurchaseDDoSInstanceRequest) 
 
 // Summary:
 //
-// Calls the PurchaseRatePlan operation to purchase a plan.
+// Purchases a plan.
 //
 // Description:
 //
-// 1. You can obtain the plan name and plan code by calling the DescribeRatePlanPrice operation.
+// 1. Obtain the plan name and plan code by calling the DescribeRatePlanPrice operation.
 //
-// 2. If the acceleration region is not set to overseas, the site must have a valid Internet Content Provider (ICP) filing.
+// 2. If the acceleration region is not overseas, the site must have a valid ICP filing.
 //
 // @param request - PurchaseRatePlanRequest
 //
@@ -27838,13 +28621,13 @@ func PurchaseRatePlanWithOptions(client *Client, request *PurchaseRatePlanReques
 
 // Summary:
 //
-// Calls the PurchaseRatePlan operation to purchase a plan.
+// Purchases a plan.
 //
 // Description:
 //
-// 1. You can obtain the plan name and plan code by calling the DescribeRatePlanPrice operation.
+// 1. Obtain the plan name and plan code by calling the DescribeRatePlanPrice operation.
 //
-// 2. If the acceleration region is not set to overseas, the site must have a valid Internet Content Provider (ICP) filing.
+// 2. If the acceleration region is not overseas, the site must have a valid ICP filing.
 //
 // @param request - PurchaseRatePlanRequest
 //
@@ -27852,7 +28635,69 @@ func PurchaseRatePlanWithOptions(client *Client, request *PurchaseRatePlanReques
 func PurchaseRatePlan(client *Client, request *PurchaseRatePlanRequest) (_result *PurchaseRatePlanResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &PurchaseRatePlanResponse{}
-	_body, _err := PurchaseRatePlanWithOptions(client,request, runtime)
+	_body, _err := PurchaseRatePlanWithOptions(client, request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Purchases a static IP instance.
+//
+// @param request - PurchaseStaticIPInstanceRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return PurchaseStaticIPInstanceResponse
+func PurchaseStaticIPInstanceWithOptions(client *Client, request *PurchaseStaticIPInstanceRequest, runtime *dara.RuntimeOptions) (_result *PurchaseStaticIPInstanceResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.SiteInstanceId) {
+		query["SiteInstanceId"] = request.SiteInstanceId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("PurchaseStaticIPInstance"),
+		Version:     dara.String("2024-09-10"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &PurchaseStaticIPInstanceResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Purchases a static IP instance.
+//
+// @param request - PurchaseStaticIPInstanceRequest
+//
+// @return PurchaseStaticIPInstanceResponse
+func PurchaseStaticIPInstance(client *Client, request *PurchaseStaticIPInstanceRequest) (_result *PurchaseStaticIPInstanceResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &PurchaseStaticIPInstanceResponse{}
+	_body, _err := PurchaseStaticIPInstanceWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -27936,7 +28781,7 @@ func PurgeCachesWithOptions(client *Client, tmpReq *PurgeCachesRequest, runtime 
 func PurgeCaches(client *Client, request *PurgeCachesRequest) (_result *PurgeCachesResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &PurgeCachesResponse{}
-	_body, _err := PurgeCachesWithOptions(client,request, runtime)
+	_body, _err := PurgeCachesWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -28020,7 +28865,7 @@ func PutKvWithOptions(client *Client, request *PutKvRequest, runtime *dara.Runti
 func PutKv(client *Client, request *PutKvRequest) (_result *PutKvResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &PutKvResponse{}
-	_body, _err := PutKvWithOptions(client,request, runtime)
+	_body, _err := PutKvWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -28242,7 +29087,7 @@ func PutKvWithHighCapacityWithOptions(client *Client, request *PutKvWithHighCapa
 func PutKvWithHighCapacity(client *Client, request *PutKvWithHighCapacityRequest) (_result *PutKvWithHighCapacityResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &PutKvWithHighCapacityResponse{}
-	_body, _err := PutKvWithHighCapacityWithOptions(client,request, runtime)
+	_body, _err := PutKvWithHighCapacityWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -28333,7 +29178,7 @@ func PutKvWithHighCapacityAdvance(client *Client, request *PutKvWithHighCapacity
 			ContentType: dara.String(""),
 		}
 		ossHeader = map[string]interface{}{
-			"host":                  dara.StringValue(openapiutil.GetEndpoint(authResponseBody["Endpoint"], dara.Bool(useAccelerate), client.EndpointType)),
+			"host":                  dara.StringValue(authResponseBody["Endpoint"]),
 			"OSSAccessKeyId":        dara.StringValue(authResponseBody["AccessKeyId"]),
 			"policy":                dara.StringValue(authResponseBody["EncodedPolicy"]),
 			"Signature":             dara.StringValue(authResponseBody["Signature"]),
@@ -28341,14 +29186,14 @@ func PutKvWithHighCapacityAdvance(client *Client, request *PutKvWithHighCapacity
 			"file":                  fileObj,
 			"success_action_status": "201",
 		}
-		_, _err = _postOSSObject(client,authResponseBody["Bucket"], ossHeader, runtime)
+		_, _err = _uploadOSSObject(client, authResponseBody["Bucket"], ossHeader, dara.Bool(useAccelerate), runtime)
 		if _err != nil {
 			return _result, _err
 		}
 		putKvWithHighCapacityReq.Url = dara.String("http://" + dara.StringValue(authResponseBody["Bucket"]) + "." + dara.StringValue(authResponseBody["Endpoint"]) + "/" + dara.StringValue(authResponseBody["ObjectKey"]))
 	}
 
-	putKvWithHighCapacityResp, _err := PutKvWithHighCapacityWithOptions(client,putKvWithHighCapacityReq, runtime)
+	putKvWithHighCapacityResp, _err := PutKvWithHighCapacityWithOptions(client, putKvWithHighCapacityReq, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -28359,7 +29204,7 @@ func PutKvWithHighCapacityAdvance(client *Client, request *PutKvWithHighCapacity
 
 // Summary:
 //
-// Retries a routine replication task.
+// Retries task replication.
 //
 // @param request - ReDoRoutineBuildRequest
 //
@@ -28403,7 +29248,7 @@ func ReDoRoutineBuildWithOptions(client *Client, request *ReDoRoutineBuildReques
 
 // Summary:
 //
-// Retries a routine replication task.
+// Retries task replication.
 //
 // @param request - ReDoRoutineBuildRequest
 //
@@ -28411,7 +29256,7 @@ func ReDoRoutineBuildWithOptions(client *Client, request *ReDoRoutineBuildReques
 func ReDoRoutineBuild(client *Client, request *ReDoRoutineBuildRequest) (_result *ReDoRoutineBuildResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &ReDoRoutineBuildResponse{}
-	_body, _err := ReDoRoutineBuildWithOptions(client,request, runtime)
+	_body, _err := ReDoRoutineBuildWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -28473,7 +29318,7 @@ func RebuildEdgeContainerAppStagingEnvWithOptions(client *Client, request *Rebui
 func RebuildEdgeContainerAppStagingEnv(client *Client, request *RebuildEdgeContainerAppStagingEnvRequest) (_result *RebuildEdgeContainerAppStagingEnvResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &RebuildEdgeContainerAppStagingEnvResponse{}
-	_body, _err := RebuildEdgeContainerAppStagingEnvWithOptions(client,request, runtime)
+	_body, _err := RebuildEdgeContainerAppStagingEnvWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -28483,7 +29328,7 @@ func RebuildEdgeContainerAppStagingEnv(client *Client, request *RebuildEdgeConta
 
 // Summary:
 //
-// Restores the status of a site that has been deactivated.
+// Restores a disabled site.
 //
 // @param request - RecoverSiteRequest
 //
@@ -28527,7 +29372,7 @@ func RecoverSiteWithOptions(client *Client, request *RecoverSiteRequest, runtime
 
 // Summary:
 //
-// Restores the status of a site that has been deactivated.
+// Restores a disabled site.
 //
 // @param request - RecoverSiteRequest
 //
@@ -28535,7 +29380,7 @@ func RecoverSiteWithOptions(client *Client, request *RecoverSiteRequest, runtime
 func RecoverSite(client *Client, request *RecoverSiteRequest) (_result *RecoverSiteResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &RecoverSiteResponse{}
-	_body, _err := RecoverSiteWithOptions(client,request, runtime)
+	_body, _err := RecoverSiteWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -28597,7 +29442,7 @@ func ReleaseInstanceWithOptions(client *Client, request *ReleaseInstanceRequest,
 func ReleaseInstance(client *Client, request *ReleaseInstanceRequest) (_result *ReleaseInstanceResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &ReleaseInstanceResponse{}
-	_body, _err := ReleaseInstanceWithOptions(client,request, runtime)
+	_body, _err := ReleaseInstanceWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -28659,7 +29504,7 @@ func ResetScheduledPreloadJobWithOptions(client *Client, request *ResetScheduled
 func ResetScheduledPreloadJob(client *Client, request *ResetScheduledPreloadJobRequest) (_result *ResetScheduledPreloadJobResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &ResetScheduledPreloadJobResponse{}
-	_body, _err := ResetScheduledPreloadJobWithOptions(client,request, runtime)
+	_body, _err := ResetScheduledPreloadJobWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -28717,7 +29562,7 @@ func RevokeClientCertificateWithOptions(client *Client, request *RevokeClientCer
 func RevokeClientCertificate(client *Client, request *RevokeClientCertificateRequest) (_result *RevokeClientCertificateResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &RevokeClientCertificateResponse{}
-	_body, _err := RevokeClientCertificateWithOptions(client,request, runtime)
+	_body, _err := RevokeClientCertificateWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -28797,7 +29642,7 @@ func RollbackEdgeContainerAppVersionWithOptions(client *Client, request *Rollbac
 func RollbackEdgeContainerAppVersion(client *Client, request *RollbackEdgeContainerAppVersionRequest) (_result *RollbackEdgeContainerAppVersionResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &RollbackEdgeContainerAppVersionResponse{}
-	_body, _err := RollbackEdgeContainerAppVersionWithOptions(client,request, runtime)
+	_body, _err := RollbackEdgeContainerAppVersionWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -28808,6 +29653,12 @@ func RollbackEdgeContainerAppVersion(client *Client, request *RollbackEdgeContai
 // Summary:
 //
 // Rolls back the deployment version of an environment.
+//
+// Description:
+//
+// 回滚环境的部署版本。
+//
+// 调用前环境需存在可回滚的历史版本，不存在时接口返回 SiteVersion.NotExist；可先通过 ListVersions 查询站点版本，并通过 UpdateEnvironmentVersion 为环境分配版本后再回滚。
 //
 // @param request - RollbackEnvironmentVersionRequest
 //
@@ -28857,13 +29708,19 @@ func RollbackEnvironmentVersionWithOptions(client *Client, request *RollbackEnvi
 //
 // Rolls back the deployment version of an environment.
 //
+// Description:
+//
+// 回滚环境的部署版本。
+//
+// 调用前环境需存在可回滚的历史版本，不存在时接口返回 SiteVersion.NotExist；可先通过 ListVersions 查询站点版本，并通过 UpdateEnvironmentVersion 为环境分配版本后再回滚。
+//
 // @param request - RollbackEnvironmentVersionRequest
 //
 // @return RollbackEnvironmentVersionResponse
 func RollbackEnvironmentVersion(client *Client, request *RollbackEnvironmentVersionRequest) (_result *RollbackEnvironmentVersionResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &RollbackEnvironmentVersionResponse{}
-	_body, _err := RollbackEnvironmentVersionWithOptions(client,request, runtime)
+	_body, _err := RollbackEnvironmentVersionWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -28941,7 +29798,7 @@ func SetAutomaticFrequencyControlConfigWithOptions(client *Client, request *SetA
 func SetAutomaticFrequencyControlConfig(client *Client, request *SetAutomaticFrequencyControlConfigRequest) (_result *SetAutomaticFrequencyControlConfigResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &SetAutomaticFrequencyControlConfigResponse{}
-	_body, _err := SetAutomaticFrequencyControlConfigWithOptions(client,request, runtime)
+	_body, _err := SetAutomaticFrequencyControlConfigWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -29041,7 +29898,7 @@ func SetCertificateWithOptions(client *Client, request *SetCertificateRequest, r
 func SetCertificate(client *Client, request *SetCertificateRequest) (_result *SetCertificateResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &SetCertificateResponse{}
-	_body, _err := SetCertificateWithOptions(client,request, runtime)
+	_body, _err := SetCertificateWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -29051,7 +29908,7 @@ func SetCertificate(client *Client, request *SetCertificateRequest) (_result *Se
 
 // Summary:
 //
-// Binds hostnames to a specified client CA certificate. If you do not specify a certificate, the hostnames are bound to the ESA CA certificate.
+// Binds a domain name to a specified client CA certificate. If no certificate is specified, the domain name is bound to the ESA CA certificate.
 //
 // @param tmpReq - SetClientCaCertificateHostnamesRequest
 //
@@ -29111,7 +29968,7 @@ func SetClientCaCertificateHostnamesWithOptions(client *Client, tmpReq *SetClien
 
 // Summary:
 //
-// Binds hostnames to a specified client CA certificate. If you do not specify a certificate, the hostnames are bound to the ESA CA certificate.
+// Binds a domain name to a specified client CA certificate. If no certificate is specified, the domain name is bound to the ESA CA certificate.
 //
 // @param request - SetClientCaCertificateHostnamesRequest
 //
@@ -29119,7 +29976,7 @@ func SetClientCaCertificateHostnamesWithOptions(client *Client, tmpReq *SetClien
 func SetClientCaCertificateHostnames(client *Client, request *SetClientCaCertificateHostnamesRequest) (_result *SetClientCaCertificateHostnamesResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &SetClientCaCertificateHostnamesResponse{}
-	_body, _err := SetClientCaCertificateHostnamesWithOptions(client,request, runtime)
+	_body, _err := SetClientCaCertificateHostnamesWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -29197,7 +30054,7 @@ func SetClientCertificateHostnamesWithOptions(client *Client, tmpReq *SetClientC
 func SetClientCertificateHostnames(client *Client, request *SetClientCertificateHostnamesRequest) (_result *SetClientCertificateHostnamesResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &SetClientCertificateHostnamesResponse{}
-	_body, _err := SetClientCertificateHostnamesWithOptions(client,request, runtime)
+	_body, _err := SetClientCertificateHostnamesWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -29263,7 +30120,7 @@ func SetDdosMaxBurstGbpsWithOptions(client *Client, request *SetDdosMaxBurstGbps
 func SetDdosMaxBurstGbps(client *Client, request *SetDdosMaxBurstGbpsRequest) (_result *SetDdosMaxBurstGbpsResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &SetDdosMaxBurstGbpsResponse{}
-	_body, _err := SetDdosMaxBurstGbpsWithOptions(client,request, runtime)
+	_body, _err := SetDdosMaxBurstGbpsWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -29274,6 +30131,12 @@ func SetDdosMaxBurstGbps(client *Client, request *SetDdosMaxBurstGbpsRequest) (_
 // Summary:
 //
 // Configures HTTP DDoS deep learning and protection settings.
+//
+// Description:
+//
+// 该接口用于设置HTTP DDoS深度学习和防护配置信息。
+//
+// 调用前需确认站点所属套餐为企业版且已通过 DDoS 版本校验，否则接口返回 403 SiteIdDDoSVersionCheckFailed（站点对应 DDoS 版本检查失败）或 400 ErrSiteIdNoteEnterprise（当前站点非企业版套餐，无法使用该功能，请升级站点为企业版套餐）。
 //
 // @param request - SetHttpDDoSAttackIntelligentProtectionRequest
 //
@@ -29327,13 +30190,19 @@ func SetHttpDDoSAttackIntelligentProtectionWithOptions(client *Client, request *
 //
 // Configures HTTP DDoS deep learning and protection settings.
 //
+// Description:
+//
+// 该接口用于设置HTTP DDoS深度学习和防护配置信息。
+//
+// 调用前需确认站点所属套餐为企业版且已通过 DDoS 版本校验，否则接口返回 403 SiteIdDDoSVersionCheckFailed（站点对应 DDoS 版本检查失败）或 400 ErrSiteIdNoteEnterprise（当前站点非企业版套餐，无法使用该功能，请升级站点为企业版套餐）。
+//
 // @param request - SetHttpDDoSAttackIntelligentProtectionRequest
 //
 // @return SetHttpDDoSAttackIntelligentProtectionResponse
 func SetHttpDDoSAttackIntelligentProtection(client *Client, request *SetHttpDDoSAttackIntelligentProtectionRequest) (_result *SetHttpDDoSAttackIntelligentProtectionResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &SetHttpDDoSAttackIntelligentProtectionResponse{}
-	_body, _err := SetHttpDDoSAttackIntelligentProtectionWithOptions(client,request, runtime)
+	_body, _err := SetHttpDDoSAttackIntelligentProtectionWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -29399,7 +30268,7 @@ func SetHttpDDoSAttackProtectionWithOptions(client *Client, request *SetHttpDDoS
 func SetHttpDDoSAttackProtection(client *Client, request *SetHttpDDoSAttackProtectionRequest) (_result *SetHttpDDoSAttackProtectionResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &SetHttpDDoSAttackProtectionResponse{}
-	_body, _err := SetHttpDDoSAttackProtectionWithOptions(client,request, runtime)
+	_body, _err := SetHttpDDoSAttackProtectionWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -29469,7 +30338,7 @@ func SetHttpDDoSAttackRuleActionWithOptions(client *Client, request *SetHttpDDoS
 func SetHttpDDoSAttackRuleAction(client *Client, request *SetHttpDDoSAttackRuleActionRequest) (_result *SetHttpDDoSAttackRuleActionResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &SetHttpDDoSAttackRuleActionResponse{}
-	_body, _err := SetHttpDDoSAttackRuleActionWithOptions(client,request, runtime)
+	_body, _err := SetHttpDDoSAttackRuleActionWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -29479,7 +30348,11 @@ func SetHttpDDoSAttackRuleAction(client *Client, request *SetHttpDDoSAttackRuleA
 
 // Summary:
 //
-// Configures the settings for the protection status of specified rules for HTTP DDoS attack prevention.
+// Updates the Settings for the protection status of specified rules for HTTP DDoS attack prevention.
+//
+// Description:
+//
+// Updates the Settings for the protection status of specified rules for HTTP DDoS attack prevention. Before you invoke this operation, confirm that the site uses the Enterprise Edition plan and has passed the DDoS version check. Otherwise, the API returns the 403 SiteIdDDoSVersionCheckFailed error (DDoS version check failed for the site) or the 400 ErrSiteIdNoteEnterprise error (the site does not use the Enterprise Edition plan and cannot use this feature. Upgrade the site to the Enterprise Edition plan).
 //
 // @param request - SetHttpDDoSAttackRuleStatusRequest
 //
@@ -29531,7 +30404,11 @@ func SetHttpDDoSAttackRuleStatusWithOptions(client *Client, request *SetHttpDDoS
 
 // Summary:
 //
-// Configures the settings for the protection status of specified rules for HTTP DDoS attack prevention.
+// Updates the Settings for the protection status of specified rules for HTTP DDoS attack prevention.
+//
+// Description:
+//
+// Updates the Settings for the protection status of specified rules for HTTP DDoS attack prevention. Before you invoke this operation, confirm that the site uses the Enterprise Edition plan and has passed the DDoS version check. Otherwise, the API returns the 403 SiteIdDDoSVersionCheckFailed error (DDoS version check failed for the site) or the 400 ErrSiteIdNoteEnterprise error (the site does not use the Enterprise Edition plan and cannot use this feature. Upgrade the site to the Enterprise Edition plan).
 //
 // @param request - SetHttpDDoSAttackRuleStatusRequest
 //
@@ -29539,7 +30416,7 @@ func SetHttpDDoSAttackRuleStatusWithOptions(client *Client, request *SetHttpDDoS
 func SetHttpDDoSAttackRuleStatus(client *Client, request *SetHttpDDoSAttackRuleStatusRequest) (_result *SetHttpDDoSAttackRuleStatusResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &SetHttpDDoSAttackRuleStatusResponse{}
-	_body, _err := SetHttpDDoSAttackRuleStatusWithOptions(client,request, runtime)
+	_body, _err := SetHttpDDoSAttackRuleStatusWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -29635,7 +30512,7 @@ func SetKeylessServerWithOptions(client *Client, request *SetKeylessServerReques
 func SetKeylessServer(client *Client, request *SetKeylessServerRequest) (_result *SetKeylessServerResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &SetKeylessServerResponse{}
-	_body, _err := SetKeylessServerWithOptions(client,request, runtime)
+	_body, _err := SetKeylessServerWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -29711,7 +30588,7 @@ func SetOriginClientCertificateHostnamesWithOptions(client *Client, tmpReq *SetO
 func SetOriginClientCertificateHostnames(client *Client, request *SetOriginClientCertificateHostnamesRequest) (_result *SetOriginClientCertificateHostnamesResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &SetOriginClientCertificateHostnamesResponse{}
-	_body, _err := SetOriginClientCertificateHostnamesWithOptions(client,request, runtime)
+	_body, _err := SetOriginClientCertificateHostnamesWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -29815,7 +30692,7 @@ func SetRoutineEnvironmentVariablesWithOptions(client *Client, tmpReq *SetRoutin
 func SetRoutineEnvironmentVariables(client *Client, request *SetRoutineEnvironmentVariablesRequest) (_result *SetRoutineEnvironmentVariablesResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &SetRoutineEnvironmentVariablesResponse{}
-	_body, _err := SetRoutineEnvironmentVariablesWithOptions(client,request, runtime)
+	_body, _err := SetRoutineEnvironmentVariablesWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -29877,7 +30754,7 @@ func StartScheduledPreloadExecutionWithOptions(client *Client, request *StartSch
 func StartScheduledPreloadExecution(client *Client, request *StartScheduledPreloadExecutionRequest) (_result *StartScheduledPreloadExecutionResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &StartScheduledPreloadExecutionResponse{}
-	_body, _err := StartScheduledPreloadExecutionWithOptions(client,request, runtime)
+	_body, _err := StartScheduledPreloadExecutionWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -29939,7 +30816,7 @@ func StopRoutineBuildWithOptions(client *Client, request *StopRoutineBuildReques
 func StopRoutineBuild(client *Client, request *StopRoutineBuildRequest) (_result *StopRoutineBuildResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &StopRoutineBuildResponse{}
-	_body, _err := StopRoutineBuildWithOptions(client,request, runtime)
+	_body, _err := StopRoutineBuildWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -30005,7 +30882,7 @@ func StopScheduledPreloadExecutionWithOptions(client *Client, request *StopSched
 func StopScheduledPreloadExecution(client *Client, request *StopScheduledPreloadExecutionRequest) (_result *StopScheduledPreloadExecutionResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &StopScheduledPreloadExecutionResponse{}
-	_body, _err := StopScheduledPreloadExecutionWithOptions(client,request, runtime)
+	_body, _err := StopScheduledPreloadExecutionWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -30067,7 +30944,7 @@ func StopSiteWithOptions(client *Client, request *StopSiteRequest, runtime *dara
 func StopSite(client *Client, request *StopSiteRequest) (_result *StopSiteResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &StopSiteResponse{}
-	_body, _err := StopSiteWithOptions(client,request, runtime)
+	_body, _err := StopSiteWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -30077,7 +30954,7 @@ func StopSite(client *Client, request *StopSiteRequest) (_result *StopSiteRespon
 
 // Summary:
 //
-// Starts a cache purge or prefetch task after the file is uploaded successfully.
+// Starts a refresh or prefetch task after the refresh or prefetch file is successfully uploaded.
 //
 // @param request - SubmitUploadTaskRequest
 //
@@ -30117,7 +30994,7 @@ func SubmitUploadTaskWithOptions(client *Client, request *SubmitUploadTaskReques
 
 // Summary:
 //
-// Starts a cache purge or prefetch task after the file is uploaded successfully.
+// Starts a refresh or prefetch task after the refresh or prefetch file is successfully uploaded.
 //
 // @param request - SubmitUploadTaskRequest
 //
@@ -30125,7 +31002,7 @@ func SubmitUploadTaskWithOptions(client *Client, request *SubmitUploadTaskReques
 func SubmitUploadTask(client *Client, request *SubmitUploadTaskRequest) (_result *SubmitUploadTaskResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &SubmitUploadTaskResponse{}
-	_body, _err := SubmitUploadTaskWithOptions(client,request, runtime)
+	_body, _err := SubmitUploadTaskWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -30207,7 +31084,7 @@ func TagResourcesWithOptions(client *Client, request *TagResourcesRequest, runti
 func TagResources(client *Client, request *TagResourcesRequest) (_result *TagResourcesResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &TagResourcesResponse{}
-	_body, _err := TagResourcesWithOptions(client,request, runtime)
+	_body, _err := TagResourcesWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -30217,11 +31094,11 @@ func TagResources(client *Client, request *TagResourcesRequest) (_result *TagRes
 
 // Summary:
 //
-// Performs Tracing Analysis. You can use this operation to construct and initiate an impersonation HTTP/HTTPS request to the ESA platform, displaying the site configuration matching and effective settings on the ESA platform for the request.
+// Performs Tracing Analysis. You can use this operation to construct and perform impersonation of an HTTP or HTTPS request to the Edge Security Acceleration (ESA) platform to display the matched and effective configurations for the requested site.
 //
 // Description:
 //
-//	Notice: Before you use this operation, make sure that the site is connected to the ESA platform and enabled.
+// <notice>Make sure that the site is connected to and enabled on the ESA platform before you call this operation.</notice>
 //
 // @param tmpReq - TraceSiteRequest
 //
@@ -30307,11 +31184,11 @@ func TraceSiteWithOptions(client *Client, tmpReq *TraceSiteRequest, runtime *dar
 
 // Summary:
 //
-// Performs Tracing Analysis. You can use this operation to construct and initiate an impersonation HTTP/HTTPS request to the ESA platform, displaying the site configuration matching and effective settings on the ESA platform for the request.
+// Performs Tracing Analysis. You can use this operation to construct and perform impersonation of an HTTP or HTTPS request to the Edge Security Acceleration (ESA) platform to display the matched and effective configurations for the requested site.
 //
 // Description:
 //
-//	Notice: Before you use this operation, make sure that the site is connected to the ESA platform and enabled.
+// <notice>Make sure that the site is connected to and enabled on the ESA platform before you call this operation.</notice>
 //
 // @param request - TraceSiteRequest
 //
@@ -30319,7 +31196,7 @@ func TraceSiteWithOptions(client *Client, tmpReq *TraceSiteRequest, runtime *dar
 func TraceSite(client *Client, request *TraceSiteRequest) (_result *TraceSiteResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &TraceSiteResponse{}
-	_body, _err := TraceSiteWithOptions(client,request, runtime)
+	_body, _err := TraceSiteWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -30401,7 +31278,7 @@ func UntagResourcesWithOptions(client *Client, request *UntagResourcesRequest, r
 func UntagResources(client *Client, request *UntagResourcesRequest) (_result *UntagResourcesResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &UntagResourcesResponse{}
-	_body, _err := UntagResourcesWithOptions(client,request, runtime)
+	_body, _err := UntagResourcesWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -30467,7 +31344,7 @@ func UpdateBotSpecWithOptions(client *Client, request *UpdateBotSpecRequest, run
 func UpdateBotSpec(client *Client, request *UpdateBotSpecRequest) (_result *UpdateBotSpecResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &UpdateBotSpecResponse{}
-	_body, _err := UpdateBotSpecWithOptions(client,request, runtime)
+	_body, _err := UpdateBotSpecWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -30477,7 +31354,7 @@ func UpdateBotSpec(client *Client, request *UpdateBotSpecRequest) (_result *Upda
 
 // Summary:
 //
-// Modifies the cache reserve configuration of a site.
+// Modifies the cache reserve configuration for a site.
 //
 // @param request - UpdateCacheReserveRequest
 //
@@ -30529,7 +31406,7 @@ func UpdateCacheReserveWithOptions(client *Client, request *UpdateCacheReserveRe
 
 // Summary:
 //
-// Modifies the cache reserve configuration of a site.
+// Modifies the cache reserve configuration for a site.
 //
 // @param request - UpdateCacheReserveRequest
 //
@@ -30537,7 +31414,7 @@ func UpdateCacheReserveWithOptions(client *Client, request *UpdateCacheReserveRe
 func UpdateCacheReserve(client *Client, request *UpdateCacheReserveRequest) (_result *UpdateCacheReserveResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &UpdateCacheReserveResponse{}
-	_body, _err := UpdateCacheReserveWithOptions(client,request, runtime)
+	_body, _err := UpdateCacheReserveWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -30611,7 +31488,7 @@ func UpdateCacheReserveSpecWithOptions(client *Client, request *UpdateCacheReser
 func UpdateCacheReserveSpec(client *Client, request *UpdateCacheReserveSpecRequest) (_result *UpdateCacheReserveSpecResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &UpdateCacheReserveSpecResponse{}
-	_body, _err := UpdateCacheReserveSpecWithOptions(client,request, runtime)
+	_body, _err := UpdateCacheReserveSpecWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -30785,7 +31662,7 @@ func UpdateCacheRuleWithOptions(client *Client, request *UpdateCacheRuleRequest,
 func UpdateCacheRule(client *Client, request *UpdateCacheRuleRequest) (_result *UpdateCacheRuleResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &UpdateCacheRuleResponse{}
-	_body, _err := UpdateCacheRuleWithOptions(client,request, runtime)
+	_body, _err := UpdateCacheRuleWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -30859,7 +31736,7 @@ func UpdateCacheTagWithOptions(client *Client, request *UpdateCacheTagRequest, r
 func UpdateCacheTag(client *Client, request *UpdateCacheTagRequest) (_result *UpdateCacheTagResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &UpdateCacheTagResponse{}
-	_body, _err := UpdateCacheTagWithOptions(client,request, runtime)
+	_body, _err := UpdateCacheTagWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -30925,7 +31802,7 @@ func UpdateCnameFlatteningWithOptions(client *Client, request *UpdateCnameFlatte
 func UpdateCnameFlattening(client *Client, request *UpdateCnameFlatteningRequest) (_result *UpdateCnameFlatteningResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &UpdateCnameFlatteningResponse{}
-	_body, _err := UpdateCnameFlatteningWithOptions(client,request, runtime)
+	_body, _err := UpdateCnameFlatteningWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -31019,7 +31896,7 @@ func UpdateCompressionRuleWithOptions(client *Client, request *UpdateCompression
 func UpdateCompressionRule(client *Client, request *UpdateCompressionRuleRequest) (_result *UpdateCompressionRuleResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &UpdateCompressionRuleResponse{}
-	_body, _err := UpdateCompressionRuleWithOptions(client,request, runtime)
+	_body, _err := UpdateCompressionRuleWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -31033,7 +31910,7 @@ func UpdateCompressionRule(client *Client, request *UpdateCompressionRuleRequest
 //
 // Description:
 //
-// You can only modify the priority of a rule configuration. You cannot modify global configurations.
+// You can only modify the priority of a rule configuration, not global configurations.
 //
 // @param request - UpdateConfigSequenceRequest
 //
@@ -31089,7 +31966,7 @@ func UpdateConfigSequenceWithOptions(client *Client, request *UpdateConfigSequen
 //
 // Description:
 //
-// You can only modify the priority of a rule configuration. You cannot modify global configurations.
+// You can only modify the priority of a rule configuration, not global configurations.
 //
 // @param request - UpdateConfigSequenceRequest
 //
@@ -31097,7 +31974,7 @@ func UpdateConfigSequenceWithOptions(client *Client, request *UpdateConfigSequen
 func UpdateConfigSequence(client *Client, request *UpdateConfigSequenceRequest) (_result *UpdateConfigSequenceResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &UpdateConfigSequenceResponse{}
-	_body, _err := UpdateConfigSequenceWithOptions(client,request, runtime)
+	_body, _err := UpdateConfigSequenceWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -31171,7 +32048,7 @@ func UpdateCrossBorderOptimizationWithOptions(client *Client, request *UpdateCro
 func UpdateCrossBorderOptimization(client *Client, request *UpdateCrossBorderOptimizationRequest) (_result *UpdateCrossBorderOptimizationResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &UpdateCrossBorderOptimizationResponse{}
-	_body, _err := UpdateCrossBorderOptimizationWithOptions(client,request, runtime)
+	_body, _err := UpdateCrossBorderOptimizationWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -31261,7 +32138,7 @@ func UpdateCustomHostnameWithOptions(client *Client, request *UpdateCustomHostna
 func UpdateCustomHostname(client *Client, request *UpdateCustomHostnameRequest) (_result *UpdateCustomHostnameResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &UpdateCustomHostnameResponse{}
-	_body, _err := UpdateCustomHostnameWithOptions(client,request, runtime)
+	_body, _err := UpdateCustomHostnameWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -31351,7 +32228,7 @@ func UpdateCustomResponseCodeRuleWithOptions(client *Client, request *UpdateCust
 func UpdateCustomResponseCodeRule(client *Client, request *UpdateCustomResponseCodeRuleRequest) (_result *UpdateCustomResponseCodeRuleResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &UpdateCustomResponseCodeRuleResponse{}
-	_body, _err := UpdateCustomResponseCodeRuleWithOptions(client,request, runtime)
+	_body, _err := UpdateCustomResponseCodeRuleWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -31437,7 +32314,7 @@ func UpdateCustomScenePolicyWithOptions(client *Client, request *UpdateCustomSce
 func UpdateCustomScenePolicy(client *Client, request *UpdateCustomScenePolicyRequest) (_result *UpdateCustomScenePolicyResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &UpdateCustomScenePolicyResponse{}
-	_body, _err := UpdateCustomScenePolicyWithOptions(client,request, runtime)
+	_body, _err := UpdateCustomScenePolicyWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -31451,15 +32328,15 @@ func UpdateCustomScenePolicy(client *Client, request *UpdateCustomScenePolicyReq
 //
 // Description:
 //
-// - Call `PurchaseDDoSInstance` to purchase a DDoS instance. A newly purchased DDoS instance can only be associated with a pay-as-you-go plan instance.
+// - Use `PurchaseDDoSInstance` to purchase a DDoS instance. Newly purchased DDoS instances can only be associated with pay-as-you-go plan instances.
 //
-// - Call `ListDDoSInstances` to query the list of DDoS instances.
+// - Use `ListDDoSInstances` to query the list of DDoS instances.
 //
-// - Specification changes are not allowed within 31 days of purchase.
+// - You cannot modify the specifications within 31 days of the initial purchase.
 //
-// - You can change specifications once per calendar month (from the 1st to the 31st of each month).
+// - You can modify the specifications once per calendar month (from the 1st to the 31st).
 //
-// - After a successful specification change, billing starts immediately on the same day based on the new instance specifications.
+// - After the specifications are modified, billing is based on the new instance specifications starting from the same day.
 //
 // @param request - UpdateDDoSSpecRequest
 //
@@ -31519,15 +32396,15 @@ func UpdateDDoSSpecWithOptions(client *Client, request *UpdateDDoSSpecRequest, r
 //
 // Description:
 //
-// - Call `PurchaseDDoSInstance` to purchase a DDoS instance. A newly purchased DDoS instance can only be associated with a pay-as-you-go plan instance.
+// - Use `PurchaseDDoSInstance` to purchase a DDoS instance. Newly purchased DDoS instances can only be associated with pay-as-you-go plan instances.
 //
-// - Call `ListDDoSInstances` to query the list of DDoS instances.
+// - Use `ListDDoSInstances` to query the list of DDoS instances.
 //
-// - Specification changes are not allowed within 31 days of purchase.
+// - You cannot modify the specifications within 31 days of the initial purchase.
 //
-// - You can change specifications once per calendar month (from the 1st to the 31st of each month).
+// - You can modify the specifications once per calendar month (from the 1st to the 31st).
 //
-// - After a successful specification change, billing starts immediately on the same day based on the new instance specifications.
+// - After the specifications are modified, billing is based on the new instance specifications starting from the same day.
 //
 // @param request - UpdateDDoSSpecRequest
 //
@@ -31535,7 +32412,7 @@ func UpdateDDoSSpecWithOptions(client *Client, request *UpdateDDoSSpecRequest, r
 func UpdateDDoSSpec(client *Client, request *UpdateDDoSSpecRequest) (_result *UpdateDDoSSpecResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &UpdateDDoSSpecResponse{}
-	_body, _err := UpdateDDoSSpecWithOptions(client,request, runtime)
+	_body, _err := UpdateDDoSSpecWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -31601,7 +32478,7 @@ func UpdateDevelopmentModeWithOptions(client *Client, request *UpdateDevelopment
 func UpdateDevelopmentMode(client *Client, request *UpdateDevelopmentModeRequest) (_result *UpdateDevelopmentModeResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &UpdateDevelopmentModeResponse{}
-	_body, _err := UpdateDevelopmentModeWithOptions(client,request, runtime)
+	_body, _err := UpdateDevelopmentModeWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -31671,7 +32548,7 @@ func UpdateEdgeContainerAppLogRiverWithOptions(client *Client, request *UpdateEd
 func UpdateEdgeContainerAppLogRiver(client *Client, request *UpdateEdgeContainerAppLogRiverRequest) (_result *UpdateEdgeContainerAppLogRiverResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &UpdateEdgeContainerAppLogRiverResponse{}
-	_body, _err := UpdateEdgeContainerAppLogRiverWithOptions(client,request, runtime)
+	_body, _err := UpdateEdgeContainerAppLogRiverWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -31755,7 +32632,7 @@ func UpdateEdgeContainerAppResourceReserveWithOptions(client *Client, tmpReq *Up
 func UpdateEdgeContainerAppResourceReserve(client *Client, request *UpdateEdgeContainerAppResourceReserveRequest) (_result *UpdateEdgeContainerAppResourceReserveResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &UpdateEdgeContainerAppResourceReserveResponse{}
-	_body, _err := UpdateEdgeContainerAppResourceReserveWithOptions(client,request, runtime)
+	_body, _err := UpdateEdgeContainerAppResourceReserveWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -31837,7 +32714,7 @@ func UpdateEnvironmentWithOptions(client *Client, request *UpdateEnvironmentRequ
 func UpdateEnvironment(client *Client, request *UpdateEnvironmentRequest) (_result *UpdateEnvironmentResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &UpdateEnvironmentResponse{}
-	_body, _err := UpdateEnvironmentWithOptions(client,request, runtime)
+	_body, _err := UpdateEnvironmentWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -31847,7 +32724,7 @@ func UpdateEnvironment(client *Client, request *UpdateEnvironmentRequest) (_resu
 
 // Summary:
 //
-// Modifies the deployment version of an environment.
+// Updates the deployment version of an environment.
 //
 // @param request - UpdateEnvironmentVersionRequest
 //
@@ -31899,7 +32776,7 @@ func UpdateEnvironmentVersionWithOptions(client *Client, request *UpdateEnvironm
 
 // Summary:
 //
-// Modifies the deployment version of an environment.
+// Updates the deployment version of an environment.
 //
 // @param request - UpdateEnvironmentVersionRequest
 //
@@ -31907,7 +32784,7 @@ func UpdateEnvironmentVersionWithOptions(client *Client, request *UpdateEnvironm
 func UpdateEnvironmentVersion(client *Client, request *UpdateEnvironmentVersionRequest) (_result *UpdateEnvironmentVersionResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &UpdateEnvironmentVersionResponse{}
-	_body, _err := UpdateEnvironmentVersionWithOptions(client,request, runtime)
+	_body, _err := UpdateEnvironmentVersionWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -31999,7 +32876,7 @@ func UpdateErrorPagesRedirectRuleWithOptions(client *Client, tmpReq *UpdateError
 func UpdateErrorPagesRedirectRule(client *Client, request *UpdateErrorPagesRedirectRuleRequest) (_result *UpdateErrorPagesRedirectRuleResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &UpdateErrorPagesRedirectRuleResponse{}
-	_body, _err := UpdateErrorPagesRedirectRuleWithOptions(client,request, runtime)
+	_body, _err := UpdateErrorPagesRedirectRuleWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -32091,7 +32968,7 @@ func UpdateHttpIncomingRequestHeaderModificationRuleWithOptions(client *Client, 
 func UpdateHttpIncomingRequestHeaderModificationRule(client *Client, request *UpdateHttpIncomingRequestHeaderModificationRuleRequest) (_result *UpdateHttpIncomingRequestHeaderModificationRuleResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &UpdateHttpIncomingRequestHeaderModificationRuleResponse{}
-	_body, _err := UpdateHttpIncomingRequestHeaderModificationRuleWithOptions(client,request, runtime)
+	_body, _err := UpdateHttpIncomingRequestHeaderModificationRuleWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -32183,7 +33060,7 @@ func UpdateHttpIncomingResponseHeaderModificationRuleWithOptions(client *Client,
 func UpdateHttpIncomingResponseHeaderModificationRule(client *Client, request *UpdateHttpIncomingResponseHeaderModificationRuleRequest) (_result *UpdateHttpIncomingResponseHeaderModificationRuleResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &UpdateHttpIncomingResponseHeaderModificationRuleResponse{}
-	_body, _err := UpdateHttpIncomingResponseHeaderModificationRuleWithOptions(client,request, runtime)
+	_body, _err := UpdateHttpIncomingResponseHeaderModificationRuleWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -32275,7 +33152,7 @@ func UpdateHttpRequestHeaderModificationRuleWithOptions(client *Client, tmpReq *
 func UpdateHttpRequestHeaderModificationRule(client *Client, request *UpdateHttpRequestHeaderModificationRuleRequest) (_result *UpdateHttpRequestHeaderModificationRuleResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &UpdateHttpRequestHeaderModificationRuleResponse{}
-	_body, _err := UpdateHttpRequestHeaderModificationRuleWithOptions(client,request, runtime)
+	_body, _err := UpdateHttpRequestHeaderModificationRuleWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -32367,7 +33244,7 @@ func UpdateHttpResponseHeaderModificationRuleWithOptions(client *Client, tmpReq 
 func UpdateHttpResponseHeaderModificationRule(client *Client, request *UpdateHttpResponseHeaderModificationRuleRequest) (_result *UpdateHttpResponseHeaderModificationRuleResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &UpdateHttpResponseHeaderModificationRuleResponse{}
-	_body, _err := UpdateHttpResponseHeaderModificationRuleWithOptions(client,request, runtime)
+	_body, _err := UpdateHttpResponseHeaderModificationRuleWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -32501,7 +33378,7 @@ func UpdateHttpsApplicationConfigurationWithOptions(client *Client, request *Upd
 func UpdateHttpsApplicationConfiguration(client *Client, request *UpdateHttpsApplicationConfigurationRequest) (_result *UpdateHttpsApplicationConfigurationResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &UpdateHttpsApplicationConfigurationResponse{}
-	_body, _err := UpdateHttpsApplicationConfigurationWithOptions(client,request, runtime)
+	_body, _err := UpdateHttpsApplicationConfigurationWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -32623,7 +33500,7 @@ func UpdateHttpsBasicConfigurationWithOptions(client *Client, request *UpdateHtt
 func UpdateHttpsBasicConfiguration(client *Client, request *UpdateHttpsBasicConfigurationRequest) (_result *UpdateHttpsBasicConfigurationResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &UpdateHttpsBasicConfigurationResponse{}
-	_body, _err := UpdateHttpsBasicConfigurationWithOptions(client,request, runtime)
+	_body, _err := UpdateHttpsBasicConfigurationWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -32693,7 +33570,7 @@ func UpdateIPv6WithOptions(client *Client, request *UpdateIPv6Request, runtime *
 func UpdateIPv6(client *Client, request *UpdateIPv6Request) (_result *UpdateIPv6Response, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &UpdateIPv6Response{}
-	_body, _err := UpdateIPv6WithOptions(client,request, runtime)
+	_body, _err := UpdateIPv6WithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -32787,7 +33664,7 @@ func UpdateImageTransformWithOptions(client *Client, request *UpdateImageTransfo
 func UpdateImageTransform(client *Client, request *UpdateImageTransformRequest) (_result *UpdateImageTransformResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &UpdateImageTransformResponse{}
-	_body, _err := UpdateImageTransformWithOptions(client,request, runtime)
+	_body, _err := UpdateImageTransformWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -32867,7 +33744,7 @@ func UpdateListWithOptions(client *Client, tmpReq *UpdateListRequest, runtime *d
 func UpdateList(client *Client, request *UpdateListRequest) (_result *UpdateListResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &UpdateListResponse{}
-	_body, _err := UpdateListWithOptions(client,request, runtime)
+	_body, _err := UpdateListWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -32877,11 +33754,15 @@ func UpdateList(client *Client, request *UpdateListRequest) (_result *UpdateList
 
 // Summary:
 //
-// Modifies the information of an existing load balancing instance. The load balancing instance ID is required to identify the load balancing instance to be modified.
+// Modifies the information of an existing load balancer. The load balancer ID is required to specify which load balancer to modify.
 //
 // Description:
 //
-// This operation allows you to modify multiple configurations of a load balancing instance, including but not limited to the load balancing instance name, acceleration status, session persistence policy, and various advanced settings related to traffic routing.	Notice: Changes to certain parameters may affect the stability of existing services. Proceed with caution.
+// This API allows you to modify multiple configurations of a load balancer, including but not limited to the name of the load balancer, session persistence policy, and various advanced settings related to traffic routing.	Notice: Changes to certain parameters may affect the stability of existing services. Proceed with caution.
+//
+// If ListLoadBalancers returns an empty list, you must use CreateLoadBalancer to create a load balancer before using this API to modify its configurations.
+//
+// Only the Enterprise Edition plan supports the load balancer service. To use this service, contact Alibaba Cloud sales to apply for the Enterprise Edition plan.
 //
 // @param tmpReq - UpdateLoadBalancerRequest
 //
@@ -33003,11 +33884,15 @@ func UpdateLoadBalancerWithOptions(client *Client, tmpReq *UpdateLoadBalancerReq
 
 // Summary:
 //
-// Modifies the information of an existing load balancing instance. The load balancing instance ID is required to identify the load balancing instance to be modified.
+// Modifies the information of an existing load balancer. The load balancer ID is required to specify which load balancer to modify.
 //
 // Description:
 //
-// This operation allows you to modify multiple configurations of a load balancing instance, including but not limited to the load balancing instance name, acceleration status, session persistence policy, and various advanced settings related to traffic routing.	Notice: Changes to certain parameters may affect the stability of existing services. Proceed with caution.
+// This API allows you to modify multiple configurations of a load balancer, including but not limited to the name of the load balancer, session persistence policy, and various advanced settings related to traffic routing.	Notice: Changes to certain parameters may affect the stability of existing services. Proceed with caution.
+//
+// If ListLoadBalancers returns an empty list, you must use CreateLoadBalancer to create a load balancer before using this API to modify its configurations.
+//
+// Only the Enterprise Edition plan supports the load balancer service. To use this service, contact Alibaba Cloud sales to apply for the Enterprise Edition plan.
 //
 // @param request - UpdateLoadBalancerRequest
 //
@@ -33015,7 +33900,7 @@ func UpdateLoadBalancerWithOptions(client *Client, tmpReq *UpdateLoadBalancerReq
 func UpdateLoadBalancer(client *Client, request *UpdateLoadBalancerRequest) (_result *UpdateLoadBalancerResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &UpdateLoadBalancerResponse{}
-	_body, _err := UpdateLoadBalancerWithOptions(client,request, runtime)
+	_body, _err := UpdateLoadBalancerWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -33093,7 +33978,7 @@ func UpdateManagedTransformWithOptions(client *Client, request *UpdateManagedTra
 func UpdateManagedTransform(client *Client, request *UpdateManagedTransformRequest) (_result *UpdateManagedTransformResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &UpdateManagedTransformResponse{}
-	_body, _err := UpdateManagedTransformWithOptions(client,request, runtime)
+	_body, _err := UpdateManagedTransformWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -33195,7 +34080,7 @@ func UpdateNetworkOptimizationWithOptions(client *Client, request *UpdateNetwork
 func UpdateNetworkOptimization(client *Client, request *UpdateNetworkOptimizationRequest) (_result *UpdateNetworkOptimizationResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &UpdateNetworkOptimizationResponse{}
-	_body, _err := UpdateNetworkOptimizationWithOptions(client,request, runtime)
+	_body, _err := UpdateNetworkOptimizationWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -33205,7 +34090,11 @@ func UpdateNetworkOptimization(client *Client, request *UpdateNetworkOptimizatio
 
 // Summary:
 //
-// Modifies a single origin address pool specified by the origin address pool ID.
+// Modifies a single origin address pool by specifying the origin address pool ID.
+//
+// Description:
+//
+// Modifies the enabled status and the list of origin servers for an origin address pool.
 //
 // @param tmpReq - UpdateOriginPoolRequest
 //
@@ -33267,7 +34156,11 @@ func UpdateOriginPoolWithOptions(client *Client, tmpReq *UpdateOriginPoolRequest
 
 // Summary:
 //
-// Modifies a single origin address pool specified by the origin address pool ID.
+// Modifies a single origin address pool by specifying the origin address pool ID.
+//
+// Description:
+//
+// Modifies the enabled status and the list of origin servers for an origin address pool.
 //
 // @param request - UpdateOriginPoolRequest
 //
@@ -33275,7 +34168,7 @@ func UpdateOriginPoolWithOptions(client *Client, tmpReq *UpdateOriginPoolRequest
 func UpdateOriginPool(client *Client, request *UpdateOriginPoolRequest) (_result *UpdateOriginPoolResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &UpdateOriginPoolResponse{}
-	_body, _err := UpdateOriginPoolWithOptions(client,request, runtime)
+	_body, _err := UpdateOriginPoolWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -33345,7 +34238,7 @@ func UpdateOriginProtectionWithOptions(client *Client, request *UpdateOriginProt
 func UpdateOriginProtection(client *Client, request *UpdateOriginProtectionRequest) (_result *UpdateOriginProtectionResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &UpdateOriginProtectionResponse{}
-	_body, _err := UpdateOriginProtectionWithOptions(client,request, runtime)
+	_body, _err := UpdateOriginProtectionWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -33407,7 +34300,7 @@ func UpdateOriginProtectionIpWhiteListWithOptions(client *Client, request *Updat
 func UpdateOriginProtectionIpWhiteList(client *Client, request *UpdateOriginProtectionIpWhiteListRequest) (_result *UpdateOriginProtectionIpWhiteListResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &UpdateOriginProtectionIpWhiteListResponse{}
-	_body, _err := UpdateOriginProtectionIpWhiteListWithOptions(client,request, runtime)
+	_body, _err := UpdateOriginProtectionIpWhiteListWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -33553,7 +34446,7 @@ func UpdateOriginRuleWithOptions(client *Client, request *UpdateOriginRuleReques
 func UpdateOriginRule(client *Client, request *UpdateOriginRuleRequest) (_result *UpdateOriginRuleResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &UpdateOriginRuleResponse{}
-	_body, _err := UpdateOriginRuleWithOptions(client,request, runtime)
+	_body, _err := UpdateOriginRuleWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -33641,7 +34534,7 @@ func UpdatePageWithOptions(client *Client, tmpReq *UpdatePageRequest, runtime *d
 func UpdatePage(client *Client, request *UpdatePageRequest) (_result *UpdatePageResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &UpdatePageResponse{}
-	_body, _err := UpdatePageWithOptions(client,request, runtime)
+	_body, _err := UpdatePageWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -33707,7 +34600,7 @@ func UpdatePerformanceDataCollectionWithOptions(client *Client, request *UpdateP
 func UpdatePerformanceDataCollection(client *Client, request *UpdatePerformanceDataCollectionRequest) (_result *UpdatePerformanceDataCollectionResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &UpdatePerformanceDataCollectionResponse{}
-	_body, _err := UpdatePerformanceDataCollectionWithOptions(client,request, runtime)
+	_body, _err := UpdatePerformanceDataCollectionWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -33789,7 +34682,7 @@ func UpdateRatePlanSpecWithOptions(client *Client, request *UpdateRatePlanSpecRe
 func UpdateRatePlanSpec(client *Client, request *UpdateRatePlanSpecRequest) (_result *UpdateRatePlanSpecResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &UpdateRatePlanSpecResponse{}
-	_body, _err := UpdateRatePlanSpecWithOptions(client,request, runtime)
+	_body, _err := UpdateRatePlanSpecWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -33799,11 +34692,11 @@ func UpdateRatePlanSpec(client *Client, request *UpdateRatePlanSpecRequest) (_re
 
 // Summary:
 //
-// Updates a DNS record and supports multiple record types and origin server authentication configurations.
+// Updates a DNS record, supporting multiple record types and origin authentication configurations.
 //
 // Description:
 //
-// This API operation allows you to update DNS records, including but not limited to A, AAAA, CNAME, NS, MX, TXT, CAA, SRV, and URI types. You can modify the record content by passing the corresponding record value, priority, flag, and other fields. For CNAME origin servers that require authentication, such as OSS and S3, this API operation also supports configuring origin server authentication information to ensure secure access.
+// This API operation allows you to update DNS records, including but not limited to A, AAAA, CNAME, NS, MX, TXT, CAA, SRV, and URI types. You can modify the record content by passing the corresponding record value, priority, flag, and other fields. For CNAME origin servers that require authentication, such as OSS and S3, the API also supports configuring origin authentication information to ensure secure access.
 //
 // ### Precautions
 //
@@ -33913,11 +34806,11 @@ func UpdateRecordWithOptions(client *Client, tmpReq *UpdateRecordRequest, runtim
 
 // Summary:
 //
-// Updates a DNS record and supports multiple record types and origin server authentication configurations.
+// Updates a DNS record, supporting multiple record types and origin authentication configurations.
 //
 // Description:
 //
-// This API operation allows you to update DNS records, including but not limited to A, AAAA, CNAME, NS, MX, TXT, CAA, SRV, and URI types. You can modify the record content by passing the corresponding record value, priority, flag, and other fields. For CNAME origin servers that require authentication, such as OSS and S3, this API operation also supports configuring origin server authentication information to ensure secure access.
+// This API operation allows you to update DNS records, including but not limited to A, AAAA, CNAME, NS, MX, TXT, CAA, SRV, and URI types. You can modify the record content by passing the corresponding record value, priority, flag, and other fields. For CNAME origin servers that require authentication, such as OSS and S3, the API also supports configuring origin authentication information to ensure secure access.
 //
 // ### Precautions
 //
@@ -33937,7 +34830,7 @@ func UpdateRecordWithOptions(client *Client, tmpReq *UpdateRecordRequest, runtim
 func UpdateRecord(client *Client, request *UpdateRecordRequest) (_result *UpdateRecordResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &UpdateRecordResponse{}
-	_body, _err := UpdateRecordWithOptions(client,request, runtime)
+	_body, _err := UpdateRecordWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -34035,7 +34928,7 @@ func UpdateRedirectRuleWithOptions(client *Client, request *UpdateRedirectRuleRe
 func UpdateRedirectRule(client *Client, request *UpdateRedirectRuleRequest) (_result *UpdateRedirectRuleResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &UpdateRedirectRuleResponse{}
-	_body, _err := UpdateRedirectRuleWithOptions(client,request, runtime)
+	_body, _err := UpdateRedirectRuleWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -34133,7 +35026,7 @@ func UpdateRewriteUrlRuleWithOptions(client *Client, request *UpdateRewriteUrlRu
 func UpdateRewriteUrlRule(client *Client, request *UpdateRewriteUrlRuleRequest) (_result *UpdateRewriteUrlRuleResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &UpdateRewriteUrlRuleResponse{}
-	_body, _err := UpdateRewriteUrlRuleWithOptions(client,request, runtime)
+	_body, _err := UpdateRewriteUrlRuleWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -34253,7 +35146,7 @@ func UpdateRoutineBuildConfigurationWithOptions(client *Client, tmpReq *UpdateRo
 func UpdateRoutineBuildConfiguration(client *Client, request *UpdateRoutineBuildConfigurationRequest) (_result *UpdateRoutineBuildConfigurationResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &UpdateRoutineBuildConfigurationResponse{}
-	_body, _err := UpdateRoutineBuildConfigurationWithOptions(client,request, runtime)
+	_body, _err := UpdateRoutineBuildConfigurationWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -34319,7 +35212,7 @@ func UpdateRoutineConfigDescriptionWithOptions(client *Client, request *UpdateRo
 func UpdateRoutineConfigDescription(client *Client, request *UpdateRoutineConfigDescriptionRequest) (_result *UpdateRoutineConfigDescriptionResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &UpdateRoutineConfigDescriptionResponse{}
-	_body, _err := UpdateRoutineConfigDescriptionWithOptions(client,request, runtime)
+	_body, _err := UpdateRoutineConfigDescriptionWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -34417,7 +35310,7 @@ func UpdateRoutineRouteWithOptions(client *Client, request *UpdateRoutineRouteRe
 func UpdateRoutineRoute(client *Client, request *UpdateRoutineRouteRequest) (_result *UpdateRoutineRouteResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &UpdateRoutineRouteResponse{}
-	_body, _err := UpdateRoutineRouteWithOptions(client,request, runtime)
+	_body, _err := UpdateRoutineRouteWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -34497,7 +35390,7 @@ func UpdateScheduledPreloadExecutionWithOptions(client *Client, request *UpdateS
 func UpdateScheduledPreloadExecution(client *Client, request *UpdateScheduledPreloadExecutionRequest) (_result *UpdateScheduledPreloadExecutionResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &UpdateScheduledPreloadExecutionResponse{}
-	_body, _err := UpdateScheduledPreloadExecutionWithOptions(client,request, runtime)
+	_body, _err := UpdateScheduledPreloadExecutionWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -34563,7 +35456,7 @@ func UpdateSeoBypassWithOptions(client *Client, request *UpdateSeoBypassRequest,
 func UpdateSeoBypass(client *Client, request *UpdateSeoBypassRequest) (_result *UpdateSeoBypassResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &UpdateSeoBypassResponse{}
-	_body, _err := UpdateSeoBypassWithOptions(client,request, runtime)
+	_body, _err := UpdateSeoBypassWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -34645,7 +35538,7 @@ func UpdateSiteAccessTypeWithOptions(client *Client, request *UpdateSiteAccessTy
 func UpdateSiteAccessType(client *Client, request *UpdateSiteAccessTypeRequest) (_result *UpdateSiteAccessTypeResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &UpdateSiteAccessTypeResponse{}
-	_body, _err := UpdateSiteAccessTypeWithOptions(client,request, runtime)
+	_body, _err := UpdateSiteAccessTypeWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -34711,7 +35604,7 @@ func UpdateSiteCoverageWithOptions(client *Client, request *UpdateSiteCoverageRe
 func UpdateSiteCoverage(client *Client, request *UpdateSiteCoverageRequest) (_result *UpdateSiteCoverageResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &UpdateSiteCoverageResponse{}
-	_body, _err := UpdateSiteCoverageWithOptions(client,request, runtime)
+	_body, _err := UpdateSiteCoverageWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -34799,7 +35692,7 @@ func UpdateSiteCustomLogWithOptions(client *Client, tmpReq *UpdateSiteCustomLogR
 func UpdateSiteCustomLog(client *Client, request *UpdateSiteCustomLogRequest) (_result *UpdateSiteCustomLogResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &UpdateSiteCustomLogResponse{}
-	_body, _err := UpdateSiteCustomLogWithOptions(client,request, runtime)
+	_body, _err := UpdateSiteCustomLogWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -34881,7 +35774,7 @@ func UpdateSiteDeliveryTaskWithOptions(client *Client, request *UpdateSiteDelive
 func UpdateSiteDeliveryTask(client *Client, request *UpdateSiteDeliveryTaskRequest) (_result *UpdateSiteDeliveryTaskResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &UpdateSiteDeliveryTaskResponse{}
-	_body, _err := UpdateSiteDeliveryTaskWithOptions(client,request, runtime)
+	_body, _err := UpdateSiteDeliveryTaskWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -34939,7 +35832,7 @@ func UpdateSiteDeliveryTaskStatusWithOptions(client *Client, request *UpdateSite
 func UpdateSiteDeliveryTaskStatus(client *Client, request *UpdateSiteDeliveryTaskStatusRequest) (_result *UpdateSiteDeliveryTaskStatusResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &UpdateSiteDeliveryTaskStatusResponse{}
-	_body, _err := UpdateSiteDeliveryTaskStatusWithOptions(client,request, runtime)
+	_body, _err := UpdateSiteDeliveryTaskStatusWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -34949,7 +35842,7 @@ func UpdateSiteDeliveryTaskStatus(client *Client, request *UpdateSiteDeliveryTas
 
 // Summary:
 //
-// Replaces the plan instance for a site.
+// Changes the plan instance for a site.
 //
 // @param request - UpdateSiteInstanceRequest
 //
@@ -35001,7 +35894,7 @@ func UpdateSiteInstanceWithOptions(client *Client, request *UpdateSiteInstanceRe
 
 // Summary:
 //
-// Replaces the plan instance for a site.
+// Changes the plan instance for a site.
 //
 // @param request - UpdateSiteInstanceRequest
 //
@@ -35009,7 +35902,7 @@ func UpdateSiteInstanceWithOptions(client *Client, request *UpdateSiteInstanceRe
 func UpdateSiteInstance(client *Client, request *UpdateSiteInstanceRequest) (_result *UpdateSiteInstanceResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &UpdateSiteInstanceResponse{}
-	_body, _err := UpdateSiteInstanceWithOptions(client,request, runtime)
+	_body, _err := UpdateSiteInstanceWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -35075,7 +35968,7 @@ func UpdateSiteNameExclusiveWithOptions(client *Client, request *UpdateSiteNameE
 func UpdateSiteNameExclusive(client *Client, request *UpdateSiteNameExclusiveRequest) (_result *UpdateSiteNameExclusiveResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &UpdateSiteNameExclusiveResponse{}
-	_body, _err := UpdateSiteNameExclusiveWithOptions(client,request, runtime)
+	_body, _err := UpdateSiteNameExclusiveWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -35149,7 +36042,7 @@ func UpdateSitePauseWithOptions(client *Client, request *UpdateSitePauseRequest,
 func UpdateSitePause(client *Client, request *UpdateSitePauseRequest) (_result *UpdateSitePauseResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &UpdateSitePauseResponse{}
-	_body, _err := UpdateSitePauseWithOptions(client,request, runtime)
+	_body, _err := UpdateSitePauseWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -35159,11 +36052,11 @@ func UpdateSitePause(client *Client, request *UpdateSitePauseRequest) (_result *
 
 // Summary:
 //
-// Modifies the custom NS names for a single site.
+// Modifies the custom name server names for a single site.
 //
 // Description:
 //
-// The custom NS feature is available only for sites on the Enterprise edition plan.
+// The custom name server feature is available only for sites on the Enterprise plan.
 //
 // @param request - UpdateSiteVanityNSRequest
 //
@@ -35211,11 +36104,11 @@ func UpdateSiteVanityNSWithOptions(client *Client, request *UpdateSiteVanityNSRe
 
 // Summary:
 //
-// Modifies the custom NS names for a single site.
+// Modifies the custom name server names for a single site.
 //
 // Description:
 //
-// The custom NS feature is available only for sites on the Enterprise edition plan.
+// The custom name server feature is available only for sites on the Enterprise plan.
 //
 // @param request - UpdateSiteVanityNSRequest
 //
@@ -35223,7 +36116,7 @@ func UpdateSiteVanityNSWithOptions(client *Client, request *UpdateSiteVanityNSRe
 func UpdateSiteVanityNS(client *Client, request *UpdateSiteVanityNSRequest) (_result *UpdateSiteVanityNSResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &UpdateSiteVanityNSResponse{}
-	_body, _err := UpdateSiteVanityNSWithOptions(client,request, runtime)
+	_body, _err := UpdateSiteVanityNSWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -35315,7 +36208,7 @@ func UpdateSliderCaptchaPageWithOptions(client *Client, tmpReq *UpdateSliderCapt
 func UpdateSliderCaptchaPage(client *Client, request *UpdateSliderCaptchaPageRequest) (_result *UpdateSliderCaptchaPageResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &UpdateSliderCaptchaPageResponse{}
-	_body, _err := UpdateSliderCaptchaPageWithOptions(client,request, runtime)
+	_body, _err := UpdateSliderCaptchaPageWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -35381,7 +36274,7 @@ func UpdateTieredCacheWithOptions(client *Client, request *UpdateTieredCacheRequ
 func UpdateTieredCache(client *Client, request *UpdateTieredCacheRequest) (_result *UpdateTieredCacheResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &UpdateTieredCacheResponse{}
-	_body, _err := UpdateTieredCacheWithOptions(client,request, runtime)
+	_body, _err := UpdateTieredCacheWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -35489,7 +36382,81 @@ func UpdateTransportLayerApplicationWithOptions(client *Client, tmpReq *UpdateTr
 func UpdateTransportLayerApplication(client *Client, request *UpdateTransportLayerApplicationRequest) (_result *UpdateTransportLayerApplicationResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &UpdateTransportLayerApplicationResponse{}
-	_body, _err := UpdateTransportLayerApplicationWithOptions(client,request, runtime)
+	_body, _err := UpdateTransportLayerApplicationWithOptions(client, request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Modifies the description of a tunnel route without changing the resource type, region, cloud resource identifier, VPC, or vSwitch.
+//
+// Description:
+//
+// Modifies only the description of a tunnel route without changing the resource type, region, cloud resource identifier, VPC, or vSwitch.
+//
+// @param request - UpdateTunnelRouteRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return UpdateTunnelRouteResponse
+func UpdateTunnelRouteWithOptions(client *Client, request *UpdateTunnelRouteRequest, runtime *dara.RuntimeOptions) (_result *UpdateTunnelRouteResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.Description) {
+		query["Description"] = request.Description
+	}
+
+	if !dara.IsNil(request.TunnelRouteId) {
+		query["TunnelRouteId"] = request.TunnelRouteId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("UpdateTunnelRoute"),
+		Version:     dara.String("2024-09-10"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &UpdateTunnelRouteResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Modifies the description of a tunnel route without changing the resource type, region, cloud resource identifier, VPC, or vSwitch.
+//
+// Description:
+//
+// Modifies only the description of a tunnel route without changing the resource type, region, cloud resource identifier, VPC, or vSwitch.
+//
+// @param request - UpdateTunnelRouteRequest
+//
+// @return UpdateTunnelRouteResponse
+func UpdateTunnelRoute(client *Client, request *UpdateTunnelRouteRequest) (_result *UpdateTunnelRouteResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &UpdateTunnelRouteResponse{}
+	_body, _err := UpdateTunnelRouteWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -35559,7 +36526,7 @@ func UpdateUrlObservationWithOptions(client *Client, request *UpdateUrlObservati
 func UpdateUrlObservation(client *Client, request *UpdateUrlObservationRequest) (_result *UpdateUrlObservationResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &UpdateUrlObservationResponse{}
-	_body, _err := UpdateUrlObservationWithOptions(client,request, runtime)
+	_body, _err := UpdateUrlObservationWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -35649,7 +36616,7 @@ func UpdateUserDeliveryTaskWithOptions(client *Client, request *UpdateUserDelive
 func UpdateUserDeliveryTask(client *Client, request *UpdateUserDeliveryTaskRequest) (_result *UpdateUserDeliveryTaskResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &UpdateUserDeliveryTaskResponse{}
-	_body, _err := UpdateUserDeliveryTaskWithOptions(client,request, runtime)
+	_body, _err := UpdateUserDeliveryTaskWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -35663,7 +36630,9 @@ func UpdateUserDeliveryTask(client *Client, request *UpdateUserDeliveryTaskReque
 //
 // Description:
 //
-// This operation enables or disables the data delivery feature of a task based on the task name and method. The method must be specified as online or offline. The response returns the latest status of the task and the operation result details.
+// This operation enables or disables the data delivery feature of a task based on the task name (TaskName) and the operation method (Method). The operation method must be specified as online or offline. The response returns the latest status of the task and the operation result details.
+//
+// > TaskName must be the name of an existing task created by using CreateUserDeliveryTask. If the task does not exist, the operation returns an InvalidParameter (400) error.
 //
 // @param request - UpdateUserDeliveryTaskStatusRequest
 //
@@ -35707,7 +36676,9 @@ func UpdateUserDeliveryTaskStatusWithOptions(client *Client, request *UpdateUser
 //
 // Description:
 //
-// This operation enables or disables the data delivery feature of a task based on the task name and method. The method must be specified as online or offline. The response returns the latest status of the task and the operation result details.
+// This operation enables or disables the data delivery feature of a task based on the task name (TaskName) and the operation method (Method). The operation method must be specified as online or offline. The response returns the latest status of the task and the operation result details.
+//
+// > TaskName must be the name of an existing task created by using CreateUserDeliveryTask. If the task does not exist, the operation returns an InvalidParameter (400) error.
 //
 // @param request - UpdateUserDeliveryTaskStatusRequest
 //
@@ -35715,7 +36686,7 @@ func UpdateUserDeliveryTaskStatusWithOptions(client *Client, request *UpdateUser
 func UpdateUserDeliveryTaskStatus(client *Client, request *UpdateUserDeliveryTaskStatusRequest) (_result *UpdateUserDeliveryTaskStatusResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &UpdateUserDeliveryTaskStatusResponse{}
-	_body, _err := UpdateUserDeliveryTaskStatusWithOptions(client,request, runtime)
+	_body, _err := UpdateUserDeliveryTaskStatusWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -35841,7 +36812,7 @@ func UpdateUserWafRulesetWithOptions(client *Client, tmpReq *UpdateUserWafRulese
 func UpdateUserWafRuleset(client *Client, request *UpdateUserWafRulesetRequest) (_result *UpdateUserWafRulesetResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &UpdateUserWafRulesetResponse{}
-	_body, _err := UpdateUserWafRulesetWithOptions(client,request, runtime)
+	_body, _err := UpdateUserWafRulesetWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -35911,7 +36882,7 @@ func UpdateVersionDescWithOptions(client *Client, request *UpdateVersionDescRequ
 func UpdateVersionDesc(client *Client, request *UpdateVersionDescRequest) (_result *UpdateVersionDescResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &UpdateVersionDescResponse{}
-	_body, _err := UpdateVersionDescWithOptions(client,request, runtime)
+	_body, _err := UpdateVersionDescWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -36017,7 +36988,81 @@ func UpdateVideoProcessingWithOptions(client *Client, request *UpdateVideoProces
 func UpdateVideoProcessing(client *Client, request *UpdateVideoProcessingRequest) (_result *UpdateVideoProcessingResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &UpdateVideoProcessingResponse{}
-	_body, _err := UpdateVideoProcessingWithOptions(client,request, runtime)
+	_body, _err := UpdateVideoProcessingWithOptions(client, request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Modifies the description of a VPC tunnel without changing the tunnel name or tunnel routes.
+//
+// Description:
+//
+// Modifies only the description of a VPC tunnel without changing the tunnel name or the routes under the tunnel.
+//
+// @param request - UpdateVpcTunnelRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return UpdateVpcTunnelResponse
+func UpdateVpcTunnelWithOptions(client *Client, request *UpdateVpcTunnelRequest, runtime *dara.RuntimeOptions) (_result *UpdateVpcTunnelResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.Description) {
+		query["Description"] = request.Description
+	}
+
+	if !dara.IsNil(request.VpcTunnelId) {
+		query["VpcTunnelId"] = request.VpcTunnelId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("UpdateVpcTunnel"),
+		Version:     dara.String("2024-09-10"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &UpdateVpcTunnelResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Modifies the description of a VPC tunnel without changing the tunnel name or tunnel routes.
+//
+// Description:
+//
+// Modifies only the description of a VPC tunnel without changing the tunnel name or the routes under the tunnel.
+//
+// @param request - UpdateVpcTunnelRequest
+//
+// @return UpdateVpcTunnelResponse
+func UpdateVpcTunnel(client *Client, request *UpdateVpcTunnelRequest) (_result *UpdateVpcTunnelResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &UpdateVpcTunnelResponse{}
+	_body, _err := UpdateVpcTunnelWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -36107,7 +37152,7 @@ func UpdateWafRuleWithOptions(client *Client, tmpReq *UpdateWafRuleRequest, runt
 func UpdateWafRule(client *Client, request *UpdateWafRuleRequest) (_result *UpdateWafRuleResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &UpdateWafRuleResponse{}
-	_body, _err := UpdateWafRuleWithOptions(client,request, runtime)
+	_body, _err := UpdateWafRuleWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -36183,7 +37228,7 @@ func UpdateWafRulesetWithOptions(client *Client, request *UpdateWafRulesetReques
 func UpdateWafRuleset(client *Client, request *UpdateWafRulesetRequest) (_result *UpdateWafRulesetResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &UpdateWafRulesetResponse{}
-	_body, _err := UpdateWafRulesetWithOptions(client,request, runtime)
+	_body, _err := UpdateWafRulesetWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -36319,7 +37364,7 @@ func UpdateWaitingRoomWithOptions(client *Client, tmpReq *UpdateWaitingRoomReque
 func UpdateWaitingRoom(client *Client, request *UpdateWaitingRoomRequest) (_result *UpdateWaitingRoomResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &UpdateWaitingRoomResponse{}
-	_body, _err := UpdateWaitingRoomWithOptions(client,request, runtime)
+	_body, _err := UpdateWaitingRoomWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -36457,7 +37502,7 @@ func UpdateWaitingRoomEventWithOptions(client *Client, request *UpdateWaitingRoo
 func UpdateWaitingRoomEvent(client *Client, request *UpdateWaitingRoomEventRequest) (_result *UpdateWaitingRoomEventResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &UpdateWaitingRoomEventResponse{}
-	_body, _err := UpdateWaitingRoomEventWithOptions(client,request, runtime)
+	_body, _err := UpdateWaitingRoomEventWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -36543,7 +37588,7 @@ func UpdateWaitingRoomRuleWithOptions(client *Client, request *UpdateWaitingRoom
 func UpdateWaitingRoomRule(client *Client, request *UpdateWaitingRoomRuleRequest) (_result *UpdateWaitingRoomRuleResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &UpdateWaitingRoomRuleResponse{}
-	_body, _err := UpdateWaitingRoomRuleWithOptions(client,request, runtime)
+	_body, _err := UpdateWaitingRoomRuleWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -36554,6 +37599,12 @@ func UpdateWaitingRoomRule(client *Client, request *UpdateWaitingRoomRuleRequest
 // Summary:
 //
 // Upgrades the deployment version of an environment.
+//
+// Description:
+//
+// Upgrades the deployment version of an environment.
+//
+// Before calling this operation, you must create an environment by calling CreateEnvironment, clone a version by calling CloneVersion, and assign the version to the environment by calling UpdateEnvironmentVersion.
 //
 // @param request - UpgradeEnvironmentVersionRequest
 //
@@ -36603,13 +37654,19 @@ func UpgradeEnvironmentVersionWithOptions(client *Client, request *UpgradeEnviro
 //
 // Upgrades the deployment version of an environment.
 //
+// Description:
+//
+// Upgrades the deployment version of an environment.
+//
+// Before calling this operation, you must create an environment by calling CreateEnvironment, clone a version by calling CloneVersion, and assign the version to the environment by calling UpdateEnvironmentVersion.
+//
 // @param request - UpgradeEnvironmentVersionRequest
 //
 // @return UpgradeEnvironmentVersionResponse
 func UpgradeEnvironmentVersion(client *Client, request *UpgradeEnvironmentVersionRequest) (_result *UpgradeEnvironmentVersionResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &UpgradeEnvironmentVersionResponse{}
-	_body, _err := UpgradeEnvironmentVersionWithOptions(client,request, runtime)
+	_body, _err := UpgradeEnvironmentVersionWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -36681,7 +37738,7 @@ func UploadClientCaCertificateWithOptions(client *Client, request *UploadClientC
 func UploadClientCaCertificate(client *Client, request *UploadClientCaCertificateRequest) (_result *UploadClientCaCertificateResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &UploadClientCaCertificateResponse{}
-	_body, _err := UploadClientCaCertificateWithOptions(client,request, runtime)
+	_body, _err := UploadClientCaCertificateWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -36691,7 +37748,7 @@ func UploadClientCaCertificate(client *Client, request *UploadClientCaCertificat
 
 // Summary:
 //
-// Uploads a refresh or prefetch file to improve access speed.
+// Uploads a file for refresh or prefetching to improve access speed.
 //
 // Description:
 //
@@ -36753,7 +37810,7 @@ func UploadFileWithOptions(client *Client, request *UploadFileRequest, runtime *
 
 // Summary:
 //
-// Uploads a refresh or prefetch file to improve access speed.
+// Uploads a file for refresh or prefetching to improve access speed.
 //
 // Description:
 //
@@ -36767,7 +37824,7 @@ func UploadFileWithOptions(client *Client, request *UploadFileRequest, runtime *
 func UploadFile(client *Client, request *UploadFileRequest) (_result *UploadFileResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &UploadFileResponse{}
-	_body, _err := UploadFileWithOptions(client,request, runtime)
+	_body, _err := UploadFileWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -36858,7 +37915,7 @@ func UploadFileAdvance(client *Client, request *UploadFileAdvanceRequest, runtim
 			ContentType: dara.String(""),
 		}
 		ossHeader = map[string]interface{}{
-			"host":                  dara.StringValue(openapiutil.GetEndpoint(authResponseBody["Endpoint"], dara.Bool(useAccelerate), client.EndpointType)),
+			"host":                  dara.StringValue(authResponseBody["Endpoint"]),
 			"OSSAccessKeyId":        dara.StringValue(authResponseBody["AccessKeyId"]),
 			"policy":                dara.StringValue(authResponseBody["EncodedPolicy"]),
 			"Signature":             dara.StringValue(authResponseBody["Signature"]),
@@ -36866,14 +37923,14 @@ func UploadFileAdvance(client *Client, request *UploadFileAdvanceRequest, runtim
 			"file":                  fileObj,
 			"success_action_status": "201",
 		}
-		_, _err = _postOSSObject(client,authResponseBody["Bucket"], ossHeader, runtime)
+		_, _err = _uploadOSSObject(client, authResponseBody["Bucket"], ossHeader, dara.Bool(useAccelerate), runtime)
 		if _err != nil {
 			return _result, _err
 		}
 		uploadFileReq.Url = dara.String("http://" + dara.StringValue(authResponseBody["Bucket"]) + "." + dara.StringValue(authResponseBody["Endpoint"]) + "/" + dara.StringValue(authResponseBody["ObjectKey"]))
 	}
 
-	uploadFileResp, _err := UploadFileWithOptions(client,uploadFileReq, runtime)
+	uploadFileResp, _err := UploadFileWithOptions(client, uploadFileReq, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -36952,7 +38009,7 @@ func UploadOriginCaCertificateWithOptions(client *Client, request *UploadOriginC
 func UploadOriginCaCertificate(client *Client, request *UploadOriginCaCertificateRequest) (_result *UploadOriginCaCertificateResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &UploadOriginCaCertificateResponse{}
-	_body, _err := UploadOriginCaCertificateWithOptions(client,request, runtime)
+	_body, _err := UploadOriginCaCertificateWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -37028,7 +38085,7 @@ func UploadOriginClientCertificateWithOptions(client *Client, request *UploadOri
 func UploadOriginClientCertificate(client *Client, request *UploadOriginClientCertificateRequest) (_result *UploadOriginClientCertificateResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &UploadOriginClientCertificateResponse{}
-	_body, _err := UploadOriginClientCertificateWithOptions(client,request, runtime)
+	_body, _err := UploadOriginClientCertificateWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -37104,7 +38161,7 @@ func UploadSiteOriginClientCertificateWithOptions(client *Client, request *Uploa
 func UploadSiteOriginClientCertificate(client *Client, request *UploadSiteOriginClientCertificateRequest) (_result *UploadSiteOriginClientCertificateResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &UploadSiteOriginClientCertificateResponse{}
-	_body, _err := UploadSiteOriginClientCertificateWithOptions(client,request, runtime)
+	_body, _err := UploadSiteOriginClientCertificateWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -37166,7 +38223,7 @@ func VerifyCustomHostnameWithOptions(client *Client, request *VerifyCustomHostna
 func VerifyCustomHostname(client *Client, request *VerifyCustomHostnameRequest) (_result *VerifyCustomHostnameResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &VerifyCustomHostnameResponse{}
-	_body, _err := VerifyCustomHostnameWithOptions(client,request, runtime)
+	_body, _err := VerifyCustomHostnameWithOptions(client, request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -37240,7 +38297,29 @@ func VerifySiteWithOptions(client *Client, request *VerifySiteRequest, runtime *
 func VerifySite(client *Client, request *VerifySiteRequest) (_result *VerifySiteResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &VerifySiteResponse{}
-	_body, _err := VerifySiteWithOptions(client,request, runtime)
+	_body, _err := VerifySiteWithOptions(client, request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+func _uploadOSSObject(client *Client, bucketName *string, form map[string]interface{}, useAccelerate *bool, runtime *dara.RuntimeOptions) (_result map[string]interface{}, _err error) {
+	ossPrivateUrl := dara.StringValue(client.GetOSSPrivateUrl(runtime))
+	if !dara.IsNil(dara.String(ossPrivateUrl)) && ossPrivateUrl != "" {
+		_result = make(map[string]interface{})
+		_body, _err := client.PostOSSObjectWithURL(dara.String(ossPrivateUrl), bucketName, form, runtime)
+		if _err != nil {
+			return _result, _err
+		}
+		_result = _body
+		return _result, _err
+	}
+
+	form["host"] = openapiutil.GetEndpoint(dara.String(dara.ToString(form["host"])), useAccelerate, client.EndpointType)
+	_result = make(map[string]interface{})
+	_body, _err := _postOSSObject(client, bucketName, form, runtime)
 	if _err != nil {
 		return _result, _err
 	}
