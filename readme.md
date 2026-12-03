@@ -16,6 +16,5 @@ The code of the module is inside the branch [`modifiedclient`](https://github.co
 
 The script to update the fork is `update.sh`.
 
-The env var `LIB_VERSION` must be updated to reference the targeted version.
-
 I update the branch "manually" by calling the script regularly.
+

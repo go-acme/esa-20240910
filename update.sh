@@ -14,6 +14,9 @@ DEST_REMOTE="git@github.com:${DEST_ORG}/${DEST_REPO_NAME}.git"
 
 DEST_BRANCH=modifiedclient
 
+SCRIPT_DIR=$(cd "$(dirname "$0")" && pwd)
+TRANSFORM_BIN=$(mktemp)
+
 SRC_DIR=$(mktemp -d)
 DEST_DIR=$(mktemp -d)
 
@@ -73,45 +76,27 @@ cp -r ${SRC_DIR}/. .
 go mod edit -module github.com/${DEST_ORG}/${DEST_REPO_NAME}/v3
 
 ## Convert the code
-sed -E '
+# Only the methods of the struct `Client` (package `client`) are converted into functions.
+# `Init` must stay a method (used by `NewClient`), the promoted methods (`CallApi`, `CheckConfig`, ...) are not modified.
 
-# --- Transform receiver (client *Client) to parameter ---
+go mod tidy
 
-s|\(client \*Client\) ([^(]+)\(|\1(client *Client, |
+(cd "${SCRIPT_DIR}/transform" && go build -o "${TRANSFORM_BIN}" .)
 
-# --- Transform method call to function call ---
+"${TRANSFORM_BIN}" -dir . -pkg ./client -type Client -keep Init
 
-s|\bclient\.([_a-zA-Z0-9]+)\(|\1(client,|
-
-# --- Fixes ---
-
-# CallApi must be a method
-s|CallApi\(client,|client.CallApi(|
-
-# Init method and NewClient constructor
-s|_err = CheckConfig\(client,config\)|_err = client.CheckConfig(config)|
-s|func Init\(client \*Client, |func (client *Client) Init(|
-s|err := Init\(client,|err := client.Init(|
-
-
-' client/client.go > client/modifiedclient.go
-
-rm client/client.go
-
-sed -E '
-
-# --- Transform receiver (client *Client) to parameter ---
-
-s|\(client \*Client\) ([^(]+)\(ctx context.Context, |\1(ctx context.Context, client *Client, |
-
-' client/client_context_func.go > client/modifiedclient_context_func.go
-
-rm client/client_context_func.go
+mv client/client.go client/modifiedclient.go
+mv client/client_context_func.go client/modifiedclient_context_func.go
 
 ## Check compilation
-go mod tidy
 go build ./client/
 rm go.sum
+
+## remove extra files
+
+rm ChangeLog.txt
+rm README-CN.md
+rm README.md
 
 ## Commit and Push
 
@@ -126,6 +111,7 @@ cd ..
 
 rm -rf ${SRC_DIR}
 rm -rf ${DEST_DIR}
+rm -f ${TRANSFORM_BIN}
 
 ##########################
 
