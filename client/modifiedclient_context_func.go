@@ -15464,7 +15464,7 @@ func ListCacheRulesWithContext(ctx context.Context, client *Client, request *Lis
 
 // Summary:
 //
-// Queries the list of SSL certificates.
+// Queries the list of certificates in SSL Certificates Service.
 //
 // @param request - ListCasCertificatesRequest
 //
@@ -15479,6 +15479,10 @@ func ListCasCertificatesWithContext(ctx context.Context, client *Client, request
 		}
 	}
 	query := map[string]interface{}{}
+	if !dara.IsNil(request.DomainName) {
+		query["DomainName"] = request.DomainName
+	}
+
 	if !dara.IsNil(request.PageNumber) {
 		query["PageNumber"] = request.PageNumber
 	}
